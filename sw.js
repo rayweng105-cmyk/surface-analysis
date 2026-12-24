@@ -1,5 +1,5 @@
 // 離線快取。除了 index.html，更換其他檔案時，把 VERSION 加 1。
-const VERSION = 7;
+const VERSION = 8;
 const PREFIX = 'surface-analysis-';
 const CACHE = PREFIX + 'v' + VERSION;
 const FILES = [

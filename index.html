@@ -46,7 +46,7 @@ nav a:hover{background:var(--pan)}
 nav{position:sticky;top:0}
 </style>
 <nav aria-label="章節"><div class="row scroll">
-<a href="#top">總覽</a><a href="#principles">原理速記</a><a href="#sims">SIMS</a><a href="#sem">SEM</a><a href="#spm">STM · AFM</a><a href="#ir">FTIR</a><a href="#compare">比較表</a><a href="#quiz">測驗</a><a href="#bank">題庫</a><a href="#cards">閃卡</a>
+<a href="#top">總覽</a><a href="#keys">重要考點</a><a href="#principles">原理速記</a><a href="#sims">SIMS</a><a href="#sem">SEM</a><a href="#spm">STM · AFM</a><a href="#ir">FTIR</a><a href="#compare">比較表</a><a href="#quiz">測驗</a><a href="#bank">題庫</a><a href="#cards">閃卡</a>
 </div></nav>
 
 <style>
@@ -145,6 +145,22 @@ nav{position:sticky;top:0}
 </div></header>
 
 <style>
+.st{color:var(--red);font-weight:600;white-space:nowrap;letter-spacing:.05em}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:8px 40px;align-items:start}
+.kg h3{margin:14px 0 0}.kp{list-style:none;margin:0;padding:0}
+.kp li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.kp .note{display:block}.kp b{font-size:17px}
+.kl{margin:-6px 0 18px;font-size:15px}.kl a{color:var(--blu)}
+</style>
+<section class="band" id="keys"><div class="wrap">
+<h2>重要考點：先顧這些</h2>
+<p class="lead">依這個 App 收錄的考古題（2022、2024、2025 期末）和作業（2025、2026）統計，不是老師公布的考試範圍。2024 期末只收錄 3 題，也沒有 2023 的考卷，所以沒標星的內容也可能會考。</p>
+<p class="note"><span class="st">★★★</span> 高頻：兩個年度以上的期末考過　<span class="st">★★</span> 重要：期末考過一次，作業也出過　<span class="st">★</span> 留意：期末考過一次，或兩年作業都出</p>
+<div class="chips"><button class="pri" id="kGo">測驗 ★★ 以上的考點</button><button id="kAll" aria-pressed="false">連 ★ 一起顯示</button></div>
+<div class="kg" id="kList"></div>
+</div></section>
+
+<style>
 #principles{background:var(--pan)}
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
 .pg details{background:var(--bg);border-radius:14px;padding:14px 16px;border:1.5px solid var(--line)}
@@ -233,6 +249,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 <section class="band" id="sims"><div class="wrap">
 <div class="sec-h"><h2>SIMS：先判斷正負離子，再選一次離子</h2><button class="goto" data-t="sims">SIMS 題目 →</button></div>
 <p class="lead">每年第 2 題都是「某元素在某基質中 → 正或負離子 → 用 O₂⁺ 還是 Cs⁺ → static 或 dynamic → RSF → tandem MS 模式」。下面四個模擬器把這條線串起來。</p>
+<p class="kl" data-ku="sims"></p>
 <div class="anim" data-set="sims"></div>
 <h3 class="h-sim">動手調參數</h3>
 <div class="grid">
@@ -292,6 +309,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 <section class="band" id="sem" style="background:var(--pan)"><div class="wrap">
 <div class="sec-h"><h2>SEM：加速電壓是一把雙面刃</h2><button class="goto" data-t="sem">SEM 題目 →</button></div>
 <p class="lead">電壓升高 → 電子波長變短、探針更細；但作用體積變大，SE₂、BSE 來自更深處，表面細節反而變模糊。拉拉看電壓和材料。</p>
+<p class="kl" data-ku="sem"></p>
 <div class="anim" data-set="sem"></div>
 <h3 class="h-sim">動手調參數</h3>
 <div class="grid">
@@ -328,6 +346,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 <section class="band" id="spm"><div class="wrap">
 <div class="sec-h"><h2>STM 與 AFM：靠距離吃飯的顯微鏡</h2><button class="goto" data-t="spm">STM · AFM 題目 →</button></div>
 <p class="lead">STM 量穿隧電流，指數關係讓它看得到原子；AFM 量作用力，三種模式落在力–距離曲線的不同區段。</p>
+<p class="kl" data-ku="spm"></p>
 <div class="anim" data-set="spm"></div>
 <h3 class="h-sim">動手調參數</h3>
 <div class="grid">
@@ -361,6 +380,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 <section class="band" id="ir" style="background:var(--pan)"><div class="wrap">
 <div class="sec-h"><h2>FTIR：鍵越強，波數越高</h2><button class="goto" data-t="ir">FTIR 題目 →</button></div>
 <p class="lead">$\tilde{\nu}=\dfrac{1}{2\pi c}\sqrt{\dfrac{k}{\mu}}$。化學吸附讓鍵變弱 → red shift；ATR 晶體選擇先看波數範圍，再比穿透深度。</p>
+<p class="kl" data-ku="ir"></p>
 <div class="anim" data-set="ir"></div>
 <h3 class="h-sim">動手調參數</h3>
 <div class="grid">
@@ -469,7 +489,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 <div class="fbar">
 <div class="row"><span class="lab">主題</span><span class="chips" id="fT"></span></div>
 <div class="row"><span class="lab">來源</span><span class="chips" id="fS"></span></div>
-<div class="row"><span class="lab">其他</span><span class="chips"><button id="fW" aria-pressed="false">只看錯題</button><button id="fR" aria-pressed="false">隨機順序</button><button id="fClr">清除作答與測驗紀錄</button></span></div>
+<div class="row"><span class="lab">其他</span><span class="chips"><button id="fK" aria-pressed="false">只看重要考點（★★ 以上）</button><button id="fW" aria-pressed="false">只看錯題</button><button id="fR" aria-pressed="false">隨機順序</button><button id="fClr">清除作答與測驗紀錄</button></span></div>
 </div>
 <div id="bankList"></div>
 </div></section>
@@ -485,6 +505,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 <div class="sec-h"><h2>閃卡：名詞與公式</h2><span class="note" id="fcCount"></span></div>
 <div class="chips" id="fcT"></div>
 <label class="tick"><input type="checkbox" id="fcU"> 只看還不熟的</label>
+<label class="tick"><input type="checkbox" id="fcK"> 只看重要考點（★★ 以上）</label>
 <button class="fc" id="fc" aria-live="polite"></button>
 <div class="fcnav"><button id="fcP">← 上一張</button><button id="fcN">下一張 →</button><button id="fcNo">還不熟</button><button id="fcOk" class="pri">記住了</button></div>
 <p class="note">點卡片翻面；鍵盤左右鍵切換。</p>
@@ -844,24 +865,68 @@ const Q=[
 const TOP={all:'全部',sims:'SIMS',sem:'SEM',spm:'STM · AFM',ir:'FTIR'};
 const SRC={all:'全部',h26:'2026 作業',h25:'2025 作業',exam:'考古題',lec:'講義問題'};
 const cat=q=>q.s.startsWith('2026')?'h26':q.s.startsWith('2025 作業')?'h25':q.s.startsWith('講義')?'lec':'exam';
+/* 重要考點：[單元, 名稱, 要記住的重點, 相關題目 id, 相關閃卡]。星等由題目的出處自動算出。
+   every：這份複習整理註明每年期末都考。 */
+const KP=[
+['mix','五種技術的全名與原理','寫出入射粒子、偵測訊號、成像或分析方式，還有能得到什麼資訊（FTIR 批改時特別問這點）。','f25-1 h26-10-1 h25-11-2 h26-13-1',[],'every'],
+['sims','判斷正、負二次離子','先分清 matrix 和 impurity，再比較 IP 比值與 EA。比值大是正離子，EA 大是負離子。','f25-2 x22-2 h26-11-2 h25-9-3',['正負離子判斷']],
+['sims','選 O₂⁺ 還是 Cs⁺','O₂⁺ 增強正離子，Cs⁺ 增強負離子，要說明功函數怎麼變。','f25-2 x22-2 h26-11-2 h25-9-3 h26-12-1',['O₂⁺ 一次離子','Cs⁺ 一次離子']],
+['sims','選 static 還是 dynamic','摻雜定量和縱深分布用 dynamic；看表面分子碎片用 static。','f25-2 x22-2 h26-10-3',['Static vs dynamic SIMS']],
+['sims','RSF 怎麼求','要寫出標準片怎麼來：相同基質、已知佈植劑量、相同條件量測。只寫公式會被扣分。','f25-2 x22-2 h25-9-2',['RSF']],
+['sims','Tandem MS 的掃描模式','定量、提高 S/N 用 precursor ion scan；結構鑑定用 product ion scan。','f25-2 x22-3 h26-12-4',['Precursor ion scan','Product ion scan']],
+['sims','Dual beam 與 crater edge effect','Sputter beam 挖坑，analysis beam 只分析坑底中央；兩支束是交替，不是同時打。','x22-3 h26-12-5',['Crater edge effect']],
+['sims','Ga⁺（LMIG）做成像','Field ionization 產生，光點約 20 nm、亮度最高。','x22-3 h26-12-1 h26-11-3',['Ga⁺（LMIG）']],
+['sims','調整 quadrupole 的 scan line','Offset 管低質量，slope 管高質量；越靠近頂點，解析度越高、靈敏度越低。','h26-11-5',['Quadrupole scan line']],
+['sims','Ion mirror 怎麼提高解析度','動能高的離子鑽得深、走得遠，和動能低的同時抵達。','h26-12-2',['ToF']],
+['sims','質量解析度計算','R = m/Δm，拿儀器的 R 和分開兩峰需要的 R 比較。','h26-12-3',['Mass resolution']],
+['sims','Magnetic sector 的半徑','由 m/z、動能和磁場決定；越重半徑越大。','h26-11-4',['Magnetic sector']],
+['sims','二次離子產率的影響因素','一次離子的能量與種類、matrix effect、元素的 IP 和 EA。','h26-11-1',['Matrix effect','Sputter yield']],
+['sims','SIMS 和 XPS、AES 的比較','SIMS 測得到 H、He 和同位素，偵測極限低；但有破壞性、不能判斷化學態。','h26-10-2',['SIMS vs XPS vs AES']],
+['sims','由 m/z 判讀質譜','甲醇的碎片峰，以及不鏽鋼的 Cr 52、Fe 56、Ni 58。','h26-10-4 h26-10-5',[]],
+['sem','加速電壓與解析度','電壓升高，波長變短、解析度變好；但作用體積變大，表面細節變模糊。','f25-3 x22-5 h25-11-1',['電子波長','作用體積','Abbe 繞射極限']],
+['sem','SE 看形貌、BSE 看成分','SE 能量低，只從表面 50–500 Å 逃出；BSE 產率隨原子序增加。','f25-3 x24-8 h25-11-3',['Secondary electron（SE）','Backscattered electron（BSE）']],
+['sem','Charging 與鍍膜','不導電樣品會累積電子；鍍 Au、Pt 或 C，或降低電壓。','f25-3 x24-8 h25-11-3',['Charging']],
+['sem','電子槍的發射機制','Cold FE 是穿隧；Schottky 是電場輔助的熱游離，不是穿隧；W 的功函數比 LaB₆ 高。','f25-5 x22-5 h25-11-4',['Thermionic gun','Cold field emission','Schottky emission']],
+['sem','EDS 的原理與限制','偵測特徵 X-ray，取樣深度約 1 µm；得到元素種類和含量，不能判斷化學態。','f25-4 x22-5 h26-14-5a h26-14-5b',['EDS']],
+['sem','景深與倍率','倍率降低，景深增加。','f25-3',['Depth of field']],
+['spm','AFM 三種模式比較','比較作用力、懸臂軟硬、量測訊號和適合的樣品。Contact 會刮壞軟的有機層。','f25-7 x22-4 x24-5 h26-13-5',['Contact mode','Non-contact mode','Tapping mode']],
+['spm','AFM 的偵測與回饋','一定要寫雷射、光二極體和回饋迴路，2024 期末漏寫會扣分。','x24-5 f25-1',['AFM 偵測']],
+['spm','影像解析度排序','STM > AFM contact > AFM non-contact > SEM，並說明理由。','f25-6 h26-13-2',[]],
+['spm','壓電效應在 SPM 的用途','逆壓電效應：加電壓讓掃描管變形，控制 XY 掃描和 Z 高度。','x24-5',['Piezo scanner']],
+['spm','STM 的穿隧電流','電流隨距離指數下降，所以垂直解析度很高；樣品要導電，不限超高真空。','h26-13-3 h26-13-4',['STM 穿隧電流']],
+['ir','Stretching 與 bending','Stretching 改變鍵長、波數高、對鍵強度敏感；bending 改變鍵角、波數低。','f25-8 x24-9 h25-13-1 h25-13-3',['Stretching vs bending','波數公式']],
+['ir','ATR 的原理','全內反射產生 evanescent wave，伸入樣品約 0.5–5 µm，所以適合表面分析。','f25-9a x22-7c h25-13-4',['ATR 穿透深度']],
+['ir','IR active 的條件','振動時偶極矩要改變；O₂ 這類同核雙原子分子是 inactive。','x22-7 h25-13-2',['IR active 條件']],
+['ir','化學吸附造成的 red shift','NH₃ 以 N 的孤對電子配位，N–H 鍵變弱，波數下降。','x22-7c h25-13-3',['Red / blue shift']],
+['ir','選 ATR 晶體','先看範圍有沒有涵蓋目標波數，再選 dp 較大的。','f25-9b',['ATR 晶體選擇']],
+['ir','C=O 的波數順序','酯 > 醛 > 酮 > 羧酸 > 醯胺，用誘導和共振效應解釋。','f25-8',['C=O 波數順序']],
+['ir','KBr 壓錠的理由','KBr 在中紅外區沒有吸收，可壓成透明錠片；會吸水，要乾燥保存。','x24-9',['KBr 壓錠']]
+].map(([u,n,say,ids,cards,every])=>{
+ const qs=ids.split(' '),yr=re=>[...new Set(qs.flatMap(i=>{const q=Q.find(x=>x.id===i);return re.test(q.s)?q.s.match(/20\d\d/g):[]}))].sort();
+ const ex=yr(/期末/),hw=yr(/作業/),lv=every||ex.length>1?3:ex.length&&hw.length?2:ex.length||hw.length>1?1:0;
+ return{u,n,say,qs,cards,lv,why:[ex.length?`期末 ${ex.join('、')}`:'',hw.length?`作業 ${hw.join('、')}`:'',every?'原整理註明每年期末第 1 題都考':''].filter(Boolean).join('；')}});
+const KL={};for(const k of KP){for(const i of k.qs)KL[i]=Math.max(KL[i]||0,k.lv);for(const c of k.cards)KL['c:'+c]=Math.max(KL['c:'+c]||0,k.lv)}
+const star=n=>n?`<span class="st" role="img" aria-label="重要程度 ${n} 顆星">${'★'.repeat(n)}</span>`:'';
+let fK=false;
 let fT='all',fS='all',fW=false,fR=false,order=null;
 $('#fT').innerHTML=Object.entries(TOP).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
 $('#fS').innerHTML=Object.entries(SRC).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
 const press=(wrap,k)=>$$(wrap+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
 $('#fT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fT=b.dataset.k;press('#fT',fT);bank()});
 $('#fS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fS=b.dataset.k;press('#fS',fS);bank()});
+$('#fK').addEventListener('click',e=>{fK=!fK;e.currentTarget.setAttribute('aria-pressed',fK);bank()});
 $('#fW').addEventListener('click',e=>{fW=!fW;e.currentTarget.setAttribute('aria-pressed',fW);bank()});
 $('#fR').addEventListener('click',e=>{fR=!fR;e.currentTarget.setAttribute('aria-pressed',fR);order=null;bank()});
 $('#fClr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){st.res={};st.t.res={};st.log={};st.clr=Date.now();save();dash();b.textContent='清除作答與測驗紀錄';delete b.dataset.c;bank();stats()}else{b.dataset.c=1;b.textContent='再按一次確認清除'}});
 $$('.goto').forEach(b=>b.addEventListener('click',()=>{fT=b.dataset.t;fS='all';press('#fT',fT);press('#fS','all');bank();$('#bank').scrollIntoView()}));
 const resTag=id=>st.res[id]===1?'<span class="res1">已答對</span>':st.res[id]===0?'<span class="res0">在錯題本</span>':'';
 function card(q){
- const head=`<div class="qh"><span class="tag">${TOP[q.t]||'綜合'}</span><span>${q.s}</span><span class="rt">${resTag(q.id)}</span></div><p class="stem">${q.q}</p>`;
+ const head=`<div class="qh"><span class="tag">${TOP[q.t]||'綜合'}</span>${star(KL[q.id])}<span>${q.s}</span><span class="rt">${resTag(q.id)}</span></div><p class="stem">${q.q}</p>`;
  if(q.k==='mc')return `<article class="q" data-id="${q.id}">${head}<p class="hint">${q.single?'單選':'可複選'}</p><div class="opts">${q.o.map((o,i)=>`<button class="op" data-i="${i}" aria-pressed="false"><span class="let">${'abcdefgh'[i]}</span><span>${o}</span></button>`).join('')}</div><div class="act"><button class="pri chk">送出</button></div><div class="exp" hidden></div></article>`;
  return `<article class="q" data-id="${q.id}">${head}<div class="act"><button class="pri rev">看參考答案</button></div><div class="exp" hidden>${q.x}<div class="self"><span>自評：</span><button class="ok">會了</button><button class="no">還不熟</button></div></div></article>`;
 }
 function bank(){
- let L=Q.filter(q=>(fT==='all'||q.t===fT||q.t==='mix')&&(fS==='all'||cat(q)===fS)&&(!fW||st.res[q.id]===0));
+ let L=Q.filter(q=>(fT==='all'||q.t===fT||q.t==='mix')&&(fS==='all'||cat(q)===fS)&&(!fW||st.res[q.id]===0)&&(!fK||KL[q.id]>1));
  if(fR){if(!order)order=Object.fromEntries(Q.map(q=>[q.id,Math.random()]));L=[...L].sort((a,b)=>order[a.id]-order[b.id])}
  $('#bankCount').textContent=`共 ${L.length} 題`;
  $('#bankList').innerHTML=L.map(card).join('')||`<p class="lead">${fW?'錯題本是空的。':'這個篩選條件沒有題目。'}</p>`;MR($('#bankList'));
@@ -957,16 +1022,16 @@ const F=[
 ['ir','C=O 波數順序','酯 > 醛 > 酮 > 羧酸 > 醯胺；共振越強（醯胺），C=O 越像單鍵、波數越低。']];
 let fcT='all',fcI=0,fcB=false;
 $('#fcT').innerHTML=Object.entries(TOP).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
-const deck=()=>F.filter(c=>(fcT==='all'||c[0]===fcT)&&(!$('#fcU').checked||st.cards[c[1]]!==1));
+const deck=()=>F.filter(c=>(fcT==='all'||c[0]===fcT)&&(!$('#fcU').checked||st.cards[c[1]]!==1)&&(!$('#fcK').checked||KL['c:'+c[1]]>1));
 function fc(){
  const D=deck(),n=D.length;if(fcI>=n)fcI=0;
  const known=F.filter(c=>(fcT==='all'||c[0]===fcT)&&st.cards[c[1]]===1).length;
  $('#fcCount').textContent=n?`第 ${fcI+1} / ${n} 張 · 已記住 ${known}`:'';
  const c=D[fcI],el=$('#fc');el.classList.toggle('back',fcB);
- el.innerHTML=!c?'<span class="ft">都記住了</span><span class="fs">取消「只看還不熟的」可再複習。</span>':fcB?`<span class="fs">${TOP[c[0]]} · ${c[1]}</span><span>${c[2]}</span>`:`<span class="fs">${TOP[c[0]]}${st.cards[c[1]]===1?' · 已記住':st.cards[c[1]]===0?' · 還不熟':''}</span><span class="ft">${c[1]}</span><span class="fs">點一下翻面</span>`;MR(el);
+ const S=c?star(KL['c:'+c[1]]):'';el.innerHTML=!c?'<span class="ft">都記住了</span><span class="fs">取消上面的篩選可再複習。</span>':fcB?`<span class="fs">${TOP[c[0]]} · ${c[1]} ${S}</span><span>${c[2]}</span>`:`<span class="fs">${TOP[c[0]]}${st.cards[c[1]]===1?' · 已記住':st.cards[c[1]]===0?' · 還不熟':''} ${S}</span><span class="ft">${c[1]}</span><span class="fs">點一下翻面</span>`;MR(el);
 }
 $('#fcT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fcT=b.dataset.k;press('#fcT',fcT);fcI=0;fcB=false;fc()});
-$('#fcU').addEventListener('change',()=>{fcI=0;fcB=false;fc()});
+['#fcU','#fcK'].forEach(i=>$(i).addEventListener('change',()=>{fcI=0;fcB=false;fc()}));
 $('#fc').addEventListener('click',()=>{fcB=!fcB;fc()});
 const step=d=>{const n=deck().length;if(!n)return;fcI=(fcI+d+n)%n;fcB=false;fc()};
 $('#fcP').addEventListener('click',()=>step(-1));$('#fcN').addEventListener('click',()=>step(1));
@@ -1030,15 +1095,15 @@ $('#qzW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 /* 出題 */
 let qzS='weak',qzN=10,kinds={term:1,mc:1,sa:1},qz=null;
-$('#qzS').innerHTML=[['weak','弱點優先'],...Object.entries(TOP)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='weak'}">${v}</button>`).join('');
+$('#qzS').innerHTML=[['weak','弱點優先'],['key','重要考點'],...Object.entries(TOP)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='weak'}">${v}</button>`).join('');
 $('#qzS').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qzS=b.dataset.k;press('#qzS',qzS)}});
 $('#qzN').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qzN=+b.dataset.k;press('#qzN',b.dataset.k)}});
 $('#qzK').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kinds[b.dataset.k]^=1;b.setAttribute('aria-pressed',!!kinds[b.dataset.k])}});
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-/* 加權抽題：答錯的最優先，再來是沒練過、弱主題、很久沒練的 */
+/* 加權抽題：答錯的最優先，再來是沒練過、弱主題、很久沒練的；弱點優先時，星等高的考點再加權 */
 function pick(pool,n,weak){
  const S=scores(),tm=Object.fromEntries(topics(S).map(a=>[a.k,a.now===null?.5:a.now])),now=Date.now();
- const w=i=>{const x=S[i.id];let v=x?.15+1.6*(1-x.s)+Math.min(.5,(now-x.last)/12096e5):.9;return weak?v*v*(1.4-tm[i.tp]):v};
+ const w=i=>{const x=S[i.id];let v=x?.15+1.6*(1-x.s)+Math.min(.5,(now-x.last)/12096e5):.9;return weak?v*v*(1.4-tm[i.tp])*(1+.25*(KL[i.id]||0)):v};
  return pool.map(i=>[Math.random()**(1/w(i)),i]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
 /* 名詞題的四個選項；背面若直接寫出名詞就不出「看解釋選名詞」 */
 const plain=x=>x.replace(/<[^>]*>|\$/g,'').toLowerCase();
@@ -1054,10 +1119,10 @@ function start(pool,name){
  $('#qzMsg').textContent='';
  qz={name,i:0,r:[],l:pick(pool,qzN,name==='弱點優先').map(i=>({it:i,d:i.k==='term'?mkTerm(i):i.q}))};
  $('#qzSet').hidden=true;$('#qzBox').hidden=false;show()}
-$('#qzGo').addEventListener('click',()=>start(IT.filter(i=>qzS==='weak'||qzS==='all'||i.u===qzS),qzS==='weak'?'弱點優先':TOP[qzS]));
+$('#qzGo').addEventListener('click',()=>start(IT.filter(i=>qzS==='weak'||qzS==='all'||(qzS==='key'?KL[i.id]>1:i.u===qzS)),{weak:'弱點優先',key:'重要考點'}[qzS]||TOP[qzS]));
 function show(){
  const {it,d}=qz.l[qz.i],b=$('#qzBox'),mc=!!d.o&&it.k!=='sa';
- b.innerHTML=`<article class="q"><div class="qh"><span class="tag">第 ${qz.i+1} / ${qz.l.length} 題</span><span>${it.k==='term'?'名詞解釋':d.s}</span><span>${TP[it.tp][1]}</span></div><div class="mtr"><i style="width:${qz.i/qz.l.length*100}%"></i></div><div class="stem">${d.q}</div>
+ b.innerHTML=`<article class="q"><div class="qh"><span class="tag">第 ${qz.i+1} / ${qz.l.length} 題</span>${star(KL[it.id])}<span>${it.k==='term'?'名詞解釋':d.s}</span><span>${TP[it.tp][1]}</span></div><div class="mtr"><i style="width:${qz.i/qz.l.length*100}%"></i></div><div class="stem">${d.q}</div>
  ${mc?`<p class="hint">${d.single?'單選':'可複選，要全部選對才算對'}</p><div class="opts">${d.o.map((o,i)=>`<button class="op" data-i="${i}" aria-pressed="false"><span class="let">${'abcdefgh'[i]}</span><span>${o}</span></button>`).join('')}</div>`:'<p class="hint">先在心裡或紙上寫出答案，再對照參考答案。</p>'}
  <div class="exp" aria-live="polite" hidden></div><div class="act"><button class="pri" data-a="${mc?'chk':'rev'}">${mc?'送出':'看參考答案'}</button><button data-a="end">結束測驗</button></div></article>`;
  MR(b);b.focus({preventScroll:true});b.scrollIntoView({block:'start'})}
@@ -1093,6 +1158,19 @@ function report(){
  <div class="act" style="margin-top:16px">${bad.length?'<button class="pri" data-a="again">再練這些題</button>':''}<button data-a="close">回到測驗設定</button></div></article>`;
  MR(box);box.scrollIntoView({block:'start'})}
 dash();
+
+/* ---------- 重要考點 ---------- */
+let kAll=false;
+const KU=[['mix','綜合'],['sims','SIMS'],['sem','SEM'],['spm','STM · AFM'],['ir','FTIR']];
+function keys(){
+ const col=us=>`<div>${us.map(([u,n])=>{const l=KP.map((k,i)=>({...k,i})).filter(k=>k.u===u&&k.lv>(kAll?0:1)).sort((a,b)=>b.lv-a.lv);
+  return l.length?`<h3>${n}</h3><ul class="kp">${l.map(k=>`<li>${star(k.lv)}<div><b>${k.n}</b><div>${k.say}</div><span class="note">${k.why}</span></div><button data-k="${k.i}" aria-label="練習：${k.n}">練習</button></li>`).join('')}</ul>`:''}).join('')}</div>`;
+ $('#kList').innerHTML=col(KU.slice(0,2))+col(KU.slice(2))}
+keys();
+$('#kAll').addEventListener('click',e=>{kAll=!kAll;e.currentTarget.setAttribute('aria-pressed',kAll);keys()});
+$('#kGo').addEventListener('click',()=>start(IT.filter(i=>KL[i.id]>1),'重要考點'));
+$('#kList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=KP[b.dataset.k];start(IT.filter(i=>k.qs.includes(i.id)||k.cards.includes(i.id.slice(2))),k.n)});
+$$('.kl').forEach(p=>{const l=KP.filter(k=>k.u===p.dataset.ku&&k.lv===3);p.innerHTML=`${star(3)} 本單元高頻考點：${l.map(k=>k.n).join('、')}。<a href="#keys">看全部考點與依據</a>`});
 
 /* ---------- 登入同步的接點（sync.src.js 使用） ---------- */
 window.saSync={merge,onSave(){},state:()=>st,
