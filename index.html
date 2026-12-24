@@ -46,7 +46,7 @@ nav a:hover{background:var(--pan)}
 nav{position:sticky;top:0}
 </style>
 <nav aria-label="章節"><div class="row scroll">
-<a href="#top">總覽</a><a href="#principles">原理速記</a><a href="#sims">SIMS</a><a href="#sem">SEM</a><a href="#spm">STM · AFM</a><a href="#ir">FTIR</a><a href="#compare">比較表</a><a href="#bank">題庫</a><a href="#cards">閃卡</a>
+<a href="#top">總覽</a><a href="#principles">原理速記</a><a href="#sims">SIMS</a><a href="#sem">SEM</a><a href="#spm">STM · AFM</a><a href="#ir">FTIR</a><a href="#compare">比較表</a><a href="#quiz">測驗</a><a href="#bank">題庫</a><a href="#cards">閃卡</a>
 </div></nav>
 
 <style>
@@ -126,7 +126,7 @@ nav{position:sticky;top:0}
 <div class="stat"><b id="sDone">0</b><span>已作答</span></div>
 <div class="stat"><b id="sAcc">–</b><span>正確率</span></div>
 <div class="stat"><b id="sWrong">0</b><span>錯題本</span></div>
-<div class="go"><a class="btn pri" href="#bank">開始刷題</a><a class="btn" href="#cards">翻閃卡</a></div>
+<div class="go"><a class="btn pri" href="#quiz">開始測驗</a><a class="btn" href="#bank">題庫</a><a class="btn" href="#cards">翻閃卡</a></div>
 </div>
 <details class="acct" id="acct" hidden>
 <summary><b id="acTitle">登入，把紀錄存到帳號</b><span id="acNote" role="status"></span></summary>
@@ -402,6 +402,44 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 </div></section>
 
 <style>
+#quiz{border-top:1px solid var(--line)}
+.un{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.un>div{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.un .n{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:18px}
+.un .n b{font-size:30px;line-height:1.1;color:var(--blu)}
+.mtr{height:10px;border-radius:5px;background:var(--pan);overflow:hidden;margin:8px 0;border:1px solid var(--line)}
+.mtr i{display:block;height:100%;background:var(--blu)}.mtr.lo i{background:var(--red)}
+.un p{margin:0}
+.wk{list-style:none;margin:0 0 18px;padding:0;max-width:900px}
+.wk li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wk li>div{flex:1 1 240px}.wk .note{display:block}
+.tpT{max-width:900px;margin:0 0 22px}.tpT summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:600}
+.tpT .mtr{margin:0;min-width:70px}.tpT td{vertical-align:middle!important}
+.qset{background:var(--pan);border-radius:14px;padding:16px;max-width:900px}
+.qset .row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.qset .lab{font-size:14px;color:var(--mut);width:3.2em}
+#qzBox{max-width:900px;scroll-margin-top:70px}#qzBox .q{border-color:var(--blu)}
+#qzBox .op .katex-display{margin:.2em 0}
+#qzBox td button{white-space:nowrap}#qzBox td:nth-child(2){white-space:nowrap}
+.qres{font-size:44px;font-weight:600;color:var(--blu);line-height:1.1}
+.rv{border-bottom:1px solid var(--line);padding:4px 0}.rv summary{cursor:pointer;min-height:44px;padding:8px 0}
+</style>
+<section class="band" id="quiz"><div class="wrap">
+<h2>測驗：找出要加強的地方</h2>
+<p class="lead">從名詞、作業和考古題出題。每次作答都會更新熟練度；題庫和閃卡的紀錄也算進來。</p>
+<div class="un" id="qzU"></div>
+<h3>優先加強</h3>
+<ul class="wk" id="qzW"></ul>
+<details class="tpT"><summary>各主題熟練度</summary><p class="note">熟練度 = 每題最近三次表現的平均，越近的比重越高，還沒練過的題目算 0。整個主題都練熟才會到 100%。</p><div class="scroll"><table class="t stack" id="qzT"></table></div></details>
+<div class="qset" id="qzSet">
+<div class="row"><span class="lab">範圍</span><span class="chips" id="qzS"></span></div>
+<div class="row"><span class="lab">題型</span><span class="chips" id="qzK"><button data-k="term" aria-pressed="true">名詞解釋</button><button data-k="mc" aria-pressed="true">選擇題</button><button data-k="sa" aria-pressed="true">申論題</button></span></div>
+<div class="row"><span class="lab">題數</span><span class="chips" id="qzN"><button data-k="5" aria-pressed="false">5 題</button><button data-k="10" aria-pressed="true">10 題</button><button data-k="20" aria-pressed="false">20 題</button></span></div>
+<div class="act"><button class="pri" id="qzGo">開始測驗</button><span class="note" id="qzMsg" role="status"></span></div>
+</div>
+<div id="qzBox" tabindex="-1" hidden></div>
+</div></section>
+
+<style>
 #bank{background:var(--pan)}
 .fbar{display:grid;gap:4px;margin-bottom:14px}
 .fbar .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -431,7 +469,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 <div class="fbar">
 <div class="row"><span class="lab">主題</span><span class="chips" id="fT"></span></div>
 <div class="row"><span class="lab">來源</span><span class="chips" id="fS"></span></div>
-<div class="row"><span class="lab">其他</span><span class="chips"><button id="fW" aria-pressed="false">只看錯題</button><button id="fR" aria-pressed="false">隨機順序</button><button id="fClr">清除作答紀錄</button></span></div>
+<div class="row"><span class="lab">其他</span><span class="chips"><button id="fW" aria-pressed="false">只看錯題</button><button id="fR" aria-pressed="false">隨機順序</button><button id="fClr">清除作答與測驗紀錄</button></span></div>
 </div>
 <div id="bankList"></div>
 </div></section>
@@ -460,15 +498,18 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS='sa-final-v1';
+/* log 是每次作答的流水帳 {時間:[題目 id 或 c:名詞, 分數]}，用來算熟練度。 */
+const LOGMAX=1500;
 /* 作答紀錄：t 記每一筆的時間，clr 是最後一次清除的時間，跨裝置合併時以較新的為準。
    未登入用 LS；登入後每個帳號各用一份 LS:uid，換人登入不會混在一起。 */
 const KINDS=['res','cards'];
-const norm=v=>{v=v&&typeof v==='object'?v:{};const t=v.t||{};return{res:v.res||{},cards:v.cards||{},t:{res:t.res||{},cards:t.cards||{}},clr:v.clr||0}};
+const norm=v=>{v=v&&typeof v==='object'?v:{};const t=v.t||{};return{res:v.res||{},cards:v.cards||{},t:{res:t.res||{},cards:t.cards||{}},clr:v.clr||0,log:v.log||{}}};
 const merge=(a,b)=>{a=norm(a);b=norm(b);const o=norm({clr:Math.max(a.clr,b.clr)});
  for(const k of KINDS)for(const id of [...new Set([...Object.keys(a[k]),...Object.keys(b[k])])].sort()){
   const ta=id in a[k]?a.t[k][id]||0:-1,tb=id in b[k]?b.t[k][id]||0:-1,t=Math.max(ta,tb);
   if(k==='res'&&o.clr&&t<=o.clr)continue;
   o[k][id]=ta===tb?Math.min(a[k][id],b[k][id]):ta>tb?a[k][id]:b[k][id];if(t)o.t[k][id]=t}
+ const lg={...a.log,...b.log};for(const k of Object.keys(lg).filter(k=>+k>o.clr).sort((x,y)=>x-y).slice(-LOGMAX))o.log[k]=lg[k];
  return o};
 let uid='';try{uid=localStorage.getItem(LS+'-uid')||''}catch(e){}
 const slot=()=>uid?LS+':'+uid:LS;
@@ -476,7 +517,8 @@ const read=k=>{try{return norm(JSON.parse(localStorage.getItem(k)||'{}'))}catch(
 let st=read(slot());
 const store=()=>{try{localStorage.setItem(slot(),JSON.stringify(st))}catch(e){}};
 const save=()=>{store();window.saSync.onSave()};
-const put=(k,id,v)=>{st[k][id]=v;st.t[k][id]=Date.now();save()};
+let dash=()=>{};
+const put=(k,id,v,sc=v)=>{const n=Date.now();st[k][id]=v;st.t[k][id]=n;let i=n;while(st.log[i])i++;st.log[i]=[k==='cards'?'c:'+id:id,sc];save();dash()};
 const fx=(v,d=2)=>Number(v).toFixed(d);
 const KO={throwOnError:false,strict:false};
 const K=(t,d)=>{try{return katex.renderToString(t,Object.assign({displayMode:!!d},KO))}catch(e){return t}};
@@ -810,7 +852,7 @@ $('#fT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('#fS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fS=b.dataset.k;press('#fS',fS);bank()});
 $('#fW').addEventListener('click',e=>{fW=!fW;e.currentTarget.setAttribute('aria-pressed',fW);bank()});
 $('#fR').addEventListener('click',e=>{fR=!fR;e.currentTarget.setAttribute('aria-pressed',fR);order=null;bank()});
-$('#fClr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){st.res={};st.t.res={};st.clr=Date.now();save();b.textContent='清除作答紀錄';delete b.dataset.c;bank();stats()}else{b.dataset.c=1;b.textContent='再按一次確認清除'}});
+$('#fClr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){st.res={};st.t.res={};st.log={};st.clr=Date.now();save();dash();b.textContent='清除作答與測驗紀錄';delete b.dataset.c;bank();stats()}else{b.dataset.c=1;b.textContent='再按一次確認清除'}});
 $$('.goto').forEach(b=>b.addEventListener('click',()=>{fT=b.dataset.t;fS='all';press('#fT',fT);press('#fS','all');bank();$('#bank').scrollIntoView()}));
 const resTag=id=>st.res[id]===1?'<span class="res1">已答對</span>':st.res[id]===0?'<span class="res0">在錯題本</span>':'';
 function card(q){
@@ -933,19 +975,138 @@ $('#fcOk').addEventListener('click',()=>mark(1));$('#fcNo').addEventListener('cl
 $('#cards').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 fc();
 
+/* ---------- 測驗與熟練度 ---------- */
+/* 主題：[單元, 名稱, 對應動畫的序號, 題目 id, 名詞] */
+const TP={
+ion:['sims','濺射與離子化',0,'h26-11-1 h26-11-2 h25-9-3 L-sputmech L-ionmodel L-yield L-ipphi',['Collision cascade','Sputter yield','Matrix effect','正負離子判斷','Knock-on vs electronic sputtering','Nascent ion-molecule model','Desorption ionization model']],
+src:['sims','一次離子源',1,'h26-11-3 h26-12-1 L-select L-ebomb',['O₂⁺ 一次離子','Cs⁺ 一次離子','Ga⁺（LMIG）','選一次離子的考量','Ar⁺／Xe⁺ 的用途','O flooding']],
+sd:['sims','Static 與 dynamic SIMS',2,'h26-10-3 L-mono L-dynmode L-mapdl',['Static vs dynamic SIMS','Monolayer lifetime','Static conditions']],
+ana:['sims','質量分析器',4,'h26-11-4 h26-11-5 h26-12-2 h26-12-3 h26-12-6 L-tofres L-ana',['Magnetic sector','Quadrupole scan line','ToF','Mass resolution','分析器比較']],
+ms:['sims','質譜判讀與 tandem MS',null,'h26-10-4 h26-10-5 L-mz L-interf L-spec L-copoly L-tandem h26-12-4',['Precursor ion scan','Product ion scan','Neutral loss scan','Mass interference','Parent ion／base peak']],
+qt:['sims','RSF 與定量',null,'h25-9-2 L-int f25-2 x22-2',['RSF','二次離子強度']],
+dep:['sims','縱深分析與深度解析度',6,'h26-12-5 L-steady L-dr L-depthres L-mix x22-3',['Crater edge effect','Steady-state sputtering','Dynamic range','Memory effect','Ion mixing','改善深度解析度']],
+sb:['sims','SIMS 原理與技術比較',0,'h26-10-1 h26-10-2 L-sxa',['SIMS vs XPS vs AES']],
+sig:['sem','成像與 SE、BSE',2,'h25-11-2 h25-11-3 f25-3 x24-8',['Secondary electron（SE）','Backscattered electron（BSE）','作用體積','Charging','Depth of field']],
+gun:['sem','電子槍與解析度',4,'h25-11-1 h25-11-4 f25-5 x22-5',['電子波長','Abbe 繞射極限','Thermionic gun','Cold field emission','Schottky emission']],
+eds:['sem','EDS',3,'h26-14-5a h26-14-5b f25-4',['EDS']],
+stm:['spm','STM',0,'h26-13-3 h26-13-6b',['STM 穿隧電流','STM 兩種模式']],
+afm:['spm','AFM',1,'h26-13-5 f25-7 x22-4 x24-5',['AFM 偵測','Contact mode','Non-contact mode','Tapping mode']],
+spb:['spm','SPM 原理與解析度比較',0,'h26-13-1 h26-13-2 h26-13-4 h26-13-6a f25-6',['Piezo scanner']],
+vib:['ir','分子振動與峰位',1,'h25-13-1 h25-13-2 h25-13-3 f25-8 x22-7',['IR active 條件','波數公式','Red / blue shift','Stretching vs bending','C=O 波數順序']],
+ins:['ir','FTIR 儀器與量測方式',0,'h25-13-4 x24-9',['FTIR 干涉儀','KBr 壓錠','DRIFTS']],
+atr:['ir','ATR',2,'f25-9a f25-9b x22-7c',['ATR 穿透深度','ATR 晶體選擇']],
+all5:['mix','五種技術的全名與原理',null,'f25-1',[]]};
+const IT=[],FM=Object.fromEntries(F.map(c=>[c[1],c])),QM2=Object.fromEntries(Q.map(q=>[q.id,q]));
+for(const [k,[u,,,qs,cs]] of Object.entries(TP)){
+ for(const id of qs.split(' '))IT.push({id,tp:k,u,k:QM2[id].k,q:QM2[id]});
+ for(const n of cs)IT.push({id:'c:'+n,tp:k,u,k:'term',c:FM[n]})}
+const BY=Object.fromEntries(IT.map(i=>[i.id,i]));
+/* 每題：最近三次的加權平均；沒有流水帳的舊紀錄當成一次作答 */
+function scores(){
+ const h={};for(const k of Object.keys(st.log).sort((a,b)=>a-b)){const [id,v]=st.log[k];if(BY[id])(h[id]=h[id]||[]).push([v,+k])}
+ for(const i of IT)if(!h[i.id]){const c=i.k==='term',b=c?st.cards:st.res,id=c?i.id.slice(2):i.id;if(id in b)h[i.id]=[[b[id],st.t[c?'cards':'res'][id]||0]]}
+ const o={};for(const id in h){const l=h[id].slice(-3).reverse(),w=[.6,.3,.1];let a=0,b=0;l.forEach(([v],i)=>{a+=v*w[i];b+=w[i]});o[id]={s:a/b,n:h[id].length,sum:h[id].reduce((x,[v])=>x+v,0),last:l[0][1]}}
+ return o}
+function agg(list,S){const d=list.filter(i=>S[i.id]);let n=0,sum=0,a=0;for(const i of d){const x=S[i.id];n+=x.n;sum+=x.sum;a+=x.s}
+ return{all:list.length,done:d.length,n,m:list.length?a/list.length:0,now:d.length?a/d.length:null,acc:n?sum/n:null}}
+const pc=v=>Math.round(v*100)+'%';
+const lvl=a=>!a.done?'還沒開始':a.m>=.75?'熟練':a.now<.7?'待加強':a.m>=.4?'進步中':'剛起步';
+const mtr=a=>`<div class="mtr ${a.now!==null&&a.now<.7?'lo':''}"><i style="width:${a.m*100}%"></i></div>`;
+function topics(S){return Object.keys(TP).map(k=>({k,...agg(IT.filter(i=>i.tp===k),S)}))}
+dash=()=>{
+ const S=scores(),ts=topics(S);
+ $('#qzU').innerHTML=['sims','sem','spm','ir'].map(u=>{const a=agg(IT.filter(i=>i.u===u),S);
+  return `<div><div class="n"><span>${TOP[u]}</span><b>${pc(a.m)}</b></div>${mtr(a)}<p class="note">${lvl(a)} · 練過 ${a.done}/${a.all}${a.acc===null?'':` · 答對率 ${pc(a.acc)}`}</p></div>`}).join('');
+ const weak=ts.filter(a=>a.done&&a.now<.7).sort((a,b)=>a.now-b.now||b.n-a.n).slice(0,5),fresh=ts.filter(a=>!a.done);
+ const row=(a,why)=>`<li><div><b>${TP[a.k][1]}</b><span class="note">${TP[a.k][0]==='mix'?'綜合':TOP[TP[a.k][0]]} · ${why}</span></div><button data-tp="${a.k}">練這個主題</button>${TP[a.k][2]===null?'':`<button data-an="${a.k}">看動畫</button>`}</li>`;
+ $('#qzW').innerHTML=weak.map(a=>row(a,`練過的 ${a.done} 題目前表現 ${pc(a.now)}`)).join('')
+  +(weak.length<3?fresh.slice(0,3-weak.length).map(a=>row(a,`還沒練過，共 ${a.all} 題`)).join(''):'')
+  ||'<li>目前沒有明顯的弱點，可以選「全部」繼續提高熟練度。</li>';
+ $('#qzT').innerHTML=`<thead><tr><th>主題</th><th>單元</th><th>熟練度</th><th></th><th>練過</th><th>狀態</th></tr></thead><tbody>${ts.map(a=>`<tr><td>${TP[a.k][1]}</td><td>${TP[a.k][0]==='mix'?'綜合':TOP[TP[a.k][0]]}</td><td>${mtr(a)}</td><td>${pc(a.m)}</td><td>${a.done}/${a.all}</td><td>${lvl(a)}</td></tr>`).join('')}</tbody>`;
+};
+$('#qzW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tp)start(IT.filter(i=>i.tp===b.dataset.tp),TP[b.dataset.tp][1]);
+ else window.saScene(TP[b.dataset.an][0],TP[b.dataset.an][2])});
+
+/* 出題 */
+let qzS='weak',qzN=10,kinds={term:1,mc:1,sa:1},qz=null;
+$('#qzS').innerHTML=[['weak','弱點優先'],...Object.entries(TOP)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='weak'}">${v}</button>`).join('');
+$('#qzS').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qzS=b.dataset.k;press('#qzS',qzS)}});
+$('#qzN').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qzN=+b.dataset.k;press('#qzN',b.dataset.k)}});
+$('#qzK').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kinds[b.dataset.k]^=1;b.setAttribute('aria-pressed',!!kinds[b.dataset.k])}});
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* 加權抽題：答錯的最優先，再來是沒練過、弱主題、很久沒練的 */
+function pick(pool,n,weak){
+ const S=scores(),tm=Object.fromEntries(topics(S).map(a=>[a.k,a.now===null?.5:a.now])),now=Date.now();
+ const w=i=>{const x=S[i.id];let v=x?.15+1.6*(1-x.s)+Math.min(.5,(now-x.last)/12096e5):.9;return weak?v*v*(1.4-tm[i.tp]):v};
+ return pool.map(i=>[Math.random()**(1/w(i)),i]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
+/* 名詞題的四個選項；背面若直接寫出名詞就不出「看解釋選名詞」 */
+const plain=x=>x.replace(/<[^>]*>|\$/g,'').toLowerCase();
+const leaks=c=>{const b=plain(c[2]);return (plain(c[1]).match(/[a-z]{2,}|[\u4e00-\u9fff]{2}/g)||[]).some(w=>b.includes(w))};
+const TWIN=[['Static vs dynamic SIMS','Static conditions'],['分析器比較','ToF']];
+function mkTerm(i){
+ const c=i.c,ok=f=>f!==c&&!TWIN.some(t=>t.includes(f[1])&&t.includes(c[1])),same=shuf(IT.filter(x=>x.k==='term'&&x.tp===i.tp&&ok(x.c)).map(x=>x.c)),unit=shuf(F.filter(f=>f[0]===c[0]&&ok(f)));
+ const opts=shuf([c,...[...new Set([...same,...unit])].slice(0,3)]),rev=!leaks(c)&&Math.random()<.5;
+ return{q:rev?`下面的敘述是哪個名詞？<br>${c[2]}`:`「<b>${c[1]}</b>」的正確說明是哪一個？`,o:opts.map(f=>rev?f[1]:f[2]),a:[opts.indexOf(c)],x:`<b>${c[1]}</b>：${c[2]}`,single:1}}
+function start(pool,name){
+ pool=pool.filter(i=>kinds[i.k]);
+ if(!pool.length){$('#qzMsg').textContent='這個範圍沒有所選題型的題目，請多選一種題型。';$('#qzSet').scrollIntoView({block:'center'});return}
+ $('#qzMsg').textContent='';
+ qz={name,i:0,r:[],l:pick(pool,qzN,name==='弱點優先').map(i=>({it:i,d:i.k==='term'?mkTerm(i):i.q}))};
+ $('#qzSet').hidden=true;$('#qzBox').hidden=false;show()}
+$('#qzGo').addEventListener('click',()=>start(IT.filter(i=>qzS==='weak'||qzS==='all'||i.u===qzS),qzS==='weak'?'弱點優先':TOP[qzS]));
+function show(){
+ const {it,d}=qz.l[qz.i],b=$('#qzBox'),mc=!!d.o&&it.k!=='sa';
+ b.innerHTML=`<article class="q"><div class="qh"><span class="tag">第 ${qz.i+1} / ${qz.l.length} 題</span><span>${it.k==='term'?'名詞解釋':d.s}</span><span>${TP[it.tp][1]}</span></div><div class="mtr"><i style="width:${qz.i/qz.l.length*100}%"></i></div><div class="stem">${d.q}</div>
+ ${mc?`<p class="hint">${d.single?'單選':'可複選，要全部選對才算對'}</p><div class="opts">${d.o.map((o,i)=>`<button class="op" data-i="${i}" aria-pressed="false"><span class="let">${'abcdefgh'[i]}</span><span>${o}</span></button>`).join('')}</div>`:'<p class="hint">先在心裡或紙上寫出答案，再對照參考答案。</p>'}
+ <div class="exp" aria-live="polite" hidden></div><div class="act"><button class="pri" data-a="${mc?'chk':'rev'}">${mc?'送出':'看參考答案'}</button><button data-a="end">結束測驗</button></div></article>`;
+ MR(b);b.focus({preventScroll:true});b.scrollIntoView({block:'start'})}
+function rec(v){const {it}=qz.l[qz.i];qz.r[qz.i]=v;
+ if(it.k==='term')put('cards',it.c[1],v===1?1:0,v);else{put('res',it.id,v===1?1:0,v);const a=$(`#bankList .q[data-id="${it.id}"] .rt`);if(a)a.innerHTML=resTag(it.id);stats()}
+ if(it.k==='term'&&!fcB)fc()}
+$('#qzBox').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const box=$('#qzBox'),act=box.querySelector('.act'),nx=()=>`<button class="pri" data-a="next">${qz.i+1<qz.l.length?'下一題':'看結果'}</button>`;
+ if(b.classList.contains('op')){if(qz.r[qz.i]!==undefined)return;if(qz.l[qz.i].d.single)box.querySelectorAll('.op').forEach(x=>x!==b&&x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+ const a=b.dataset.a,ex=box.querySelector('.exp');
+ if(a==='chk'){const d=qz.l[qz.i].d,ops=[...box.querySelectorAll('.op')],sel=ops.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>+x.dataset.i);
+  if(!sel.length){b.textContent='先選答案再送出';return}
+  const ok=sel.length===d.a.length&&sel.every(i=>d.a.includes(i));
+  ops.forEach((x,i)=>{const A=d.a.includes(i),s=sel.includes(i);x.classList.add(A&&s?'good':s?'bad':A?'miss':'x')});
+  ex.innerHTML=`<p class="vd" style="color:var(--${ok?'blu':'red'})">${ok?'答對了':`答錯了：正解 ${d.a.map(i=>'abcdefgh'[i]).join('、')}`}</p>${d.x}`;MR(ex);ex.hidden=false;act.innerHTML=nx();rec(ok?1:0)}
+ if(a==='rev'){ex.innerHTML=qz.l[qz.i].d.x;MR(ex);ex.hidden=false;act.innerHTML='<span>和參考答案比，你寫出多少？</span><button data-a="g1">大致都有</button><button data-a="g5">只有一部分</button><button data-a="g0">不會</button>'}
+ if(a==='g1'||a==='g5'||a==='g0'){rec({g1:1,g5:.5,g0:0}[a]);next()}
+ if(a==='next')next();
+ if(a==='end')report();
+ if(a==='close'){qz=null;box.hidden=true;$('#qzSet').hidden=false;$('#quiz').scrollIntoView()}
+ if(a==='again'){const l=qz.l.filter((x,i)=>qz.r[i]!==undefined&&qz.r[i]<1).map(x=>({it:x.it,d:x.it.k==='term'?mkTerm(x.it):x.d}));qz={name:qz.name,i:0,r:[],l};show()}
+ if(b.dataset.an)window.saScene(TP[b.dataset.an][0],TP[b.dataset.an][2])});
+function next(){if(++qz.i<qz.l.length)show();else report()}
+function report(){
+ const done=qz.l.map((x,i)=>({...x,v:qz.r[i]})).filter(x=>x.v!==undefined),box=$('#qzBox');
+ if(!done.length){qz=null;box.hidden=true;$('#qzSet').hidden=false;return}
+ const sum=done.reduce((a,x)=>a+x.v,0),bad=done.filter(x=>x.v<1),g={};
+ for(const x of done){const o=g[x.it.tp]=g[x.it.tp]||[0,0];o[0]+=x.v;o[1]++}
+ const l=Object.entries(g).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]),low=l.filter(([,[a,n]])=>a/n<.7);
+ box.innerHTML=`<article class="q"><h3>測驗結果：${qz.name}</h3><div class="qres">${pc(sum/done.length)}</div><p>${done.length} 題得 ${+sum.toFixed(1)} 分${low.length?`。這次比較弱的是<b>${low.slice(0,3).map(([k])=>TP[k][1]).join('、')}</b>。`:'，這次考到的主題都掌握得不錯。'}</p>
+ <table class="t"><thead><tr><th>主題</th><th>得分</th><th></th></tr></thead><tbody>${l.map(([k,[a,n]])=>`<tr><td>${TP[k][1]}</td><td>${+a.toFixed(1)} / ${n}</td><td>${a/n<.7&&TP[k][2]!==null?`<button data-an="${k}">看動畫</button>`:''}</td></tr>`).join('')}</tbody></table>
+ ${bad.length?`<h3 style="margin-top:20px">要再看的題目</h3>${bad.map(x=>`<details class="rv"><summary>${x.it.k==='term'?x.it.c[1]:`${x.d.s}：${TP[x.it.tp][1]}`}</summary>${x.it.k==='term'?'':`<div class="stem">${x.d.q}</div>${x.d.o?`<ol type="a">${x.d.o.map(o=>`<li>${o}</li>`).join('')}</ol><p><b>正解 ${x.d.a.map(i=>'abcdefgh'[i]).join('、')}</b></p>`:''}`}<div class="exp">${x.d.x}</div></details>`).join('')}`:''}
+ <div class="act" style="margin-top:16px">${bad.length?'<button class="pri" data-a="again">再練這些題</button>':''}<button data-a="close">回到測驗設定</button></div></article>`;
+ MR(box);box.scrollIntoView({block:'start'})}
+dash();
+
 /* ---------- 登入同步的接點（sync.src.js 使用） ---------- */
 window.saSync={merge,onSave(){},state:()=>st,
  note:t=>{$('#acNote').textContent=t},
  apply(n){ // 同步期間可能又作答，所以再合併一次；只更新標記，不收起正在看的詳解
   const o=JSON.stringify(st);st=merge(st,n);if(JSON.stringify(st)===o)return;store();
-  $$('#bankList .q').forEach(a=>{a.querySelector('.rt').innerHTML=resTag(a.dataset.id)});stats();if(!fcB)fc()},
+  $$('#bankList .q').forEach(a=>{a.querySelector('.rt').innerHTML=resTag(a.dataset.id)});stats();dash();if(!fcB)fc()},
  use(id){ // 切換帳號；登入前在這台裝置作答的紀錄併入帳號
   if(id===uid&&!id)return;
   const anon=id?read(LS):null,sw=id!==uid;
   uid=id;st=read(slot());
   if(anon)st=merge(st,anon);
   try{id?localStorage.setItem(LS+'-uid',id):localStorage.removeItem(LS+'-uid');store();if(id)localStorage.removeItem(LS)}catch(e){}
-  if(sw){bank();stats();fcI=0;fcB=false;fc()}}};
+  if(sw){bank();stats();dash();fcI=0;fcB=false;fc()}}};
 }
 </script>
 <script>
@@ -1671,9 +1832,10 @@ function Player(el,list){
  const ro=new ResizeObserver(size);ro.observe(cv);
  const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()},{threshold:.15});io.observe(cv);
  ui();size();
- players.push({draw});
+ players.push({draw,set:el.dataset.set,show(i){el.querySelector(`.scn button[data-i="${i}"]`).click();el.scrollIntoView()}});
 }
 document.querySelectorAll('.anim').forEach(el=>Player(el,SETS[el.dataset.set]));
+window.saScene=(set,i)=>players.find(q=>q.set===set).show(i);
 const re=()=>{pal();players.forEach(q=>q.draw())};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
 new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
