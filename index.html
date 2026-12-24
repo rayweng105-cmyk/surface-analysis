@@ -1113,22 +1113,64 @@ window.saSync={merge,onSave(){},state:()=>st,
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const W=600,H=380,FF='Literata,"Noto Serif TC",serif';
-const P={};
+const P={},sprites={};
 const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
-function pal(){for(const k of ['bg','ink','mut','line','pan','red','blu','blu2','red2']){probe.style.color=`var(--${k})`;P[k]=getComputedStyle(probe).color}}
+function pal(){for(const k of ['bg','ink','mut','line','pan','red','blu','blu2','red2']){probe.style.color=`var(--${k})`;P[k]=getComputedStyle(probe).color}for(const k in sprites)delete sprites[k]}
 pal();
 const lerp=(a,b,p)=>a+(b-a)*p,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=p=>p<.5?2*p*p:1-((-2*p+2)**2)/2;
 const rng=s=>()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
-function TM(c,s,x,y,o={}){const z=o.s||22;let cx=x;for(const tok of s.split(/(\^\{[^}]*\}|_\{[^}]*\})/)){if(!tok)continue;let t=tok,sz=z,dy=0;if(tok[0]==='^'){t=tok.slice(2,-1);sz=z*.68;dy=-z*.42}else if(tok[0]==='_'){t=tok.slice(2,-1);sz=z*.68;dy=z*.22}c.font=`${o.w||400} ${o.it&&sz===z?'italic ':''}${sz}px ${FF}`;c.fillStyle=o.c||P.ink;c.textAlign='left';c.textBaseline='alphabetic';c.fillText(t,cx,y+dy);cx+=c.measureText(t).width}}
-function T(c,s,x,y,o={}){c.font=`${o.w||400} ${o.s||22}px ${FF}`;c.fillStyle=o.c||P.ink;c.textAlign=o.a||'left';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y)}
-function L(c,x1,y1,x2,y2,col,w=2,dash){c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
+/* ---- 立體畫法：光從左上方來，往右上方延伸代表深度 ---- */
+const cc={},num=k=>cc[k]||(cc[k]=(k.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number));
+const mix=(a,b,f)=>{const x=num(a),y=num(b);return `rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*f)).join(',')})`};
+const hi=(a,f)=>mix(a,'rgb(255,255,255)',f),lo=(a,f)=>mix(a,'rgb(4,8,20)',f);
+const solid=f=>f===P.red||f===P.blu||f===P.mut||f===P.ink;
+const GR=(c,x1,y1,x2,y2,st)=>{const g=c.createLinearGradient(x1,y1,x2,y2);st.forEach(([o,k])=>g.addColorStop(o,k));return g};
+const PATH=(c,pts)=>{c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()};
+function BALL(c,x,y,r,f){const z=r<12?48:144,key=f+z;let b=sprites[key];if(!b){b=sprites[key]=document.createElement('canvas');b.width=b.height=z;const g=b.getContext('2d');g.scale(z/128,z/128);const q=g.createRadialGradient(46,38,2,60,58,66);
+  [[0,hi(f,.85)],[.16,hi(f,.5)],[.45,f],[.8,lo(f,.34)],[1,lo(f,.55)]].forEach(([o,k])=>q.addColorStop(o,k));g.fillStyle=q;g.beginPath();g.arc(64,64,63,0,7);g.fill();
+  const m=g.createRadialGradient(64,64,48,64,64,63);m.addColorStop(0,'rgba(255,255,255,0)');m.addColorStop(1,'rgba(255,255,255,.28)');g.globalCompositeOperation='source-atop';g.fillStyle=m;g.beginPath();g.moveTo(128,40);g.lineTo(128,128);g.lineTo(40,128);g.closePath();g.fill()}
+ c.drawImage(b,x-r,y-r,2*r,2*r)}
+/* 地面陰影 */
+function SH(c,x,y,rx,ry=rx*.28,a=.28){c.save();c.translate(x,y);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,`rgba(4,8,20,${a})`);g.addColorStop(1,'rgba(4,8,20,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,rx,0,7);c.fill();c.restore()}
+/* 儀器零件：長方體、圓柱、環、玻璃管 */
+function BOX(c,x,y,w,h,f){const d=Math.min(11,2+.4*Math.min(w,h));
+ c.fillStyle=hi(f,.38);PATH(c,[[x,y],[x+d,y-d],[x+w+d,y-d],[x+w,y]]);c.fill();c.fillStyle=lo(f,.42);PATH(c,[[x+w,y],[x+w+d,y-d],[x+w+d,y+h-d],[x+w,y+h]]);c.fill();
+ c.fillStyle=GR(c,x,y,x+w*.4,y+h,[[0,hi(f,.2)],[.5,f],[1,lo(f,.22)]]);c.fillRect(x,y,w,h)}
+function CYL(c,x,y,w,h,f){const g=[[0,lo(f,.3)],[.28,hi(f,.55)],[.5,f],[1,lo(f,.55)]],e=h*.2;c.fillStyle=GR(c,0,y,0,y+h,g);c.fillRect(x,y,w,h);c.beginPath();c.ellipse(x,y+h/2,e,h/2,0,0,7);c.fill();
+ c.fillStyle=GR(c,x+w,y,x+w,y+h,[[0,hi(f,.5)],[1,f]]);c.beginPath();c.ellipse(x+w,y+h/2,e,h/2,0,0,7);c.fill()}
+function RING(c,x,y,rx,ry,f,w,part){const v=rx>ry,a=part==='b'?(v?Math.PI:-Math.PI/2):(v?0:Math.PI/2);
+ for(const [k,m] of part==='b'?[[lo(f,.35),1],[f,.4]]:[[lo(f,.25),1],[f,.7],[hi(f,.65),.25]]){c.strokeStyle=k;c.lineWidth=w*m;c.beginPath();c.ellipse(x,y,rx,ry,0,a,a+Math.PI);c.stroke()}}
+function TUBE(c,x,y,w,h,f){const e=h*.16;c.save();c.globalAlpha*=.3;c.fillStyle=GR(c,0,y,0,y+h,[[0,lo(f,.2)],[.2,hi(f,.8)],[.45,hi(f,.5)],[1,f]]);c.beginPath();c.ellipse(x,y+h/2,e,h/2,0,Math.PI/2,Math.PI*1.5);c.lineTo(x+w,y);c.ellipse(x+w,y+h/2,e,h/2,0,-Math.PI/2,Math.PI/2);c.closePath();c.fill();c.globalAlpha=.8;c.strokeStyle=f;c.lineWidth=1.5;c.stroke();c.beginPath();c.ellipse(x+w,y+h/2,e,h/2,0,0,7);c.stroke();c.restore()}
+/* 樣品塊：正面是剖面，往後有頂面與側面 */
+const DP=15;
+function SLAB(c,x,y,w,h,f=P.blu2,d=DP){const k=P.ink;c.fillStyle=GR(c,0,y-d,0,y,[[0,mix(f,P.bg,.45)],[1,mix(f,P.blu,.16)]]);PATH(c,[[x,y],[x+d,y-d],[x+w+d,y-d],[x+w,y]]);c.fill();
+ c.fillStyle=mix(f,k,.3);PATH(c,[[x+w,y],[x+w+d,y-d],[x+w+d,y+h-d],[x+w,y+h]]);c.fill();
+ c.fillStyle=GR(c,0,y,0,y+h,[[0,f],[1,mix(f,k,.16)]]);c.fillRect(x,y,w,h);L(c,x,y,x+w,y,mix(f,P.bg,.7),1.5)}
+/* 表面輪廓往後延伸成曲面 */
+function RIB(c,pts,f=P.blu2,d=DP){for(let i=1;i<pts.length;i++){const [x1,y1]=pts[i-1],[x2,y2]=pts[i],sl=cl((y2-y1)/(Math.abs(x2-x1)+.01),-1.5,1.5);c.fillStyle=sl<0?mix(mix(f,P.blu,.14),P.bg,-sl*.45):mix(mix(f,P.blu,.14),P.ink,sl*.28);PATH(c,[[x1-.4,y1],[x1+d-.4,y1-d],[x2+d+.4,y2-d],[x2+.4,y2]]);c.fill()}}
+/* 濺射坑：pts = 左上、左下、右下、右上 */
+function CUT(c,pts,f=P.blu2,d=DP){const b=pts.map(([x,y])=>[x+d,y-d]),[p0,p1,p2,p3]=pts,[q0,q1,q2,q3]=b;c.save();c.beginPath();for(const l of [pts,[p0,p3,q3,q0]]){l.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()}c.clip();
+ c.fillStyle=P.bg;c.fillRect(0,0,W,H);c.fillStyle=GR(c,0,p0[1]-d,0,p1[1],[[0,mix(f,P.bg,.72)],[1,mix(f,P.ink,.1)]]);PATH(c,b);c.fill();
+ c.fillStyle=mix(f,P.ink,.24);PATH(c,[p0,p1,q1,q0]);c.fill();c.fillStyle=mix(f,P.ink,.16);PATH(c,[p2,p3,q3,q2]);c.fill();c.fillStyle=mix(f,P.blu,.3);PATH(c,[p1,p2,q2,q1]);c.fill();c.restore();PL(c,pts,mix(f,P.ink,.5),1.5)}
+/* 晶格後排：越遠越小、越淡 */
+function ROWS(c,xs,y,r,f,n=3,dy=9,dx=7){for(let z=n;z>0;z--)for(const x of xs)BALL(c,x+z*dx,y-z*dy,r*(1-z*.05),mix(f,P.bg,.12+z*.15))}
+/* 作用體積：發光的水滴形 */
+function DROP(c,x,y,d,w,f){const g=c.createRadialGradient(x-w*.1,y+d*.35,2,x,y+d*.45,Math.max(d,w)*.62),n=num(f).join(',');g.addColorStop(0,`rgba(${n},.62)`);g.addColorStop(.6,`rgba(${n},.3)`);g.addColorStop(1,`rgba(${n},.12)`);c.fillStyle=g;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-w*.3,y+d*.12,x-w*.55,y+d*.4,x-w*.5,y+d*.65);c.bezierCurveTo(x-w*.42,y+d*.95,x-w*.15,y+d,x,y+d);c.bezierCurveTo(x+w*.15,y+d,x+w*.42,y+d*.95,x+w*.5,y+d*.65);c.bezierCurveTo(x+w*.55,y+d*.4,x+w*.3,y+d*.12,x,y);c.fill();c.strokeStyle=`rgba(${n},.45)`;c.lineWidth=1.2;for(const k of [.45,.72]){c.beginPath();c.ellipse(x,y+d*k,w*(k<.5?.47:.47),w*.11,0,0,Math.PI);c.stroke()}}
+/* 半球顆粒 */
+function DOME(c,x,y,r,f){c.save();c.beginPath();c.rect(x-r-2,y-r-2,2*r+4,r+2);c.ellipse(x,y,r,r*.2,0,0,7);c.clip();BALL(c,x,y,r*1.02,f);c.restore()}
+/* 電子殼層 */
+function SHELL(c,x,y,r){const g=c.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r),n=num(P.blu).join(',');g.addColorStop(0,`rgba(${n},0)`);g.addColorStop(.8,`rgba(${n},.05)`);g.addColorStop(1,`rgba(${n},.2)`);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+const HALO=(c,t,x,y,o)=>{if(o.b==='middle'||o.c===P.bg)return;const a=c.globalAlpha;c.globalAlpha=a*.7;c.strokeStyle=P.bg;c.lineWidth=4;c.setLineDash([]);c.strokeText(t,x,y);c.globalAlpha=a};
+function TM(c,s,x,y,o={}){const z=o.s||22;let cx=x;for(const tok of s.split(/(\^\{[^}]*\}|_\{[^}]*\})/)){if(!tok)continue;let t=tok,sz=z,dy=0;if(tok[0]==='^'){t=tok.slice(2,-1);sz=z*.68;dy=-z*.42}else if(tok[0]==='_'){t=tok.slice(2,-1);sz=z*.68;dy=z*.22}c.font=`${o.w||400} ${o.it&&sz===z?'italic ':''}${sz}px ${FF}`;c.fillStyle=o.c||P.ink;c.textAlign='left';c.textBaseline='alphabetic';HALO(c,t,cx,y+dy,o);c.fillText(t,cx,y+dy);cx+=c.measureText(t).width}}
+function T(c,s,x,y,o={}){c.font=`${o.w||400} ${o.s||22}px ${FF}`;c.fillStyle=o.c||P.ink;c.textAlign=o.a||'left';c.textBaseline=o.b||'alphabetic';HALO(c,s,x,y,o);c.fillText(s,x,y)}
+function L(c,x1,y1,x2,y2,col,w=2,dash){if(w>=3&&!dash&&solid(col))return PL(c,[[x1,y1],[x2,y2]],col,w);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
 function A(c,x1,y1,x2,y2,col,w=2.5){L(c,x1,y1,x2,y2,col,w);const a=Math.atan2(y2-y1,x2-x1),h=11;c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-.42),y2-h*Math.sin(a-.42));c.lineTo(x2-h*Math.cos(a+.42),y2-h*Math.sin(a+.42));c.closePath();c.fill()}
-function C(c,x,y,r,f,s,lw=2){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw;c.stroke()}}
-function R(c,x,y,w,h,f,s,lw=2){if(f){c.fillStyle=f;c.fillRect(x,y,w,h)}if(s){c.strokeStyle=s;c.lineWidth=lw;c.strokeRect(x,y,w,h)}}
-function PL(c,pts,col,w=2,dash){if(pts.length<2)return;c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.stroke();c.setLineDash([])}
-function POLY(c,pts,f,a=1){c.globalAlpha=a;c.fillStyle=f;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(const q of pts.slice(1))c.lineTo(q[0],q[1]);c.closePath();c.fill();c.globalAlpha=1}
+function C(c,x,y,r,f,s,lw=2){if(f&&r>=3&&(solid(f)||(f===P.bg&&s)))return BALL(c,x,y,r,f===P.bg?mix(P.bg,P.ink,.1):f);c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw;c.stroke()}}
+function R(c,x,y,w,h,f,s,lw=2){if(f&&solid(f)&&w>=8&&h>=8&&w<400){BOX(c,x,y,w,h,f);f=s=null}else if(f===P.pan&&s&&h>=14){BOX(c,x,y,w,h,mix(P.pan,P.mut,.12));f=s=null}if(f){c.fillStyle=f;c.fillRect(x,y,w,h)}if(s){c.strokeStyle=s;c.lineWidth=lw;c.strokeRect(x,y,w,h)}}
+function PL(c,pts,col,w=2,dash){if(pts.length<2)return;c.setLineDash(dash||[]);c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);for(const [k,m] of w>=3&&!dash&&solid(col)?[[lo(col,.35),1],[col,.72],[hi(col,.6),.25]]:[[col,1]]){c.strokeStyle=k;c.lineWidth=w*m;c.stroke()}c.setLineDash([])}
+function POLY(c,pts,f,a=1){c.globalAlpha=a;let x1=1e9,x2=-1e9;for(const q of pts){x1=Math.min(x1,q[0]);x2=Math.max(x2,q[0])}c.fillStyle=solid(f)?GR(c,x1,0,x2,0,[[0,lo(f,.12)],[.32,hi(f,.6)],[.58,f],[1,lo(f,.45)]]):f;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(const q of pts.slice(1))c.lineTo(q[0],q[1]);c.closePath();c.fill();c.globalAlpha=1}
 function WAVE(c,x1,y1,x2,y2,col,amp=5,n=4,w=2){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l;c.strokeStyle=col;c.lineWidth=w;c.beginPath();for(let i=0;i<=40;i++){const s=i/40,o=Math.sin(s*n*Math.PI*2)*amp;const x=x1+dx*s-uy*o,y=y1+dy*s+ux*o;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
-const at=(c,x,y,r,f,lab,lc)=>{C(c,x,y,r,f,P.ink,1.5);if(lab)T(c,lab,x,y+1,{s:r>14?20:16,a:'center',b:'middle',c:lc||P.bg,w:600})};
+const at=(c,x,y,r,f,lab,lc)=>{BALL(c,x,y,r,f);if(lab)T(c,lab,x,y+1,{s:r>14?20:16,a:'center',b:'middle',c:lc||P.bg,w:600})};
 const ptOn=(pts,f)=>{let L2=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L2+=l}let d=f*L2;const out=[pts[0]];for(let i=1;i<pts.length;i++){if(d>=seg[i-1]){out.push(pts[i]);d-=seg[i-1]}else{const r=d/seg[i-1];out.push([lerp(pts[i-1][0],pts[i][0],r),lerp(pts[i-1][1],pts[i][1],r)]);break}}return out};
 
 /* ================= SIMS ================= */
@@ -1143,19 +1185,20 @@ init(){const a=[];for(let r=0;r<5;r++)for(let k=0;k<21;k++)a.push({x:12+k*30+(r%
  this.sp=[[240,-70,-125,0],[270,-25,-155,1],[330,25,-150,0],[390,75,-118,2],[210,-95,-88,0],[360,45,-165,0]];
  this.gone=new Set([240,270,330,390,210,360])},
 draw(c,s,p,t){
- R(c,0,207,W,H-207,P.blu2);
+ SLAB(c,0,210,W,H-210,P.blu2,34);ROWS(c,this.at.filter(a=>a.r===0).map(a=>a.x-(a.r?0:21)).concat(W),222,11,P.blu,3,9,7);
  for(const a of this.at){if(s>=2&&a.r===0&&this.gone.has(a.x))continue;const d=Math.hypot(a.x-300,a.y-222),j=s>=1&&s<=2?Math.max(0,1-d/130)*5*Math.sin(t*22+a.x):0;C(c,a.x+j,a.y,11,P.blu)}
  if(s===0){const x=lerp(130,300,ease(p)),y=lerp(20,205,ease(p));L(c,130,20,x,y,P.red,3,[6,5]);C(c,x,y,9,P.red);T(c,'O₂⁺ / Cs⁺，數 keV',150,40,{c:P.red})}
  else{const q=s===1?ease(p):1;C(c,lerp(300,318,q),lerp(208,292,q),8,P.red,P.bg,2);if(s>=1)T(c,'植入',330,300,{c:P.red,s:20})}
- if(s>=1){c.globalAlpha=s===1?1:.28;for(const [x1,y1,x2,y2,dl] of this.seg){const f=s===1?cl((p-dl)/.3):1;if(f>0)A(c,x1,y1,lerp(x1,x2,f),lerp(y1,y2,f),P.red,2.5)}c.globalAlpha=1;if(s===1)T(c,'連鎖碰撞（動量傳遞）',330,195,{c:P.red})}
+ if(s>=1){c.globalAlpha=s===1?1:.28;for(const [x1,y1,x2,y2,dl] of this.seg){const f=s===1?cl((p-dl)/.3):1;if(f>0)A(c,x1,y1,lerp(x1,x2,f),lerp(y1,y2,f),P.red,2.5)}c.globalAlpha=1;if(s===1)T(c,'連鎖碰撞（動量傳遞）',330,160,{c:P.red})}
+ if(s>=2&&s<4)this.sp.forEach(([x0,vx])=>SH(c,x0+vx*(s===2?ease(p)*.8:.8+p*.3),204,15,5,.22));
  if(s>=2){const tau=s===2?ease(p)*.8:s===3?.8+p*.3:1.1;
   this.sp.forEach(([x0,vx,vy,ty],i)=>{let x=x0+vx*tau,y=210+vy*tau,al=1;
    if(s===4){if(ty){const e=ease(p);x=lerp(x0+vx*1.1,ty===1?285:315,e);y=lerp(210+vy*1.1,58,e)}else{x=x0+vx*(1.1+p*.25);y=210+vy*(1.1+p*.25);al=1-p*.7}}
    c.globalAlpha=al;const ion=s>=3&&ty;const col=ion?(ty===1?P.blu:P.red):P.mut;
    if(i===2){C(c,x-7,y,9,col);C(c,x+7,y+3,8,col)}else C(c,x,y,10,col);
    if(ion)T(c,ty===1?'+':'−',x,y+1,{a:'center',b:'middle',c:P.bg,w:600});c.globalAlpha=1});
-  if(s===2)T(c,'sputter yield = 濺出原子數 / 入射離子',20,200,{s:20});
-  if(s===3)T(c,'中性（灰）居多，約 1% 帶電',20,200,{s:20})}
+  if(s===2)T(c,'sputter yield = 濺出原子數 / 入射離子',20,374,{s:20});
+  if(s===3)T(c,'中性（灰）居多，約 1% 帶電',20,374,{s:20})}
  if(s===4){R(c,220,8,160,44,P.pan,P.ink);T(c,'質量分析器 m/z',300,37,{a:'center',s:20});for(const x of [250,350])A(c,x,190,x,70,P.blu,1.5);T(c,'萃取電場',360,130,{c:P.blu,s:20})}
 }};
 
@@ -1170,7 +1213,7 @@ init(){const r=rng(5);this.ar=[];for(let i=0;i<14;i++)this.ar.push([170+r()*200,
 ion(c,x,y,col,lab){C(c,x,y,8,col);T(c,lab||'+',x,y+1,{s:14,a:'center',b:'middle',c:P.bg,w:600})},
 draw(c,s,p,t){
  if(s===0){
-  R(c,140,120,260,160,null,P.ink,2);T(c,'游離室',150,112,{s:18,c:P.mut});
+  c.globalAlpha=.55;R(c,158,102,260,160,null,P.mut,1.5);for(const [x,y] of [[140,120],[400,120],[140,280],[400,280]])L(c,x,y,x+18,y-18,P.mut,1.5);c.globalAlpha=1;TUBE(c,150,130,244,140,P.mut);R(c,140,120,260,160,null,P.ink,2);T(c,'游離室',150,94,{s:18,c:P.mut});
   A(c,270,40,270,116,P.mut,2);T(c,'Ar 氣體',282,62,{s:20,c:P.mut});
   c.strokeStyle=P.red;c.lineWidth=3;c.beginPath();for(let i=0;i<=8;i++){const y=170+i*8;c.lineTo(i%2?96:116,y)}c.stroke();T(c,'燈絲',72,262,{s:20,c:P.red});T(c,'（熱電子）',60,286,{s:18,c:P.red});
   for(let k=0;k<9;k++){const x=120+((t*170+k*31)%270),y=200+Math.sin(k*1.7)*55;C(c,x,y,3.5,P.blu)}
@@ -1183,7 +1226,7 @@ draw(c,s,p,t){
  if(s===1){
   R(c,40,180,40,40,P.ink);T(c,'陰極',36,250,{s:18});
   POLY(c,[[120,140],[300,140],[350,194],[350,206],[300,260],[120,260],[120,230],[290,230],[322,206],[322,194],[290,170],[120,170]],P.mut,.9);T(c,'中間電極',150,130,{s:18});
-  R(c,230,70,120,40,P.blu2,P.blu);T(c,'磁鐵',268,97,{s:18,c:P.blu});R(c,230,290,120,40,P.blu2,P.blu);T(c,'磁鐵',268,317,{s:18,c:P.blu});
+  BOX(c,230,70,120,40,P.blu2);T(c,'磁鐵',268,97,{s:18,c:P.blu});BOX(c,230,290,120,40,P.blu2);T(c,'磁鐵',268,317,{s:18,c:P.blu});
   R(c,378,120,10,70,P.ink);R(c,378,210,10,70,P.ink);T(c,'陽極',368,112,{s:18});
   R(c,440,140,10,50,P.ink);R(c,440,210,10,50,P.ink);T(c,'萃取',428,132,{s:18});
   A(c,20,200,38,200,P.mut,2);T(c,'O₂',14,186,{s:18,c:P.mut});
@@ -1193,8 +1236,8 @@ draw(c,s,p,t){
   T(c,'O₂⁺（及 O⁻）',470,180,{s:20,c:P.red,w:600});T(c,'電弧放電',150,200-12,{s:18,c:P.red});
  }
  if(s===2){
-  R(c,30,150,90,100,P.pan,P.ink,2);T(c,'Cs 爐',44,140,{s:20});T(c,'（加熱）',40,272,{s:18,c:P.mut});
-  const g=.55+.25*Math.sin(t*6);c.globalAlpha=g;R(c,300,110,22,180,P.red);c.globalAlpha=1;R(c,300,110,22,180,null,P.ink,2);T(c,'熱 W（多孔）',258,100,{s:20,c:P.red});
+  R(c,30,150,90,100,P.pan,P.ink,2);T(c,'Cs 爐',44,132,{s:20});T(c,'（加熱）',40,272,{s:18,c:P.mut});
+  const g=.55+.25*Math.sin(t*6);c.globalAlpha=g;R(c,300,110,22,180,P.red);c.globalAlpha=1;T(c,'熱 W（多孔）',258,92,{s:20,c:P.red});
   R(c,440,140,10,50,P.ink);R(c,440,210,10,50,P.ink);T(c,'萃取',428,132,{s:18});
   for(let k=0;k<7;k++){const u=(t*.3+k/7)%1,y0=170+k*10,y1=150+k*16;
    if(u<.45){const f=u/.45;C(c,lerp(120,296,f),lerp(y0,y1,f),8,P.mut);T(c,'Cs',lerp(120,296,f),lerp(y0,y1,f)+1,{s:12,a:'center',b:'middle',c:P.bg})}
@@ -1204,24 +1247,25 @@ draw(c,s,p,t){
   T(c,'Cs⁺',500,186,{c:P.red,w:600});
  }
  if(s===3){
-  c.strokeStyle=P.red;c.lineWidth=2.5;for(let i=0;i<6;i++){c.beginPath();c.ellipse(110+i*14,200,6,30,0,0,7);c.stroke()}T(c,'加熱線圈',70,158,{s:18,c:P.red});
-  R(c,60,182,100,36,P.blu2,P.blu);T(c,'Ga 儲槽',64,252,{s:18,c:P.blu});
+  for(let i=0;i<6;i++)RING(c,110+i*14,200,6,30,P.red,3.5,'b');T(c,'加熱線圈',70,158,{s:18,c:P.red});
+  CYL(c,60,182,100,36,P.blu);for(let i=0;i<6;i++)RING(c,110+i*14,200,6,30,P.red,3.5,'f');T(c,'Ga 儲槽',64,252,{s:18,c:P.blu});
   POLY(c,[[160,192],[160,208],[292,201],[292,199]],P.mut,1);
   POLY(c,[[160,188],[160,212],[296,202],[296,198]],P.blu,.35);T(c,'W 針＋液態 Ga 膜',150,282,{s:18});
   POLY(c,[[288,192],[288,208],[306,200]],P.blu,.8);T(c,'Taylor cone',196,170,{s:18,c:P.blu});
   R(c,336,150,8,42,P.ink);R(c,336,208,8,42,P.ink);T(c,'萃取 4–10 kV',300,140,{s:18});
-  for(const x of [420,500]){c.strokeStyle=P.ink;c.lineWidth=2;c.beginPath();c.ellipse(x,200,8,40,0,0,7);c.stroke()}T(c,'離子透鏡',430,140,{s:18});
+  for(const x of [420,500])RING(c,x,200,9,40,P.mut,6,'b');T(c,'離子透鏡',430,140,{s:18});
   for(const ang of [-1,0,1])for(let k=0;k<4;k++){const f=(t*.8+k/4+ang*.13)%1,x=lerp(306,590,f);const spread=x<420?(x-306)/114*16*ang:x<500?16*ang*(1-(x-420)/80*.6):16*ang*.4*(1-(x-500)/90);this.ion(c,x,200+spread,P.red)}
+  for(const x of [420,500])RING(c,x,200,9,40,P.mut,6,'f');
   R(c,588,190,10,20,P.ink);T(c,'光點 ~20 nm',440,262,{s:20,c:P.red,w:600});
   for(const d of [-1,1]){WAVE(c,300,200+d*6,330,200+d*30,P.mut,2,2,1.5)}
   T(c,'Ga mp 29.76 °C',60,340,{s:20,c:P.blu});
  }
  if(s===4){
-  const half=(x0,mode)=>{R(c,x0,250,280,100,P.blu2);for(let i=0;i<9;i++)for(let j=0;j<3;j++)C(c,x0+20+i*30+(j%2)*15,262+j*26,9,P.blu);
-   for(let i=0;i<6;i++){const xx=x0+35+i*42,yy=262+(i%2)*26;C(c,xx,yy,6,mode?P.mut:P.red)}
+  const half=(x0,mode)=>{SLAB(c,x0,250,264,100);for(let i=0;i<9;i++)for(let j=0;j<3;j++)C(c,x0+14+i*28+(j%2)*14,264+j*26,10,P.blu);
+   for(let i=0;i<6;i++){const xx=x0+28+i*42,yy=264+(i%2)*26;C(c,xx,yy,7,mode?P.mut:P.red)}
    const f=ease(p);
-   if(!mode){C(c,lerp(x0+140,x0+90,f),lerp(250,135,f),10,P.blu);T(c,'+',lerp(x0+140,x0+90,f),lerp(250,135,f)+1,{s:16,a:'center',b:'middle',c:P.bg,w:600});C(c,lerp(x0+150,x0+190,f*.4),lerp(252,230,f*.4),6,P.red);if(f>.3){T(c,'M⁺',x0+104,lerp(250,135,f)-6,{w:600,c:P.blu})}T(c,'O 帶走電子',x0+150,215,{s:18,c:P.red})}
-   else{const ex=lerp(x0+140,x0+150,f),ey=lerp(250,135,f);C(c,ex,ey,10,P.red);T(c,'−',ex,ey+1,{s:16,a:'center',b:'middle',c:P.bg,w:600});if(f<.5)C(c,lerp(x0+120,ex,f*2),lerp(262,ey,f*2),4,P.blu);if(f>.3)T(c,'X⁻',ex+16,ey-6,{w:600,c:P.red});T(c,'電子轉移給濺出粒子',x0+20,215,{s:18,c:P.blu})}
+   if(!mode){C(c,lerp(x0+140,x0+90,f),lerp(250,135,f),10,P.blu);T(c,'+',lerp(x0+140,x0+90,f),lerp(250,135,f)+1,{s:16,a:'center',b:'middle',c:P.bg,w:600});C(c,lerp(x0+150,x0+190,f*.4),lerp(252,230,f*.4),6,P.red);if(f>.3){T(c,'M⁺',x0+104,lerp(250,135,f)-6,{w:600,c:P.blu})}T(c,'O 帶走電子',x0+150,205,{s:18,c:P.red})}
+   else{const ex=lerp(x0+140,x0+150,f),ey=lerp(250,135,f);C(c,ex,ey,10,P.red);T(c,'−',ex,ey+1,{s:16,a:'center',b:'middle',c:P.bg,w:600});if(f<.5)C(c,lerp(x0+120,ex,f*2),lerp(262,ey,f*2),4,P.blu);if(f>.3)T(c,'X⁻',ex+16,ey-6,{w:600,c:P.red});T(c,'電子轉移給濺出粒子',x0+20,205,{s:18,c:P.blu})}
   };
   half(10,0);half(310,1);L(c,300,30,300,360,P.line,1.5);
   T(c,'O₂⁺：M–O 鍵',20,40,{w:600,c:P.red});T(c,'功函數↑ → 正離子↑',20,70,{s:20});
@@ -1251,26 +1295,26 @@ init(){const r=rng(3),o=[...Array(128).keys()].map(i=>[i,r()]).sort((a,b)=>a[1]-
  this.fly=[];for(let i=0;i<12;i++){const a=-Math.PI*(.15+r()*.7);this.fly.push([Math.cos(a)*(90+r()*120),Math.sin(a)*(80+r()*140)])}},
 chain(c,x0,y0,n,off=0,skip){for(let i=0;i<n;i++){if(skip&&skip(i))continue;const x=x0+i*20,y=y0-(i%2)*10;if(i<n-1&&!(skip&&skip(i+1)))L(c,x,y,x+20,y0-((i+1)%2)*10,P.ink,3);if(i%3===1){L(c,x,y,x,y-16,P.ink,2);C(c,x,y-20,5,P.red)}C(c,x,y,7,P.mut,P.ink,1.5)}},
 spec(c,peaks,lab,col){const x0=360,y0=330,w=225,h=200;L(c,x0,y0,x0+w,y0,P.ink,1.5);L(c,x0,y0,x0,y0-h,P.ink,1.5);T(c,'m/z →',x0+w-50,y0+22,{s:18,c:P.mut});T(c,'0',x0-4,y0+22,{s:16,c:P.mut});T(c,'200',x0+w-30,y0+42,{s:16,c:P.mut});
- peaks.forEach(([m,v])=>R(c,x0+m/220*w-2.5,y0-v*h*.9,5,v*h*.9,col));if(lab)T(c,lab,x0+6,y0-h-8,{s:18,c:col,w:600})},
+ peaks.forEach(([m,v])=>R(c,x0+m/220*w-2.5,y0-v*h*.9,5,v*h*.9,col));if(lab)T(c,lab,592,y0-h-8,{s:18,c:col,w:600,a:'right'})},
 grid(c,frac,layer,rate,t){const gx=30,gy=96,cs=20,NX=16,NY=8;T(c,'表面最上層（俯視）',gx,gy-14,{s:20});
  const nrm=Math.floor(frac*NX*NY);for(let i=0;i<NX*NY;i++){const x=gx+(i%NX)*cs,y=gy+Math.floor(i/NX)*cs;C(c,x+cs/2,y+cs/2,cs/2-1.5,this.rk[i]<nrm?P.line:(layer%2?P.mut:P.blu))}
  if(rate){const n=rate>5?14:1;for(let k=0;k<n;k++){const h=Math.floor(t*rate)*31+k*97,i=(h*2654435761>>>0)%(NX*NY);C(c,gx+(i%NX)*cs+cs/2,gy+Math.floor(i/NX)*cs+cs/2,5,P.red)}}},
-side(c,d,t,n,lab,col){const sx=380,sy=110;T(c,'側視',sx,sy-14,{s:20,c:P.mut});R(c,sx,sy,200,200,P.blu2);for(let j=0;j<8;j++)L(c,sx,sy+j*12,sx+200,sy+j*12,P.line,1);
- if(d>0)POLY(c,[[sx+30,sy],[sx+45,sy+d],[sx+155,sy+d],[sx+170,sy]],P.bg);
- for(let k=0;k<n;k++){const f=(t*(n>1?2:.5)+k/n)%1;C(c,lerp(sx+60+k*20,sx+80+k*15,f),lerp(20,sy,f),5,P.red)}T(c,'一次離子',sx+120,40,{s:18,c:P.red});T(c,lab,sx+20,sy+240,{s:20,c:col})},
+side(c,d,t,n,lab,col){const sx=380,sy=110;SLAB(c,sx,sy,200,200);for(let j=1;j<8;j++)L(c,sx,sy+j*12,sx+200,sy+j*12,P.line,1);
+ if(d>0)CUT(c,[[sx+30,sy],[sx+45,sy+d],[sx+155,sy+d],[sx+170,sy]]);
+ for(let k=0;k<n;k++){const f=(t*(n>1?2:.5)+k/n)%1;C(c,lerp(sx+60+k*20,sx+80+k*15,f),lerp(20,sy,f),5,P.red)}T(c,'一次離子',sx+120,40,{s:18,c:P.red});T(c,'側視',sx,sy-28,{s:20,c:P.mut});T(c,lab,sx+20,sy+240,{s:20,c:col})},
 draw(c,s,p,t){
  if(s===0){
   L(c,300,20,300,360,P.line,1.5);
-  R(c,20,230,260,90,P.blu2);this.chain(c,40,220,11);T(c,'表面吸附的有機分子',30,200-50,{s:18,c:P.mut});
+  SLAB(c,20,234,250,86,P.blu2,24);this.chain(c,48,222,10);T(c,'表面吸附的有機分子',30,160,{s:18,c:P.mut});
   T(c,'需求：分子鑑定',20,40,{w:600});A(c,150,66,150,120,P.blu,2.5);T(c,'Static：要大碎片',60,350,{w:600,c:P.blu});
-  R(c,320,160,260,160,P.blu2);const r=[[350,190],[420,280],[470,220],[530,300],[560,180],[390,250]];r.forEach(([x,y])=>C(c,x,y,5,P.red));T(c,'塊材中的微量摻雜',330,150,{s:18,c:P.mut});
+  SLAB(c,320,176,250,144);const r=[[350,205],[420,280],[470,220],[530,300],[552,205],[390,250]];r.forEach(([x,y])=>C(c,x,y,5,P.red));T(c,'塊材中的微量摻雜',330,154,{s:18,c:P.mut});
   T(c,'需求：元素定量',320,40,{w:600});A(c,450,66,450,140,P.red,2.5);T(c,'Dynamic：要大量離子',320,350,{w:600,c:P.red});
   const g=(t*.8)%1;c.globalAlpha=1-g;C(c,lerp(150,150,g),lerp(140,90,g),6,P.blu);c.globalAlpha=1;
   return}
  if(s===7){
   const rows=[['10^{−5}',16,'16 s'],['10^{−7}',1600,'1600 s ≈ 26.6 min'],['10^{−9}',1.6e5,'1.6×10⁵ s'],['10^{−11}',1.6e7,'1.6×10⁷ s']];
   TM(c,'t_{m} = 10^{15} / (I_{p} y)',20,44,{w:600,c:P.red});T(c,'I_p（A/cm²）',20,86,{s:18,c:P.mut});T(c,'t_m（對數長度）',180,86,{s:18,c:P.mut});
-  rows.forEach(([ip,tm,lab],i)=>{const y=126+i*62,g=ease(cl(p*1.4-i*.15)),w=(Math.log10(tm)+.2)*42*g;TM(c,ip,20,y+12,{w:600});R(c,180,y-4,w,22,i<2?P.red:P.blu);T(c,lab,190+w,y+13,{s:18})});
+  rows.forEach(([ip,tm,lab],i)=>{const y=126+i*62,g=ease(cl(p*1.4-i*.15)),w=(Math.log10(tm)+.2)*42*g;TM(c,ip,20,y+12,{w:600});R(c,180,y-4,w,22,i<2?P.red:P.blu);T(c,lab,202+w,y+13,{s:18})});
   T(c,'dynamic 區',590,160,{s:18,c:P.red,a:'right'});T(c,'static 區',590,284,{s:18,c:P.blu,a:'right'});
   return}
  if(s===8){
@@ -1282,7 +1326,7 @@ draw(c,s,p,t){
  if(s===2){const tt=p*1500,fr=tt/1.6e5;this.grid(c,fr,0,1.5,t);T(c,`分析 ${Math.round(tt)} s → 移除 ${(fr*100).toFixed(2)}%`,30,290,{s:20,w:600,c:P.blu});TM(c,'I_{p} = 10^{−9} A/cm^{2}（< 1 nA/cm^{2}）',30,326,{s:20});this.side(c,0,t,1,'表面幾乎沒變',P.blu);return}
  if(s===4){const tt=p*52,ly=Math.floor(tt/16);this.grid(c,(tt%16)/16,ly,40,t);T(c,`分析 ${tt.toFixed(0)} s → 已挖掉 ${ly} 層`,30,290,{s:20,w:600,c:P.red});TM(c,'I_{p} = 10^{−5} A/cm^{2}',30,326,{s:20});this.side(c,(tt/16)*12,t,5,'坑越挖越深',P.red);return}
  if(s===3||s===5){
-  R(c,20,250,320,110,P.blu2);for(let i=0;i<16;i++)C(c,30+i*20,262,8,P.blu);
+  SLAB(c,14,254,316,106,P.blu2,26);ROWS(c,[...Array(16).keys()].map(i=>30+i*20),262,9,P.blu,2,8,7);for(let i=0;i<16;i++)C(c,30+i*20,262,9.5,P.blu);
   const st=s===3,hit=st?cl(p/.3):cl(p/.2),fl=st?cl((p-.3)/.6):cl((p-.2)/.7);
   const ix=lerp(40,150,ease(hit)),iy=lerp(30,234,ease(hit));if(hit<1){L(c,40,30,ix,iy,P.red,st?2:4,[5,4]);C(c,ix,iy,st?6:9,P.red)}
   T(c,st?'低能量、低電流':'高能量、高電流',30,30,{s:20,c:P.red,w:600});
@@ -1291,14 +1335,14 @@ draw(c,s,p,t){
    if(fl>.4)T(c,'整塊大碎片脫附',30,200,{s:20,c:P.blu,w:600});T(c,'electronic sputtering',170,350-14+0,{s:18,c:P.blu});
    if(p>.55)this.spec(c,[[15,.45],[29,.38],[43,.3],[57,.22],[91,.85],[105,.6],[149,.3],[193,.32],[208,.55]],'高 m/z 分子碎片、parent ion',P.blu)}
   else{if(fl<=0)this.chain(c,60,236,11);else{this.fly.forEach(([vx,vy],i)=>{if(i>=11)return;const x=60+i*20+vx*fl,y=236-(i%2)*10+vy*fl;c.globalAlpha=1-fl*.5;C(c,x,y,6,P.mut,P.ink,1.5);c.globalAlpha=1});
-    for(let i=0;i<16;i++)C(c,30+i*20+Math.sin(t*25+i)*3*(1-fl),262,8,P.blu)}
+    for(let i=0;i<16;i++)C(c,30+i*20+Math.sin(t*25+i)*3*(1-fl),262,9.5,P.blu)}
    if(fl>.4)T(c,'碎成原子、小叢集',170,60,{s:20,c:P.red,w:600});T(c,'knock-on cascade',170,350-14,{s:18,c:P.red});
    if(p>.55)this.spec(c,[[1,.55],[12,1],[13,.7],[14,.5],[15,.35],[16,.42],[24,.22],[26,.18],[28,.12]],'以低 m/z 元素離子為主',P.red)}
   return}
  if(s===6){
-  const D=ease(p)*170,sx=30,sy=80;R(c,sx,sy,290,240,P.blu2);for(let j=1;j<20;j++)L(c,sx,sy+j*12,sx+290,sy+j*12,P.line,1);
+  const D=ease(p)*170,sx=30,sy=80;SLAB(c,sx,sy,290,240);for(let j=1;j<20;j++)L(c,sx,sy+j*12,sx+290,sy+j*12,P.line,1);
   R(c,sx,sy+100,290,10,P.red2);T(c,'摻雜層',sx+4,sy+96,{s:18,c:P.red});
-  POLY(c,[[sx+40,sy],[sx+70,sy+D],[sx+220,sy+D],[sx+250,sy]],P.bg);
+  CUT(c,[[sx+40,sy],[sx+70,sy+D],[sx+220,sy+D],[sx+250,sy]]);
   for(let k=0;k<5;k++){const f=(t*2+k/5)%1;C(c,lerp(sx+100+k*20,sx+110+k*18,f),lerp(10,sy+D,f),5,P.red)}
   const ex=Math.round(2+ease(p)*5);TM(c,`累積二次離子 ~10^{${ex}} 個`,sx,362,{s:18,c:P.red});
   const x0=360,y0=330,w=225,h=230;L(c,x0,y0,x0+w,y0,P.ink,1.5);L(c,x0,y0,x0,y0-h,P.ink,1.5);T(c,'深度 →',x0+w-58,y0+22,{s:18,c:P.mut});T(c,'濃度（log）',x0+4,y0-h-8,{s:18,c:P.mut});
@@ -1320,7 +1364,7 @@ draw(c,s,p,t){
  const px=360,py=120,pw=225,ph=200;
  const axes=()=>{R(c,px,py,pw,ph,null,P.line,1.5);T(c,'depth profile（log）',px,py-10,{s:18,c:P.mut});T(c,'深度 →',px+pw-60,py+ph+22,{s:18,c:P.mut})};
  if(s<=1){
-  R(c,20,110,320,250,P.blu2);L(c,20,150,340,150,P.ink,2);POLY(c,[[20,110],[340,110],[340,150],[20,150]],P.bg);T(c,'坑底',24,142,{s:18,c:P.mut});
+  SLAB(c,20,150,312,210);T(c,'坑底',24,130,{s:18,c:P.mut});
   const m=s===1?ease(p):0;
   this.mk.forEach(([x,dz,ph])=>C(c,x,Math.max(162,Math.min(348,236+dz*m*30+(ph-.5)*4)),4.5,P.blu));
   T(c,'標記層',250,226,{s:18,c:P.blu});
@@ -1329,15 +1373,15 @@ draw(c,s,p,t){
   if(s===1&&p>.5)T(c,'拖尾',px+150,py+80,{s:18,c:P.red});
   return}
  if(s===2){
-  [[30,'1.5 keV',30],[190,'12 keV',90]].forEach(([x,l,d],i)=>{R(c,x,130,140,220,P.blu2);L(c,x,150,x+140,150,P.ink,2);POLY(c,[[x,130],[x+140,130],[x+140,150],[x,150]],P.bg);
-   c.globalAlpha=.25;c.fillStyle=P.red;c.beginPath();c.ellipse(x+70,150+d*.5*ease(p),50,d*.55*ease(p)+1,0,0,7);c.fill();c.globalAlpha=1;A(c,x+70,70,x+70,150,P.red,2.5);T(c,l,x+40,60,{w:600,c:i?P.red:P.blu});T(c,'mixing 範圍',x+20,370,{s:18,c:P.mut})});
+  [[30,'1.5 keV',30],[190,'12 keV',90]].forEach(([x,l,d],i)=>{SLAB(c,x,150,140,200);
+   DROP(c,x+70,150,d*1.25*ease(p)+2,30+d*.8*ease(p),P.red);A(c,x+70,70,x+70,150,P.red,2.5);T(c,l,x+40,60,{w:600,c:i?P.red:P.blu});T(c,'mixing 範圍',x+20,370,{s:18,c:P.mut})});
   axes();this.prof(c,px,py,pw,ph,.035,.001,P.ink,[3,4]);this.prof(c,px,py,pw,ph,.04,.07*ease(p)+.001,P.blu);this.prof(c,px,py,pw,ph,.05,.25*ease(p)+.001,P.red,[8,5]);
   T(c,'零能量（外插）',px+4,py+ph+44,{s:16,c:P.ink});T(c,'1.5 keV',px+96,py+150,{s:16,c:P.blu});T(c,'12 keV',px+150,py+70,{s:18,c:P.red});
   return}
  if(s===3){
   const rot=p>.5,amp=rot?lerp(18,4,ease((p-.5)*2)):lerp(2,18,ease(p*2));
-  R(c,20,110,320,250,P.blu2);const pts=[[20,110]];for(let i=0;i<=40;i++){const x=20+i*8;pts.push([x,170+this.rough[i]*amp+Math.sin(i*1.7)*amp*.4])}pts.push([340,110]);POLY(c,pts,P.bg);PL(c,pts.slice(1,-1),P.ink,2);
-  L(c,20,236,340,236,P.blu,4);T(c,'標記層',250,226,{s:18,c:P.blu});
+  const pts=[];for(let i=0;i<=40;i++){const x=20+i*7.8;pts.push([x,170+this.rough[i]*amp+Math.sin(i*1.7)*amp*.4])}SLAB(c,20,215,312,145);RIB(c,pts);c.fillStyle=P.blu2;PATH(c,[...pts,[332,216],[20,216]]);c.fill();PL(c,pts,mix(P.blu2,P.ink,.5),1.5);
+  L(c,20,236,332,236,P.blu,4);T(c,'標記層',250,226,{s:18,c:P.blu});
   T(c,rot?'旋轉樣品 → 坑底變平':'晶面優先濺射 → 坑底變粗糙',24,92,{s:20,c:rot?P.blu:P.red,w:600});
   if(rot){c.strokeStyle=P.blu;c.lineWidth=3;c.beginPath();c.arc(180,300,30,t*3,t*3+4.5);c.stroke()}
   axes();this.prof(c,px,py,pw,ph,.03+amp/300,.001,rot?P.blu:P.red);
@@ -1355,9 +1399,9 @@ const quad={name:'四極桿 mass filter',steps:[
 traj(k,q){const y0=190;if(k===0)return [70+q*470,y0+22*Math.sin(q*28)];if(k===1){const a=8*Math.exp(q*4.6);return [70+q*470,y0+a*Math.sin(q*40)]}return [70+q*470,y0+6*Math.sin(q*14)+130*q*q]},
 run(c,k,q,col,lab){const pts=[];let hit=null;for(let i=0;i<=120;i++){const qq=q*i/120,pt=this.traj(k,qq);if(Math.abs(pt[1]-190)>66){hit=pt;break}pts.push(pt)}PL(c,pts,col,2.5);const e=hit||pts[pts.length-1];if(hit){L(c,e[0]-8,e[1]-8,e[0]+8,e[1]+8,col,3);L(c,e[0]-8,e[1]+8,e[0]+8,e[1]-8,col,3)}else C(c,e[0],e[1],8,col);if(lab)T(c,lab,Math.min(e[0]+10,440),e[1]-14,{c:col,s:20})},
 draw(c,s,p,t){
- const ph=Math.sin(t*9);c.globalAlpha=.75;R(c,110,100,400,24,ph>0?P.red:P.blu);R(c,110,256,400,24,ph>0?P.blu:P.red);c.globalAlpha=1;
- T(c,'+(U + V cos ωt)',115,93,{s:20});T(c,'−(U + V cos ωt)',115,304,{s:20});
- R(c,40,176,30,28,P.mut);T(c,'離子源',30,168,{s:20});R(c,548,165,16,50,P.ink);T(c,'偵測器',512,240,{s:20});
+ const ph=Math.sin(t*9);c.globalAlpha=.4;CYL(c,136,122,392,20,ph>0?P.blu:P.red);CYL(c,136,234,392,20,ph>0?P.red:P.blu);c.globalAlpha=1;CYL(c,110,98,400,30,ph>0?P.red:P.blu);CYL(c,110,254,400,30,ph>0?P.blu:P.red);
+ T(c,'+(U + V cos ωt)',115,88,{s:20});T(c,'−(U + V cos ωt)',115,308,{s:20});
+ R(c,40,176,30,28,P.mut);T(c,'離子源',30,158,{s:20});R(c,548,165,16,50,P.ink);T(c,'偵測器',512,240,{s:20});
  L(c,70,190,548,190,P.line,1.5,[5,5]);
  if(s===0){for(let x=150;x<500;x+=70){A(c,x,ph>0?130:250,x,ph>0?160:220,P.mut,2)}T(c,'RF 頻率約 MHz',380,175,{c:P.mut,s:20})}
  if(s===1)this.run(c,0,p,P.blu,'目標 m/z');
@@ -1366,7 +1410,7 @@ draw(c,s,p,t){
  if(s===4){const q=(t*.35)%1;this.run(c,0,q,P.blu);this.run(c,1,q,P.red);this.run(c,2,q,P.ink);
   L(c,70,368,560,368,P.mut,1.5);T(c,'m/z →',520,358,{s:20,c:P.mut});const cx=70+p*490;L(c,cx,318,cx,368,P.red,2);
   [[28,40],[69,30],[219,22]].forEach(([m,h])=>{const x=70+(m-10)/240*490;if(cx>=x){R(c,x-4,368-h,8,h,P.blu);T(c,String(m),x-10,368-h-6,{s:18,c:P.blu})}});
-  T(c,`目前通過 m/z ≈ ${Math.round(10+(cx-70)/490*240)}`,250,318,{s:20,c:P.red})}
+  T(c,`目前通過 m/z ≈ ${Math.round(10+(cx-70)/490*240)}`,300,318,{s:20,c:P.red})}
 }};
 
 const tof={name:'ToF 與 ion mirror',steps:[
@@ -1381,18 +1425,19 @@ draw(c,s,p,t){
  const M=[[28,P.blu],[52,P.red],[100,P.ink]];
  L(c,60,362,580,362,P.mut,1.5);T(c,'到達時間 t →',440,379,{s:18,c:P.mut});
  M.forEach(([m,col],i)=>T(c,`m/z ${m}`,20+i*90,40,{s:20,c:col,w:600}));
- if(s<4){R(c,40,110,12,80,P.mut);L(c,90,110,90,190,P.mut,2,[4,4]);R(c,90,112,470,76,null,P.line,1.5);R(c,560,115,14,70,P.ink);T(c,'偵測器',520,215,{s:20});T(c,'無場飛行區 L',250,102,{s:20,c:P.mut})}
+ if(s<4){R(c,40,110,12,80,P.mut);L(c,90,110,90,190,P.mut,2,[4,4]);TUBE(c,96,108,456,84,P.blu);R(c,560,115,14,70,P.ink);T(c,'偵測器',520,215,{s:20});T(c,'無場飛行區 L',250,96,{s:20,c:P.mut})}
  if(s===0){const r=10+p*30;c.globalAlpha=1-p;C(c,46,150,r,null,P.red,3);c.globalAlpha=1;M.forEach(([m,col],i)=>C(c,62,132+i*18,7,col));TM(c,'t_{0}',40,90,{c:P.red,w:600})}
  if(s===1)M.forEach(([m,col],i)=>C(c,lerp(62,90,ease(p)),132+i*18,7,col));
  if(s===2||s===3){const Tm=2.85,tau=p*Tm;const sp=s===3?[.94,1,1.06]:[1];
   M.forEach(([m,col],i)=>{sp.forEach((f,j)=>{const v=this.v(m)*f,x=Math.min(560,90+v*tau),y=132+i*18+(j-((sp.length-1)/2))*5;C(c,x,y,s===3?5:7,col);const ta=470/v;if(tau>=ta){const X=60+ta/Tm*500;R(c,X-1.5,362-(s===3?28:46),3,s===3?28:46,col)}})});
   if(s===2)T(c,'t ∝ √m',260,250,{c:P.blu,w:600});else T(c,'同質量、不同動能 → 峰變寬',190,250,{c:P.red})}
- if(s===4){R(c,40,120,12,40,P.mut);for(let i=0;i<7;i++)L(c,470+i*16,105,470+i*16,250,P.mut,1+i*.25);T(c,'反射場',490,272,{s:20,c:P.mut});R(c,70,214,14,34,P.ink);T(c,'偵測器',20,272,{s:20});
+ if(s===4){R(c,40,120,12,40,P.mut);for(let i=0;i<7;i++)RING(c,474+i*16,180,13,76,P.mut,3+i*.5,'b');T(c,'反射場',490,280,{s:20,c:P.mut});R(c,70,214,14,34,P.ink);T(c,'偵測器',20,272,{s:20});
   L(c,90,140,470,140,P.line,1.5,[5,5]);L(c,90,230,470,230,P.line,1.5,[5,5]);
   const Tm=5.4,tau=p*Tm,D=760;
   M.forEach(([m,col],i)=>{const v0=this.v(m)*1.8,a=2*v0*v0/D;[.94,1,1.06].forEach((f,j)=>{const v=v0*f,t1=380/v,tm=2*v/a;let x,y;
    if(tau<t1){x=90+v*tau;y=140}else if(tau<t1+tm){const u=tau-t1;x=470+v*u-.5*a*u*u;y=140+u/tm*90}else{const u=tau-t1-tm;x=Math.max(84,470-v*u);y=230}
    const off=(i-1)*6+(j-1)*2;C(c,x,y+off,5,col);const ta=t1+tm+380/v;if(tau>=ta){const X=60+ta/Tm*500;R(c,X-1.5,334,3,28,col)}})});
+  for(let i=0;i<7;i++)RING(c,474+i*16,180,13,76,P.mut,3+i*.5,'f');
   T(c,'快的鑽得深、走得遠 → 一起到',150,195,{c:P.blu,s:20})}
 }};
 
@@ -1406,17 +1451,17 @@ D(s,p){return [lerp(18,55,p),lerp(55,66,p),lerp(66,72,p),lerp(72,90,p),lerp(90,9
 prof(edge){const pts=[];for(let i=0;i<=100;i++){const u=i/100,pk=Math.exp(-(((u-.45)/(edge?.11:.06))**2));let v=pk*(edge?.82:1)+(edge?(u>.4?.18*(1-Math.exp(-(u-.4)*8)):0.03)+.05:.02);pts.push([70+u*480,368-v*66])}return pts},
 draw(c,s,p,t){
  const D=this.D(s,p),y0=170;
- R(c,0,y0,W,120,P.blu2);R(c,0,226,W,10,P.red2);T(c,'摻雜層',8,222,{s:20,c:P.red});
- POLY(c,[[120,y0],[175,y0+D],[425,y0+D],[480,y0]],P.bg);
+ SLAB(c,0,y0,W,120);R(c,0,226,W,10,P.red2);T(c,'摻雜層',8,222,{s:20,c:P.red});
+ CUT(c,[[120,y0],[175,y0+D],[425,y0+D],[480,y0]]);
  R(c,250,8,100,40,P.pan,P.ink);T(c,'分析器',300,35,{a:'center',s:20});
  const sweep=300+130*Math.sin(t*3.2);
  const spOn=s===3?(t%2.4)<1.8:s<=1||s===4;
  const anOn=s===2||s===4||(s===3&&!spOn);
  if(spOn&&s!==4){L(c,40,20,sweep,y0+D,P.red,4);T(c,'sputter beam',20,70,{c:P.red,s:20})}
  if(anOn&&s!==4&&(t*2%1)<.55){L(c,560,20,300,y0+D,P.blu,2.5);T(c,'analysis beam',440,70,{c:P.blu,s:20})}
- if(s===1){[[150,y0+D*.5],[450,y0+D*.5]].forEach(([x,y])=>A(c,x,y,x<300?270:330,52,P.red,2));A(c,300,y0+D,300,52,P.mut,2);T(c,'坑壁訊號混入',130,y0-12,{c:P.red,s:20})}
+ if(s===1){[[150,y0+D*.5],[450,y0+D*.5]].forEach(([x,y])=>A(c,x,y,x<300?270:330,52,P.red,2));A(c,300,y0+D,300,52,P.mut,2);T(c,'坑壁訊號混入',110,y0-26,{c:P.red,s:20})}
  if(s>=2){L(c,230,y0+D-6,370,y0+D-6,P.blu,2,[6,4]);R(c,240,y0+D-14,120,14,null,P.blu,1.5);A(c,300,y0+D-16,300,52,P.blu,2.5);if(s===2)T(c,'只收中央',380,y0+D-20,{c:P.blu,s:20})}
- if(s===3)T(c,spOn?'Sputter 中':'Analysis 脈衝',20,y0-14,{c:spOn?P.red:P.blu,w:600});
+ if(s===3)T(c,spOn?'Sputter 中':'Analysis 脈衝',20,y0-26,{c:spOn?P.red:P.blu,w:600});
  L(c,70,368,550,368,P.mut,1.5);T(c,'深度 →',490,358,{s:20,c:P.mut});T(c,'濃度（log）',70,302,{s:20,c:P.mut});
  if(s===1||s===4)PL(c,this.prof(true),P.red,2.5,s===4?[6,4]:null);
  if(s===4)PL(c,this.prof(false),P.blu,3);
@@ -1433,18 +1478,19 @@ init(){const N=20,b=[];const bumps=[[.3,.35,.2],[.7,.62,.22],[.42,.8,.13]];const
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/(N-1),v=j/(N-1),e=.012,gx=(h(u+e,v)-h(u-e,v))/(2*e),gy=(h(u,v+e)-h(u,v-e))/(2*e),sec=Math.sqrt(1+gx*gx+gy*gy);b.push(Math.min(1,.22+.3*(Math.min(sec,4)-1)+(h(u,v)>0?.08:0)))}this.b=b;this.N=N},
 draw(c,s,p,t){
  const cx=140,N=this.N;
- R(c,110,8,60,24,P.ink);T(c,'電子槍',178,28,{s:20});
- c.strokeStyle=P.ink;c.lineWidth=2;c.beginPath();c.ellipse(cx,88,46,8,0,0,7);c.stroke();T(c,'聚光鏡',192,82,{s:20});
- R(c,92,136,12,22,P.red);R(c,176,136,12,22,P.red);T(c,'掃描線圈',192,150,{s:20,c:P.red});
- c.beginPath();c.ellipse(cx,196,46,8,0,0,7);c.stroke();T(c,'物鏡',192,200,{s:20});
- R(c,30,290,220,26,P.pan,P.ink,1.5);T(c,'樣品',36,340,{s:20});
- [[85,288,16],[170,288,20],[120,288,10]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,Math.PI,0);c.fillStyle=P.mut;c.fill()});
- R(c,232,206,44,30,P.blu2,P.blu);T(c,'SE 偵測器',204,256,{s:20,c:P.blu});
+ R(c,110,8,60,24,P.ink);T(c,'電子槍',188,28,{s:20});
+ RING(c,cx,88,46,11,P.mut,9,'b');T(c,'聚光鏡',192,82,{s:20});
+ R(c,92,136,12,22,P.red);R(c,176,136,12,22,P.red);T(c,'掃描線圈',204,150,{s:20,c:P.red});
+ RING(c,cx,196,46,11,P.mut,9,'b');T(c,'物鏡',192,200,{s:20});
+ SLAB(c,24,290,220,26,P.blu2,18);T(c,'樣品',36,340,{s:20});
+ [[85,288,16],[170,288,20],[120,288,10]].forEach(([x,y,r])=>{SH(c,x+6,y,r*1.4,5,.3);DOME(c,x,y,r,P.mut)});
+ BOX(c,236,206,40,28,P.blu);T(c,'SE 偵測器',204,256,{s:20,c:P.blu});
  const ip=s===4?p:(t*.12)%1,k=Math.min(N*N-1,Math.floor(ip*N*N)),col=k%N,row=Math.floor(k/N),sx=48+col/(N-1)*184;
  c.globalAlpha=.4;c.fillStyle=P.blu;
  if(s===0){c.beginPath();c.moveTo(cx-6,32);c.lineTo(cx+6,32);c.lineTo(cx+34,88);c.lineTo(cx-34,88);c.fill();c.globalAlpha=1;for(let i=0;i<6;i++){const y=32+((t*80+i*10)%56);C(c,cx+((i*13)%20-10)*(y-32)/56*2.5,y,3,P.blu)}}
  else if(s===1){const f=ease(p);c.beginPath();c.moveTo(cx-6,32);c.lineTo(cx+6,32);c.lineTo(cx+lerp(34,22,f),88);c.lineTo(cx+lerp(22,10,f),196);c.lineTo(cx+lerp(14,1.5,f),288);c.lineTo(cx-lerp(14,1.5,f),288);c.lineTo(cx-lerp(22,10,f),196);c.lineTo(cx-lerp(34,22,f),88);c.fill();c.globalAlpha=1}
  else{c.beginPath();c.moveTo(cx-6,32);c.lineTo(cx+6,32);c.lineTo(cx+5,147);c.lineTo(sx+1.5,288);c.lineTo(sx-1.5,288);c.lineTo(cx-5,147);c.fill();c.globalAlpha=1;C(c,sx,288,4,P.red)}
+ RING(c,cx,88,46,11,P.mut,9,'f');RING(c,cx,196,46,11,P.mut,9,'f');
  if(s>=3){for(let i=0;i<3;i++){const f=((t*1.6+i/3)%1);const x=lerp(sx,240,f),y=lerp(286,224,f)-Math.sin(f*Math.PI)*24;C(c,x,y,3.5,P.red)}}
  const ix=330,iy=34,cs=12.5;R(c,ix-2,iy-2,N*cs+4,N*cs+4,null,P.line,1.5);T(c,'螢幕影像',ix,iy-10,{s:20});
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const id=j*N+i;let f=P.pan;if(s===4&&id<=k){const g=Math.round(25+this.b[id]*225);f=`rgb(${g},${g},${g})`}c.fillStyle=f;c.fillRect(ix+i*cs,iy+j*cs,cs-.5,cs-.5)}
@@ -1462,19 +1508,19 @@ const mc={name:'電子與樣品的作用',steps:[
 init(){const r=rng(7),tr=[];for(let k=0;k<46;k++){let x=300,y=70,a=Math.PI/2+(r()-.5)*.2;const pts=[[x,y]];let bse=false;const n=40+Math.floor(r()*55);for(let i=0;i<n;i++){a+=(r()-.5)*1.5;x+=Math.cos(a)*5.5;y+=Math.sin(a)*5.5;pts.push([x,y]);if(y<70){bse=true;pts.push([x+Math.cos(a)*14,y+Math.sin(a)*14]);break}}tr.push({pts,bse})}this.tr=tr;this.xr=[];for(let k=0;k<40;k++){const q=tr[k%tr.length].pts;this.xr.push(q[Math.floor(r()*q.length)])}},
 draw(c,s,p,t){
  const y0=70;
- if(s<5){R(c,0,y0,W,H-y0,P.blu2);L(c,0,y0,W,y0,P.ink,2);T(c,'樣品表面',10,y0-8,{s:20})}
+ if(s<5){SLAB(c,0,y0,W,H-y0);if(s)DROP(c,300,y0,215*(s===1?ease(p):1),250*(s===1?ease(p):1),P.blu);T(c,'樣品表面',10,y0-22,{s:20})}
  if(s<5){c.globalAlpha=.45;POLY(c,[[296,0],[304,0],[301,y0],[299,y0]],P.blu,.5);c.globalAlpha=1;if(s===0)for(let i=0;i<4;i++)C(c,300,((t*90+i*18)%y0),3.5,P.blu);T(c,'一次電子',312,30,{s:20,c:P.blu})}
  if(s>=1&&s<5){const f=s===1?p:1;for(const tr of this.tr){const n=Math.max(2,Math.floor(tr.pts.length*f));const pts=tr.pts.slice(0,n);c.globalAlpha=s===3&&!tr.bse?.15:s>=2&&!tr.bse?.3:.6;PL(c,pts,tr.bse&&s>=3?P.blu:P.ink,tr.bse&&s>=3?2.2:1.2)}c.globalAlpha=1}
  if(s===2){R(c,0,y0,W,8,P.red,null);c.globalAlpha=1;T(c,'SE 逃逸深度 50–500 Å（放大示意）',20,368,{s:20,c:P.red});
   const src=[[300,y0],...this.tr.filter(q=>q.bse).slice(0,4).map(q=>q.pts[q.pts.length-2])];src.forEach(([x],i)=>{const f=(t*.9+i*.23)%1;WAVE(c,x,y0,x+(i%2?1:-1)*20*f,y0-40*f,P.red,3,2,2)})}
  if(s===3){this.tr.filter(q=>q.bse).forEach(q=>{const n=q.pts.length;A(c,q.pts[n-2][0],q.pts[n-2][1],q.pts[n-1][0],q.pts[n-1][1],P.blu,2.5)});T(c,'BSE：能量接近入射，產率隨 Z↑',20,368,{s:20,c:P.blu})}
  if(s===4){this.xr.forEach(([x,y],i)=>{if(Math.sin(t*6+i*1.7)>.2){C(c,x,y,4,P.red)}});T(c,'X-ray 來自整個體積',20,y0+34,{s:20,c:P.red});
-  const ax=500,ay=250;C(c,ax,ay,8,P.ink);C(c,ax,ay,30,null,P.mut,1.5);C(c,ax,ay,52,null,P.mut,1.5);T(c,'K',ax+10,ay-24,{s:18,c:P.mut});T(c,'L',ax+20,ay-46,{s:18,c:P.mut});
+  const ax=500,ay=250;C(c,ax,ay,60,P.bg);SHELL(c,ax,ay,52);SHELL(c,ax,ay,30);C(c,ax,ay,10,P.red);C(c,ax,ay,30,null,P.mut,1.5);C(c,ax,ay,52,null,P.mut,1.5);T(c,'K',ax+10,ay-24,{s:18,c:P.mut});T(c,'L',ax+20,ay-46,{s:18,c:P.mut});
   if(p<.33){const f=p/.33;C(c,lerp(ax-90,ax-30,f),lerp(ay-60,ay,f),5,P.blu);C(c,ax-30,ay,5,P.ink)}
   else if(p<.66){const f=(p-.33)/.33;C(c,lerp(ax-30,ax-110,f),lerp(ay,ay+40,f),5,P.ink);C(c,lerp(ax+52,ax+30,f),ay,5,P.ink);A(c,ax+50,ay-10,ax+34,ay-10,P.red,1.5)}
   else{const f=(p-.66)/.34;C(c,ax+30,ay,5,P.ink);WAVE(c,ax+30,ay,ax+30+60*f,ay+40*f,P.red,4,3,2.5);TM(c,'E_{Kα} = E_{K} − E_{L}',ax-80,ay+80,{s:20,c:P.red})}}
- if(s===5){L(c,0,120,W,120,P.ink,2);R(c,0,120,W,H-120,P.blu2);
-  const drop=(x,d,w,lab)=>{POLY(c,[[x,120],[x-w*.25,120+d*.18],[x-w/2,120+d*.5],[x-w*.4,120+d*.85],[x,120+d],[x+w*.4,120+d*.85],[x+w/2,120+d*.5],[x+w*.25,120+d*.18]],P.red,.3);T(c,lab,x,110,{a:'center',s:20})};
+ if(s===5){SLAB(c,0,120,W,H-120);
+  const drop=(x,d,w,lab)=>{DROP(c,x,120,d,w,P.red);L(c,x,40+(lab==='低 kV'?20:0),x,120,P.blu,lab==='低 kV'?3:5);T(c,lab,x,lab==='低 kV'?50:30,{a:'center',s:20})};
   const g=ease(Math.min(1,p*1.5));drop(110,lerp(30,60,g),lerp(30,60,g),'低 kV');drop(300,lerp(60,210,g),lerp(60,170,g),'高 kV');drop(490,lerp(50,110,g),lerp(60,140,g),'高 kV＋高 Z');
   T(c,'作用體積示意',20,360,{s:20,c:P.mut})}
 }};
@@ -1491,7 +1537,7 @@ draw(c,s,p,t){
  if(s===4){
   const rows=[['W 熱游離','~2700 K',6,'~2 eV','~10⁻³ Pa'],['LaB₆','~1800 K',7,'~1.5 eV','~10⁻⁵ Pa'],['Schottky','~1800 K',8,'~0.7 eV','~10⁻⁷ Pa'],['Cold FE','室溫',9,'~0.3 eV','~10⁻⁸ Pa']];
   R(c,0,0,W,H,P.bg);T(c,'亮度（A/cm²·sr，約）',190,40,{s:20,c:P.mut});T(c,'能量分散',450,40,{s:20,c:P.mut});
-  rows.forEach((r,i)=>{const y=80+i*70,g=ease(cl(p*1.4-i*.12));T(c,r[0],20,y+8,{w:600});T(c,r[1]+' · '+r[4],20,y+34,{s:18,c:P.mut});R(c,190,y-8,(r[2]-5)*55*g,22,P.blu);T(c,'10'+['⁶','⁷','⁸','⁹'][i],190+(r[2]-5)*55*g+6,y+10,{s:20,c:P.blu});R(c,450,y-8,[60,45,22,10][i]*g*1.5,22,P.red);T(c,r[3],455+[60,45,22,10][i]*g*1.5,y+10,{s:20,c:P.red})});return}
+  rows.forEach((r,i)=>{const y=80+i*70,g=ease(cl(p*1.4-i*.12));T(c,r[0],20,y+8,{w:600});T(c,r[1]+' · '+r[4],20,y+34,{s:18,c:P.mut});R(c,190,y-8,(r[2]-5)*55*g,22,P.blu);T(c,'10'+['⁶','⁷','⁸','⁹'][i],190+(r[2]-5)*55*g+18,y+10,{s:20,c:P.blu});R(c,450,y-8,[60,45,22,10][i]*g*1.5,22,P.red);T(c,r[3],468+[60,45,22,10][i]*g*1.5,y+10,{s:20,c:P.red})});return}
  const mode=s<=1?'th':s===2?'sk':'fe';
  const vac=mode==='sk'?168:130,sl=mode==='sk'?.28:mode==='fe'?2.2:0,cc=mode==='th'?0:400;
  const dm=sl?Math.sqrt(cc/sl):0;const V=x=>{const d=x-200;if(!sl)return vac;const y=vac+sl*d+cc/(d+1.5);return d<dm?Math.min(EF+30,y):y};
@@ -1523,11 +1569,11 @@ const sebse={name:'SE 與 BSE',steps:[
 init(){const r=rng(21);const walk=(x,y,a,n)=>{const pts=[[x,y]];for(let i=0;i<n;i++){a+=(r()-.5)*1.1;x+=Math.cos(a)*7;y+=Math.sin(a)*7;if(y<110){pts.push([x,108]);break}pts.push([x,y])}return pts};
  this.pp=walk(300,110,Math.PI/2,46);this.se=this.pp.filter((q,i)=>i%3===1);
  this.b1=[[300,110],[296,140],[280,175],[250,190],[225,170],[215,140],[208,110],[200,90]];this.b2=[[300,110],[306,150],[330,185],[365,200],[392,175],[400,140],[404,110],[412,88]]},
-surf(c,y=110){R(c,0,y,W,H-y,P.blu2);L(c,0,y,W,y,P.ink,2)},
+surf(c,y=110){SLAB(c,0,y,W,H-y)},
 beam(c,x=300,y=110){POLY(c,[[x-4,0],[x+4,0],[x+1,y],[x-1,y]],P.blu,.5)},
 sq(c,x,y,dx,dy,f){WAVE(c,x,y,x+dx*f,y+dy*f,P.red,3,2,2)},
 draw(c,s,p,t){
- if(s===0){this.surf(c);R(c,0,110,W,22,P.red2);T(c,'SE 逃得出來的深度：50–500 Å（示意放大）',20,100,{s:18,c:P.red});this.beam(c);T(c,'一次電子',312,30,{s:18,c:P.blu});
+ if(s===0){this.surf(c);R(c,0,110,W,22,P.red2);T(c,'SE 逃得出來的深度：50–500 Å（示意放大）',20,86,{s:18,c:P.red});this.beam(c);T(c,'一次電子',312,30,{s:18,c:P.blu});
   const n=Math.max(2,Math.floor(this.pp.length*cl(p*1.2)));PL(c,this.pp.slice(0,n),P.ink,2);
   this.se.forEach(([x,y],i)=>{const idx=this.pp.findIndex(q=>q[0]===x&&q[1]===y);if(idx>=n)return;const ok=y<132;const f=cl((p*1.2*this.pp.length-idx)/10);if(ok){this.sq(c,x,y,(i%2?1:-1)*22,-60,f)}else{c.globalAlpha=1-f*.8;C(c,x+(i%2?6:-6)*f,y,4,P.red);c.globalAlpha=1}});
   T(c,'深處的 SE：被吸收',40,330,{s:18,c:P.mut});T(c,'非彈性散射打出外層電子',40,360,{s:18,c:P.ink});
@@ -1540,19 +1586,19 @@ draw(c,s,p,t){
  if(s===2){
   const panes=[[20,'平面',1],[215,'傾斜面',1.7],[410,'邊緣',2.6]];
   panes.forEach(([x0,lab,yl],k)=>{const bx=x0+85;
-   if(k===0){R(c,x0,150,170,150,P.blu2);L(c,x0,150,x0+170,150,P.ink,2);c.globalAlpha=.25;c.fillStyle=P.red;c.beginPath();c.ellipse(bx,180,30,30,0,0,7);c.fill();c.globalAlpha=1;R(c,bx-30,150,60,9,P.red)}
-   if(k===1){POLY(c,[[x0,250],[x0+170,130],[x0+170,300],[x0,300]],P.blu2);L(c,x0,250,x0+170,130,P.ink,2);const sy=250-(bx-x0)*120/170;c.globalAlpha=.25;c.fillStyle=P.red;c.beginPath();c.ellipse(bx,sy+30,30,30,0,0,7);c.fill();c.globalAlpha=1;POLY(c,[[bx-45,sy+32],[bx+20,sy-14],[bx+26,sy-6],[bx-39,sy+40]],P.red,1)}
-   if(k===2){POLY(c,[[x0,150],[x0+95,150],[x0+95,300],[x0,300]],P.blu2);L(c,x0,150,x0+95,150,P.ink,2);L(c,x0+95,150,x0+95,300,P.ink,2);c.globalAlpha=.25;c.fillStyle=P.red;c.beginPath();c.ellipse(x0+80,180,30,30,0,0,7);c.fill();c.globalAlpha=1;R(c,x0+50,150,45,9,P.red);R(c,x0+86,150,9,60,P.red)}
+   if(k===0){SLAB(c,x0,150,160,140);DROP(c,bx,150,66,62,P.red);R(c,bx-30,150,60,9,P.red)}
+   if(k===1){SLAB(c,x0,250,160,40);RIB(c,[[x0,250],[x0+160,137]]);c.fillStyle=mix(P.blu2,P.ink,.3);PATH(c,[[x0+160,137],[x0+175,122],[x0+175,275],[x0+160,290]]);c.fill();POLY(c,[[x0,250],[x0+160,137],[x0+160,290],[x0,290]],P.blu2);const sy=250-(bx-x0)*120/170;DROP(c,bx,sy,66,62,P.red);POLY(c,[[bx-45,sy+32],[bx+20,sy-14],[bx+26,sy-6],[bx-39,sy+40]],P.red,1)}
+   if(k===2){SLAB(c,x0,150,95,140);c.save();c.beginPath();c.rect(x0,150,95,140);c.clip();DROP(c,x0+80,150,66,62,P.red);c.restore();R(c,x0+50,150,45,9,P.red);R(c,x0+86,150,9,60,P.red)}
    const by=k===1?250-(bx-x0)*120/170:150;L(c,k===2?x0+80:bx,60,k===2?x0+80:bx,by,P.blu,3);
-   T(c,lab,x0+10,90,{w:600});const g=ease(cl(p*1.3-k*.15));R(c,x0+10,330,yl*55*g,18,P.red);T(c,`SE 產率 ×${yl}`,x0+10,322,{s:16,c:P.mut});
+   T(c,lab,x0+10,90,{w:600});const g=ease(cl(p*1.3-k*.15));R(c,x0+10,330,yl*55*g,18,P.red);T(c,`SE 產率 ×${yl}`,x0+10,313,{s:16,c:P.mut});
    for(let j=0;j<Math.round(yl*2);j++){const f=(t*.8+j/(yl*2))%1;const ox=k===2&&j%2?x0+95:k===2?x0+70:bx,oy=k===2&&j%2?175:by;this.sq(c,ox,oy,(k===2&&j%2?28:(j%2?16:-16)),(k===2&&j%2?-10:-50),f)}});
   TM(c,'δ ∝ 1/cos θ',230,40,{w:600,c:P.red});
   return}
  if(s===3){
-  R(c,0,260,W,120,P.blu2);POLY(c,[[150,260],[200,190],[250,260]],P.blu2);PL(c,[[0,260],[150,260],[200,190],[250,260],[600,260]],P.ink,2);
+  SLAB(c,0,260,W,120);SH(c,262,254,52,9,.25);RIB(c,[[150,260],[200,190],[250,260]]);c.fillStyle=mix(P.blu2,P.ink,.06);PATH(c,[[150,260],[200,190],[250,260]]);c.fill();
   R(c,520,170,50,50,P.pan,P.ink,2);for(let i=0;i<5;i++)L(c,514,174+i*10,514,180+i*10,P.red,3);T(c,'E-T 偵測器',480,160,{s:18});T(c,'+300 V 柵極',480,244,{s:18,c:P.red});
-  c.strokeStyle=P.blu;c.lineWidth=5;c.beginPath();c.ellipse(210,40,70,12,0,0,7);c.stroke();T(c,'環形 BSE 偵測器',290,46,{s:18,c:P.blu});
-  POLY(c,[[206,0],[214,0],[211,214],[209,214]],P.blu,.45);
+  RING(c,210,40,62,13,P.blu,13,'b');T(c,'環形 BSE 偵測器',296,46,{s:18,c:P.blu});
+  POLY(c,[[206,0],[214,0],[211,214],[209,214]],P.blu,.45);RING(c,210,40,62,13,P.blu,13,'f');
   const src=[[211,215],[180,225],[235,232],[160,250]];
   for(let k=0;k<6;k++){const f=(t*.5+k/6)%1,[x0,y0]=src[k%4];const cx=lerp(x0,300,.5),cy=y0+40;const x=(1-f)**2*x0+2*(1-f)*f*cx+f*f*545,y=(1-f)**2*y0+2*(1-f)*f*cy+f*f*195;C(c,x,y,4,P.red)}
   T(c,'SE（低能量）被柵極吸過去',300,320,{s:18,c:P.red});T(c,'連背面的 SE 也收得到',300,348,{s:18,c:P.red});
@@ -1564,12 +1610,12 @@ draw(c,s,p,t){
   nuc(160,'輕原子（C）：偏轉小',false);nuc(460,'重原子（Au）：大角度反彈',true);T(c,'原子核',438,212,{s:16,c:P.red});
   const x0=60,y0=365,w=480,h=90;L(c,x0,y0,x0+w,y0,P.ink,1.5);L(c,x0,y0,x0,y0-h,P.ink,1.5);T(c,'Z →',x0+w-24,y0-6,{s:16,c:P.mut});
   const eta=z=>-.0254+.016*z-1.86e-4*z*z+8.3e-7*z*z*z;const pts=[];for(let z=6;z<=90;z+=2)pts.push([x0+z/90*w,y0-eta(z)/.6*h]);PL(c,pts,P.blu,2.5);TM(c,'η（BSE）',x0+w-100,y0-h+4,{s:16,c:P.blu});
-  L(c,x0,y0-.1/.6*h,x0+w,y0-.1/.6*h,P.red,2,[5,4]);TM(c,'δ（SE）≈ 0.1',x0+260,y0-.1/.6*h+20,{s:16,c:P.red});
+  L(c,x0,y0-.1/.6*h,x0+w,y0-.1/.6*h,P.red,2,[5,4]);TM(c,'δ（SE）≈ 0.1',x0+260,y0-.1/.6*h-6,{s:16,c:P.red});
   return}
  if(s===5){
-  R(c,20,120,560,70,P.blu2);L(c,20,120,580,120,P.ink,2);POLY(c,[[200,120],[240,80],[280,120]],P.blu2);PL(c,[[200,120],[240,80],[280,120]],P.ink,2);
-  c.beginPath();c.arc(390,120,22,Math.PI,0);c.fillStyle=P.ink;c.fill();c.beginPath();c.arc(480,120,16,Math.PI,0);c.fill();
-  T(c,'凸起（同成分）',190,68,{s:18});T(c,'高 Z 顆粒',420,80,{s:18});T(c,'低 Z 基質',30,170,{s:18,c:P.blu});
+  SLAB(c,20,120,548,66,P.blu2,20);RIB(c,[[200,120],[240,80],[280,120]]);c.fillStyle=mix(P.blu2,P.ink,.06);PATH(c,[[200,120],[240,80],[280,120]]);c.fill();
+  for(const [x,r] of [[390,22],[480,16]]){SH(c,x+8,118,r*1.5,6,.3);DOME(c,x,118,r,P.ink)}
+  T(c,'凸起（同成分）',190,68,{s:18});T(c,'高 Z 顆粒',420,74,{s:18});T(c,'低 Z 基質',30,170,{s:18,c:P.blu});
   const img=(x0,lab,mode)=>{R(c,x0,220,260,110,'rgb(70,70,70)');const g=v=>`rgb(${v},${v},${v})`;
    if(mode==='se'){c.fillStyle=g(120);c.beginPath();c.moveTo(x0+75,330);c.lineTo(x0+105,240);c.lineTo(x0+135,330);c.fill();c.strokeStyle=g(235);c.lineWidth=4;c.beginPath();c.moveTo(x0+75,330);c.lineTo(x0+105,240);c.lineTo(x0+135,330);c.stroke();[[x0+175,22],[x0+225,16]].forEach(([x,r])=>{C(c,x,280,r,g(110),g(240),4)})}
    else{c.fillStyle=g(95);c.beginPath();c.moveTo(x0+75,330);c.lineTo(x0+105,240);c.lineTo(x0+135,330);c.fill();[[x0+175,22],[x0+225,16]].forEach(([x,r])=>C(c,x,280,r,g(235)))}
@@ -1602,7 +1648,7 @@ init(){const r=rng(11),ch=[],N=200;const pk=[[.277,.12],[.525,.55],[.705,.18],[1
 draw(c,s,p,t){
  const ax=190,ay=200,rK=42,rL=80,rM=118;
  if(s<=1){
-  C(c,ax,ay,14,P.ink);[rK,rL,rM].forEach(r=>C(c,ax,ay,r,null,P.mut,1.5));
+  [rM,rL,rK].forEach(r=>{SHELL(c,ax,ay,r);C(c,ax,ay,r,null,P.mut,1.5)});C(c,ax,ay,16,P.red);
   T(c,'K',ax-8,ay-rK+18,{s:18,c:P.mut});T(c,'L',ax-8,ay-rL+18,{s:18,c:P.mut});T(c,'M',ax-8,ay-rM+18,{s:18,c:P.mut});
   const on=(r,d)=>[ax+r*Math.cos(d*Math.PI/180),ay+r*Math.sin(d*Math.PI/180)];
   [45,135,225,315,90,270].forEach(d=>{const q=on(rL,d);C(c,q[0],q[1],6,P.ink)});
@@ -1635,8 +1681,8 @@ draw(c,s,p,t){
   TM(c,'√ν ∝ (Z − σ)',110,96,{w:600,c:P.red});TM(c,'E_{Kα} ≈ 10.2 eV·(Z − 1)^{2}',110,130,{s:20,c:P.blu});
   return}
  if(s===3){
-  R(c,230,110,230,170,P.blu2,P.blu);R(c,222,110,8,170,P.mut);T(c,'薄窗',196,102,{s:18,c:P.mut});
-  R(c,230,100,230,8,P.red);R(c,230,282,230,8,P.ink);T(c,'+',466,112,{w:600,c:P.red});T(c,'−',466,294,{w:600});
+  SLAB(c,230,110,230,170,P.blu2,12);R(c,222,110,7,170,P.mut);T(c,'薄窗',196,102,{s:18,c:P.mut});
+  R(c,230,102,230,8,P.red);R(c,230,282,230,8,P.ink);T(c,'+',466,112,{w:600,c:P.red});T(c,'−',466,294,{w:600});
   T(c,'Si(Li) / SDD（冷卻）',250,314,{s:20,c:P.blu});
   const f0=cl(p/.3);WAVE(c,30,195,lerp(30,300,f0),195,P.red,5,Math.max(1,f0*6),2.5);if(p<.3)T(c,'X-ray',40,170,{s:20,c:P.red});
   if(p>=.3){const f=ease(cl((p-.3)/.55));for(let i=0;i<14;i++){const jx=300+((i*37)%60-30)*(.4+f);C(c,jx,lerp(195,116,f),4,P.blu);C(c,jx+4,lerp(195,274,f),4.5,null,P.red,1.8)}
@@ -1653,11 +1699,11 @@ draw(c,s,p,t){
    T(c,'Fe Kα',X(6.40)+6,B-.66/this.mx*Hh,{s:18,c:P.red});T(c,'Fe Kβ',X(7.06)+6,B-.16/this.mx*Hh-6,{s:18,c:P.red});
    T(c,'bremsstrahlung 連續背景',190,B-60,{s:18,c:P.mut});T(c,'FWHM ≈ 130 eV',X(1.74)+8,B-Hh+34,{s:18,c:P.blu})}
   return}
- R(c,0,90,W,H-90,P.blu2);L(c,0,90,W,90,P.ink,2);POLY(c,[[296,0],[304,0],[301,90],[299,90]],P.blu,.5);T(c,'一次電子',312,30,{s:20,c:P.blu});
- const d=210,w=220,x=300;POLY(c,[[x,90],[x-w*.25,90+d*.18],[x-w/2,90+d*.5],[x-w*.4,90+d*.85],[x,90+d],[x+w*.4,90+d*.85],[x+w/2,90+d*.5],[x+w*.25,90+d*.18]],P.red,.14);
+ SLAB(c,0,90,W,H-90);POLY(c,[[296,0],[304,0],[301,90],[299,90]],P.blu,.5);T(c,'一次電子',312,30,{s:20,c:P.blu});
+ const d=210,w=220,x=300;DROP(c,x,90,d,w,P.red);
  this.xs.forEach(([a,b],i)=>{if(Math.sin(t*5+i*2.1)>0)C(c,a,b,3.5,P.red)});
  [[250,250],[330,200],[290,150]].forEach(([a,b],i)=>{const f=(t*.6+i/3)%1;WAVE(c,a,b,lerp(a,a+(i-1)*40+90,f),lerp(b,40,f),P.red,3,3,2)});
- R(c,0,90,W,5,P.red);T(c,'XPS／AES：< 10 nm',20,82,{s:20,c:P.red});
+ R(c,0,90,W,5,P.red);T(c,'XPS／AES：< 10 nm',20,68,{s:20,c:P.red});
  A(c,440,92,440,298,P.ink,1.5);A(c,440,298,440,92,P.ink,1.5);T(c,'EDS：~1 µm',450,200,{w:600});
  T(c,'✗ 化學態',20,330,{s:20,c:P.red});T(c,'✗ H、He',20,360,{s:20,c:P.red});T(c,'△ 輕元素靈敏度低',150,360,{s:20,c:P.mut});
 }};
@@ -1670,9 +1716,10 @@ const stm={name:'STM 掃描',steps:[
 [4.5,'為什麼看得到原子','距離每增加 1 Å，電流約降為 1/10，所以電流幾乎全來自針尖最前端那一顆原子 → 原子級解析度。STM 影像也反映局部電子態，樣品必須導電。']],
 init(){const a=[];for(let x=12;x<=600;x+=24)a.push([x,x<330?282:258]);this.a=a},
 top(x){let y=1e9;for(const [ax,ay] of this.a){const d=x-ax;if(Math.abs(d)<15)y=Math.min(y,ay-Math.sqrt(225-d*d))}return y===1e9?(x<330?278:254):y},
-tip(c,x,y,hl){POLY(c,[[x-42,y-125],[x+42,y-125],[x+10,y-22],[x-10,y-22]],P.mut,1);C(c,x-9,y-18,7,P.mut,P.ink,1);C(c,x+9,y-18,7,P.mut,P.ink,1);C(c,x,y-6,7,hl?P.red:P.mut,P.ink,1.5)},
+tip(c,x,y,hl){SH(c,x+10,this.top(x)+2,26,6,.35);POLY(c,[[x-42,y-125],[x+42,y-125],[x+10,y-22],[x-10,y-22]],P.mut,1);C(c,x-9,y-18,7,P.mut,P.ink,1);C(c,x+9,y-18,7,P.mut,P.ink,1);C(c,x,y-6,7,hl?P.red:P.mut,P.ink,1.5)},
 draw(c,s,p,t){
- R(c,0,258,W,70,P.blu2);for(const [x,y] of this.a){C(c,x,y,11,P.blu);C(c,x+12,y+22,9,P.blu,null)}
+ for(let z=3;z>0;z--)for(const [x,y] of this.a)BALL(c,x+z*8-24,y-z*7,12,mix(P.blu,P.bg,.2+z*.14));
+ for(const [x,y] of this.a)BALL(c,x+12,y+20,12,lo(P.blu,.25));for(const [x,y] of this.a)C(c,x,y,13,P.blu);
  const d0=24;let tx,ty;
  if(s===0||s===3){tx=s===3?180:180;ty=this.top(tx)-d0}
  else if(s===1){tx=30+p*540;ty=this.top(tx)-d0}
@@ -1682,7 +1729,7 @@ draw(c,s,p,t){
  if(s===0){A(c,tx+40,ty-2,tx+40,this.top(tx),P.ink,1.5);T(c,'d ≈ 5–10 Å',tx+48,ty+18,{s:20});TM(c,'I ∝ V·e^{−2κd}',300,60,{w:600,c:P.red});T(c,'偏壓 V',300,90,{s:20,c:P.mut})}
  if(s===3){const sy=this.top(tx);L(c,tx,ty-6,tx,sy,P.red,5);c.globalAlpha=.35;L(c,tx-9,ty-18,tx-14,sy,P.red,1.5);L(c,tx+9,ty-18,tx+14,sy,P.red,1.5);c.globalAlpha=1;T(c,'最前端原子貢獻大部分電流',260,80,{c:P.red});T(c,'d +1 Å → I 約 ÷10',260,112,{s:20})}
  if(s===1||s===2){L(c,30,372,570,372,P.mut,1.5);T(c,s===1?'z 訊號（形貌）':'電流 I',34,344,{s:20,c:P.mut});const pts=[];for(let x=30;x<=tx;x+=3){const v=s===1?(300-this.top(x))*1.1-30:Math.min(70,70*Math.exp(-((this.top(x)-226)-d0)/9));pts.push([x,372-Math.max(0,v)])}PL(c,pts,s===1?P.blu:P.red,2.5);
-  if(s===2&&tx>330&&tx<420)T(c,'太近：撞針風險',340,200,{c:P.red,s:20});if(s===1)T(c,'回饋調 z，I 固定',360,60,{s:20,c:P.blu})}
+  if(s===2&&tx>330&&tx<420)T(c,'太近：撞針風險',60,190,{c:P.red,s:20});if(s===1)T(c,'回饋調 z，I 固定',360,60,{s:20,c:P.blu})}
 }};
 
 const afm={name:'AFM 光槓桿與模式',steps:[
@@ -1693,7 +1740,7 @@ const afm={name:'AFM 光槓桿與模式',steps:[
 Hf(X){X=((X%600)+600)%600;return 290-34*Math.exp(-(((X-200)/38)**2))-20*Math.exp(-(((X-430)/24)**2))-(X>300&&X<360?10:0)},
 draw(c,s,p,t){
  const tx=330;let o=s===0?0:p*600;const under=this.Hf(tx+o),zs=s===0?0:290-under;
- const sp=[];for(let x=0;x<=W;x+=4)sp.push([x,this.Hf(x+o)+zs]);POLY(c,[...sp,[W,H],[0,H]],P.blu2,1);PL(c,sp,P.blu,2.5);
+ const sp=[];for(let x=0;x<=W;x+=4)sp.push([x,this.Hf(x+o)+zs]);RIB(c,sp,P.blu2,26);c.fillStyle=GR(c,0,250,0,H,[[0,P.blu2],[1,mix(P.blu2,P.ink,.16)]]);PATH(c,[...sp,[W,H],[0,H]]);c.fill();PL(c,sp,P.blu,2.5);SH(c,tx+16,284,30,7,.3);
  if(s===0||s===2)T(c,'樣品（壓電掃描器上下移動）',10,H-12,{s:20,c:P.blu});
  let apex=288,defl=0;
  if(s===0)defl=6*Math.sin(t*2.2);
@@ -1701,7 +1748,7 @@ draw(c,s,p,t){
  if(s===2){const ph=Math.sin(t*10);apex=290-30+30*ph;defl=apex-288}
  if(s===3){apex=290-26+5*Math.sin(t*14);defl=apex-288}
  const ex=320,ey=205+defl;
- R(c,70,190,50,40,P.ink);c.strokeStyle=P.ink;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(118,205);c.quadraticCurveTo(230,205+defl*.3,ex+12,ey);c.stroke();c.lineCap='butt';
+ R(c,70,190,50,40,P.ink);{const q=d=>{const a=[];for(let i=0;i<=20;i++){const u=i/20,v=1-u;a.push([v*v*118+2*u*v*230+u*u*(ex+12)+d,v*v*205+2*u*v*(205+defl*.3)+u*u*ey-d])}return a},f=q(0),b=q(11);c.fillStyle=hi(P.mut,.45);PATH(c,[...f,...b.reverse()]);c.fill();c.lineCap='round';PL(c,f,P.ink,6);c.lineCap='butt'}
  POLY(c,[[tx-11,ey+4],[tx+11,ey+4],[tx,apex]],P.mut,1);
  if(s===2&&apex>286)C(c,tx,apex+2,6,P.red);
  R(c,24,52,40,18,P.red);T(c,'雷射',22,44,{s:20,c:P.red});
@@ -1728,11 +1775,11 @@ init(){const nu=[],B=[];for(let v=400;v<=4000;v+=24){const S=Math.exp(-(((v-2300
 draw(c,s,p,t){
  const bx=170,by=200;
  const m=s===1?14*Math.sin(t*2.2):s===2?lerp(-18,18,p):0;
- R(c,14,186,30,28,P.red);T(c,'IR 光源',8,240,{s:20});
- L(c,bx-16,by+16,bx+16,by-16,P.ink,4);T(c,'分光鏡',bx-82,by+44,{s:20});
- L(c,bx-22,46,bx+22,46,P.ink,5);T(c,'固定鏡',bx+28,52,{s:20});
- const mxp=320+m;L(c,mxp,by-24,mxp,by+24,P.blu,5);T(c,'移動鏡',mxp-30,by-34,{s:20,c:P.blu});A(c,mxp-14,by+38,mxp+14,by+38,P.blu,1.5);
- R(c,bx-26,280,52,16,P.blu2,P.blu,1.5);T(c,'樣品',bx+32,294,{s:20});R(c,bx-18,330,36,24,P.ink);T(c,'偵測器',bx+26,350,{s:20});
+ R(c,14,186,28,28,P.red);T(c,'IR 光源',8,240,{s:20});
+ c.globalAlpha=.75;c.fillStyle=GR(c,bx-16,by-16,bx+24,by+16,[[0,hi(P.blu,.7)],[1,P.blu]]);PATH(c,[[bx-18,by+20],[bx+14,by-12],[bx+24,by-22],[bx-8,by+10]]);c.fill();c.globalAlpha=1;L(c,bx-18,by+20,bx+16,by-14,P.ink,4);T(c,'分光鏡',bx-82,by+44,{s:20});
+ R(c,bx-24,36,48,9,P.mut);T(c,'固定鏡',bx+40,52,{s:20});
+ const mxp=320+m;R(c,mxp,by-24,9,48,P.blu);T(c,'移動鏡',mxp-30,by-42,{s:20,c:P.blu});A(c,mxp-14,by+38,mxp+14,by+38,P.blu,1.5);
+ BOX(c,bx-26,280,52,14,mix(P.blu2,P.blu,.35));T(c,'樣品',bx+44,294,{s:20});R(c,bx-18,330,36,24,P.ink);T(c,'偵測器',bx+38,350,{s:20});
  c.globalAlpha=.55;L(c,44,by,bx,by,P.red,3);L(c,bx,by,bx,50,P.red,3);L(c,bx,by,mxp,by,P.red,3);L(c,bx+3,by,bx+3,330,P.red,3);c.globalAlpha=1;
  if(s===0){for(let i=0;i<3;i++){const f=(t*.7+i/3)%1;if(f<.4){C(c,lerp(44,bx,f/.4),by,5,P.red)}else{const g=(f-.4)/.6;C(c,bx,lerp(by,50,g),5,P.red);C(c,lerp(bx,mxp,g),by,5,P.red)}}}
  if(s>=1)T(c,`δ = 2Δx`,230,by+70,{s:20,c:P.blu});
@@ -1743,7 +1790,7 @@ draw(c,s,p,t){
  if(s>=3){A(c,px+pw/2,iy+ih+28,px+pw/2,sy-24,P.red,2);if(s===3)T(c,'FT',px+pw/2+8,sy-28,{s:20,c:P.red,w:600});
   const n=s===3?Math.floor(p*this.nu.length):this.nu.length;const pts=[];for(let k=this.nu.length-1,i=0;k>=this.nu.length-n;k--,i++){const v=this.nu[k],B=this.B[k],S=Math.exp(-(((v-2300)/1500)**2));pts.push([px+(4000-v)/3600*pw,sy+12+(1-B/S)*0+ (1-B/S)*90])}PL(c,pts,P.blu,2);
   if(s===4||p>.9){[[1715,'C=O',0],[2925,'C–H',-22],[3400,'O–H',0]].forEach(([v,l,dy])=>T(c,l,px+(4000-v)/3600*pw-14,sy+sh-6+dy,{s:18,c:P.red}))}}
- if(s===4){T(c,'所有波長同時量',20,30,{s:20,c:P.red,w:600})}
+ if(s===4){T(c,'所有波長同時量',14,130,{s:20,c:P.red,w:600})}
 }};
 
 const vib={name:'分子振動模式',steps:[
@@ -1757,28 +1804,29 @@ const vib={name:'分子振動模式',steps:[
 [3.5,'Wagging 搖擺（約 1300 cm⁻¹，平面外）','兩個 H 同時往紙面外（⊙）、再同時往紙面內（⊗）。'],
 [3.5,'Twisting 扭轉（約 1250 cm⁻¹，平面外）','一個 H 往紙面外、另一個往紙面內，交替進行。'],
 [5,'化學吸附 → red shift','NH₃ 以 N 的孤對電子配位到表面 Lewis acid（如 Zr⁴⁺），N 的電子密度被拉走，N–H 鍵變弱（k 變小）→ 振動變慢 → 往低波數移（red shift）。Red shift = 鍵變弱，blue shift = 鍵變強。']],
-spring(c,x1,y1,x2,y2,col){const n=9,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.moveTo(x1,y1);for(let i=1;i<n;i++){const f=i/n,o=(i%2?1:-1)*7;c.lineTo(x1+dx*f-uy*o,y1+dy*f+ux*o)}c.lineTo(x2,y2);c.stroke()},
+spring(c,x1,y1,x2,y2,col){const n=9,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.moveTo(x1,y1);for(let i=1;i<n;i++){const f=i/n,o=(i%2?1:-1)*7;c.lineTo(x1+dx*f-uy*o,y1+dy*f+ux*o)}c.lineTo(x2,y2);for(const [k,w] of [[lo(col,.3),4.5],[col,3],[hi(col,.6),1]]){c.strokeStyle=k;c.lineWidth=w;c.stroke()}},
 draw(c,s,p,t){
  const a=Math.sin(t*5),cy=180;
- if(s<=2){let Cx=300,Cy=cy,Lx=220,Ly=cy,Rx=380,Ry=cy;
+ if(s<=2){let Cx=300,Cy=cy,Lx=200,Ly=cy,Rx=400,Ry=cy;
   if(s===0){Lx-=16*a;Rx+=16*a}if(s===1){Lx+=12*a;Rx+=12*a;Cx-=20*a}if(s===2){Cy-=18*a;Ly+=9*a;Ry+=9*a}
-  for(const [x,y] of [[Lx,Ly],[Rx,Ry]]){const dx=x-Cx,dy=y-Cy,l=Math.hypot(dx,dy),nx=-dy/l*5,ny=dx/l*5;L(c,Cx+nx,Cy+ny,x+nx,y+ny,P.ink,3);L(c,Cx-nx,Cy-ny,x-nx,y-ny,P.ink,3)}
-  at(c,Lx,Ly,22,P.red,'O');at(c,Rx,Ry,22,P.red,'O');at(c,Cx,Cy,19,P.mut,'C');
-  T(c,'δ−',Lx-12,Ly-30,{s:18,c:P.red});T(c,'δ+',Cx-10,Cy-28,{s:18,c:P.mut});T(c,'δ−',Rx-12,Ry-30,{s:18,c:P.red});
+  for(const [x,r] of [[Lx,34],[Cx,30],[Rx,34]])SH(c,x+8,cy+66,r,7,.2);
+  for(const [x,y] of [[Lx,Ly],[Rx,Ry]]){const dx=x-Cx,dy=y-Cy,l=Math.hypot(dx,dy),nx=-dy/l*5,ny=dx/l*5;L(c,Cx+nx*1.2,Cy+ny*1.2,x+nx*1.2,y+ny*1.2,P.mut,6);L(c,Cx-nx*1.2,Cy-ny*1.2,x-nx*1.2,y-ny*1.2,P.mut,6)}
+  at(c,Lx,Ly,27,P.red,'O');at(c,Rx,Ry,27,P.red,'O');at(c,Cx,Cy,24,lo(P.mut,.3),'C',hi(P.mut,.9));
+  T(c,'δ−',Lx-12,Ly-36,{s:18,c:P.red});T(c,'δ+',Cx-10,Cy-34,{s:18,c:P.mut});T(c,'δ−',Rx-12,Ry-36,{s:18,c:P.red});
   const dx=(Cx-300)*-1+((Lx-220)+(Rx-380))*.5,dy=((Ly-cy)+(Ry-cy))-(Cy-cy)*.5;const mag=s===0?0:1;
   T(c,'偶極矩',90,322,{s:20,c:P.mut});L(c,190,316,510,316,P.line,1);
   if(mag){const vx=s===1?a*120:0,vy=s===2?a*40:0;A(c,350,316,350+vx+(s===2?0:0),316-vy+(s===2?0:0),P.red,3);if(s===2){}T(c,'偶極矩振盪 → IR active',200,360,{c:P.blu,w:600})}
   else{C(c,350,316,5,P.ink);T(c,'μ = 0 不變 → IR inactive',200,360,{c:P.red,w:600})}
   return}
- if(s<=8){const Cx=300,Cy=220;L(c,Cx,Cy,230,270,P.ink,4);L(c,Cx,Cy,370,270,P.ink,4);T(c,'R',214,292,{s:20});T(c,'R',372,292,{s:20});
+ if(s<=8){const Cx=300,Cy=220;SH(c,Cx+10,316,70,9,.2);L(c,Cx,Cy,230,270,P.mut,9);L(c,Cx,Cy,370,270,P.mut,9);T(c,'R',214,292,{s:20});T(c,'R',372,292,{s:20});
   let la=-35,ra=35,ll=80,rl=80,ls=1,rs=1,lsym='',rsym='';
   if(s===3){ll=80+10*a;rl=80+10*a}if(s===4){ll=80+10*a;rl=80-10*a}if(s===5){la=-35+12*a;ra=35-12*a}if(s===6){la=-35+14*a;ra=35+14*a}
   if(s===7){ls=rs=1+.22*a;lsym=rsym=a>0?'⊙':'⊗'}if(s===8){ls=1+.22*a;rs=1-.22*a;lsym=a>0?'⊙':'⊗';rsym=a>0?'⊗':'⊙'}
-  const H=(ang,len,sc,sym)=>{const r=ang*Math.PI/180,x=Cx+Math.sin(r)*len,y=Cy-Math.cos(r)*len;L(c,Cx,Cy,x,y,P.ink,3);C(c,x,y,13*sc,P.bg,P.ink,2);T(c,'H',x,y+1,{s:18,a:'center',b:'middle',w:600});if(sym)T(c,sym,x+(ang<0?-34:20),y-12,{s:22,c:P.red})};
-  H(la,ll,ls,lsym);H(ra,rl,rs,rsym);at(c,Cx,Cy,19,P.mut,'C');
+  const H=(ang,len,sc,sym)=>{const r=ang*Math.PI/180,x=Cx+Math.sin(r)*len,y=Cy-Math.cos(r)*len;L(c,Cx,Cy,x,y,P.mut,7*sc);C(c,x,y,17*sc,P.bg,P.ink,2);T(c,'H',x,y+1,{s:18,a:'center',b:'middle',w:600});if(sym)T(c,sym,x+(ang<0?-40:24),y-14,{s:22,c:P.red})};
+  H(la,ll,ls,lsym);H(ra,rl,rs,rsym);at(c,Cx,Cy,25,lo(P.mut,.3),'C',hi(P.mut,.9));
   T(c,s<=4?'伸縮：鍵長改變 → 高波數':'彎曲：鍵角改變 → 低波數',150,360,{c:s<=4?P.red:P.blu,w:600});return}
- R(c,0,300,W,80,P.blu2);T(c,'固體表面',10,370,{s:20,c:P.blu});at(c,430,318,18,P.blu,'Zr');
- const mol=(x,y,w,col)=>{const b=Math.sin(t*w)*8;[[-50,-40],[50,-40],[0,-62]].forEach(([dx,dy])=>{const l=Math.hypot(dx,dy),hx=x+dx*(1+b/l/1.2),hy=y+dy*(1+b/l/1.2);this.spring(c,x,y,hx,hy,col);C(c,hx,hy,11,P.bg,P.ink,2);T(c,'H',hx,hy+1,{s:16,a:'center',b:'middle',w:600})});at(c,x,y,17,P.blu,'N')};
+ SLAB(c,0,312,W,68,P.blu2,24);ROWS(c,[...Array(16).keys()].map(i=>i*40-10),322,15,P.blu,1,10,14);for(let i=0;i<16;i++)if(i!==11)C(c,i*40-10,322,17,P.blu);T(c,'固體表面',10,370,{s:20,c:P.blu});at(c,430,318,21,P.red,'Zr');
+ const mol=(x,y,w,col)=>{const b=Math.sin(t*w)*8;[[-50,-40],[50,-40],[0,-62]].forEach(([dx,dy])=>{const l=Math.hypot(dx,dy),hx=x+dx*(1+b/l/1.2),hy=y+dy*(1+b/l/1.2);this.spring(c,x,y,hx,hy,col);C(c,hx,hy,13,P.bg,P.ink,2);T(c,'H',hx,hy+1,{s:16,a:'center',b:'middle',w:600})});at(c,x,y,20,P.blu,'N')};
  mol(150,200,11,P.ink);mol(430,240,7.5,P.red);
  T(c,'自由 NH₃：振動較快',60,282,{s:20});
  A(c,430,258,430,298,P.red,2.5);T(c,'N 孤對電子 → Zr⁴⁺（Lewis acid）',260,60,{s:20,c:P.red});T(c,'N–H 變弱、振動變慢 → red shift',260,92,{s:20,c:P.red,w:600});
@@ -1792,8 +1840,8 @@ const atr={name:'ATR 全反射',steps:[
 [5,'dp 由什麼決定','$$d_p=\\frac{\\lambda}{2\\pi n_1\\sqrt{\\sin^2\\theta-(n_2/n_1)^2}}$$。波長越長（波數越低）→ dp 越大；n₁ 越大或 θ 越大 → dp 越小。選晶體時先看 ATR range 是否涵蓋目標波數，再比 dp。']],
 pts:[[20,110],[85,185],[130,230],[220,140],[310,230],[400,140],[490,230],[522,198],[585,132]],
 draw(c,s,p,t){
- R(c,0,230,W,110,P.red2);TM(c,'樣品 n_{2}',10,330,{s:20,c:P.red});
- POLY(c,[[60,230],[540,230],[490,140],[110,140]],P.blu,.22);PL(c,[[60,230],[540,230],[490,140],[110,140],[60,230]],P.blu,2);TM(c,'ATR 晶體 n_{1}（高折射率）',200,128,{s:20,c:P.blu});
+ SLAB(c,0,230,W,110,P.red2,22);TM(c,'樣品 n_{2}',10,330,{s:20,c:P.red});
+ {const q=[[60,230],[540,230],[490,140],[110,140]],b=q.map(([x,y])=>[x+22,y-22]);c.globalAlpha=.2;c.fillStyle=P.blu;PATH(c,b);c.fill();c.globalAlpha=.5;c.fillStyle=GR(c,110,118,510,140,[[0,hi(P.blu,.75)],[.5,hi(P.blu,.4)],[1,hi(P.blu,.7)]]);PATH(c,[q[3],q[2],b[2],b[3]]);c.fill();c.fillStyle=lo(P.blu,.15);PATH(c,[q[1],q[2],b[2],b[1]]);c.fill();c.globalAlpha=.24;c.fillStyle=GR(c,60,140,540,230,[[0,hi(P.blu,.6)],[.45,P.blu],[1,hi(P.blu,.3)]]);PATH(c,q);c.fill();c.globalAlpha=1}PL(c,[[60,230],[540,230],[490,140],[110,140],[60,230]],P.blu,2);TM(c,'ATR 晶體 n_{1}（高折射率）',130,108,{s:20,c:P.blu});
  if(s===0){PL(c,ptOn(this.pts,ease(p)*.55),P.red,4)}
  else if(s<3){PL(c,this.pts,P.red,3.5);}
  else{for(let i=1;i<this.pts.length;i++){const k=Math.min(3,Math.floor((i-1)/2));c.globalAlpha=1-k*.2;L(c,this.pts[i-1][0],this.pts[i-1][1],this.pts[i][0],this.pts[i][1],P.red,4.5-k)}c.globalAlpha=1;A(c,522,198,585,132,P.red,2)}
