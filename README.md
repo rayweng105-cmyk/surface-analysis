@@ -1,0 +1,12 @@
+# 表面分析
+
+表面分析期末複習 App：SIMS、SEM、STM、AFM、FTIR 的動畫、模擬器、題庫與閃卡。純靜態網頁，可安裝到主畫面，開過一次後離線也能用。
+
+- 網站（開啟 GitHub Pages 後）：https://rayweng105-cmyk.github.io/surface-analysis/
+- 內容、題庫、動畫都在 `index.html`。
+- 作答紀錄存在瀏覽器的 localStorage（`sa-final-v1`），不會跨裝置同步。
+- `sw.js` 負責離線快取。只改 `index.html` 不用動它；更換字型、KaTeX 或圖示時把 `VERSION` 加 1。
+- `fonts/noto-serif-tc-subset.woff2` 只包含目前頁面用到的字；新增內容若有新字，會以系統字型顯示。
+- 本機預覽：`python3 -m http.server`，再開 http://localhost:8000/
+
+KaTeX 採 MIT 授權，Literata 與 Noto Serif TC 採 OFL 授權，授權檔放在各自資料夾。

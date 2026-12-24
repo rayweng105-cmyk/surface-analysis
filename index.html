@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表面分析期末複習</title>
+<meta name="description" content="表面分析期末互動複習：SIMS、SEM、STM、AFM、FTIR 的動畫、模擬器、題庫與閃卡">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="表面分析">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<style>
+.katex{font-size:1.1em}.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}.katex-display>.katex{text-align:left;padding-left:.4em}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mut:light-dark(#575d6b,#a0a7b5);--line:light-dark(#d6dae2,#2b313c);--pan:light-dark(#f2f4f7,#181c24);--red:light-dark(#c1121f,#ff6b72);--blu:light-dark(#0b4f8a,#6cb2f0);--blu2:light-dark(#e2ecf6,#142538);--red2:light-dark(#fbe6e7,#3a191c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Literata,"Noto Serif TC",serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0 0 .45em}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(27px,4vw,38px)}h3{font-size:19px;line-height:1.3}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button,.btn{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.pri{background:var(--blu)!important;border-color:var(--blu)!important;color:var(--bg)!important}
+.scroll{overflow-x:auto}.note{font-size:14px;color:var(--mut)}.lead{color:var(--mut);max-width:70ch;margin:0 0 18px}
+.f-b{fill:var(--blu)}.f-r{fill:var(--red)}.f-i{fill:var(--ink)}.f-m{fill:var(--mut)}.f-p{fill:var(--blu2)}.f-bg{fill:var(--bg)}.s-b{stroke:var(--blu)}.s-r{stroke:var(--red)}.s-i{stroke:var(--ink)}.s-m{stroke:var(--mut)}.s-l{stroke:var(--line)}.nf{fill:none}
+svg text{font-family:Literata,"Noto Serif TC",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mut);font-size:14px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+nav .row{display:flex;gap:2px;max-width:1240px;margin:auto;padding:4px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover{background:var(--pan)}
+nav{position:sticky;top:0}
+</style>
+<nav aria-label="章節"><div class="row scroll">
+<a href="#top">總覽</a><a href="#principles">原理速記</a><a href="#sims">SIMS</a><a href="#sem">SEM</a><a href="#spm">STM · AFM</a><a href="#ir">FTIR</a><a href="#compare">比較表</a><a href="#bank">題庫</a><a href="#cards">閃卡</a>
+</div></nav>
+
+<style>
+#top{padding-bottom:20px}
+#hero{width:100%;height:auto;display:block;max-height:54vh;margin:4px 0 10px}
+#hero a:hover text.t1{fill:var(--red)}
+.t1{font-size:24px;font-weight:600}.t2{font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:flex-end}
+.stat b{display:block;font-size:32px;line-height:1;color:var(--blu);font-weight:600}
+.stat span{font-size:14px;color:var(--mut)}
+.stats .go{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){#hero .t2{display:none}#hero .t1{font-size:46px}}
+</style>
+<header class="band" id="top"><div class="wrap">
+<h1>表面分析期末複習</h1>
+<p class="lead">範圍：SIMS、SEM、STM、AFM、FTIR。點下面圖上的儀器，就會跳到它的互動模擬；題庫收錄 2026、2025 作業，以及 2022、2024、2025 期末考題，附詳解。</p>
+<svg id="hero" viewBox="0 0 1000 380" role="img" aria-label="五種表面分析技術作用在同一塊樣品上的示意圖">
+<defs>
+<pattern id="atoms" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="10.5" class="f-b" opacity=".8"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-r"/></marker>
+</defs>
+<rect x="0" y="268" width="1000" height="112" class="f-p"/>
+<rect x="0" y="244" width="1000" height="26" fill="url(#atoms)"/>
+<text x="20" y="362" class="t2 f-b">樣品表面</text>
+<a href="#sims">
+<text x="20" y="40" class="t1 f-i">SIMS</text><text x="20" y="64" class="t2 f-m">離子濺射 → 二次離子</text>
+<line x1="28" y1="96" x2="90" y2="234" class="s-r" stroke-width="3" marker-end="url(#ah)"/>
+<circle cx="44" cy="132" r="7" class="f-r"/><circle cx="63" cy="174" r="7" class="f-r"/>
+<line x1="104" y1="246" x2="150" y2="168" class="s-b" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="108" y1="246" x2="180" y2="208" class="s-b" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="100" y1="246" x2="122" y2="130" class="s-m" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="150" cy="166" r="10" class="f-b"/><text x="145" y="171" class="t2 f-bg">+</text>
+<circle cx="182" cy="206" r="10" class="f-b"/><text x="177" y="211" class="t2 f-bg">−</text>
+<circle cx="122" cy="128" r="7" class="f-m"/>
+</a>
+<a href="#sem">
+<text x="232" y="40" class="t1 f-i">SEM</text><text x="232" y="64" class="t2 f-m">電子束 → SE、BSE</text>
+<rect x="272" y="80" width="56" height="20" rx="4" class="f-i"/>
+<polygon points="281,100 319,100 303,244 297,244" class="f-b" opacity=".35"/>
+<ellipse cx="300" cy="150" rx="34" ry="7" class="nf s-i" stroke-width="2"/>
+<path d="M300 256C262 262 256 340 300 354C344 340 338 262 300 256Z" class="f-r" opacity=".18"/>
+<path d="M306 242q8-12 17-5t16-7t15-9" class="nf s-r" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="356" y="214" class="t2 f-r">SE</text>
+</a>
+<a href="#spm">
+<text x="440" y="40" class="t1 f-i">STM</text><text x="440" y="64" class="t2 f-m">穿隧電流</text>
+<rect x="466" y="86" width="68" height="18" rx="3" class="f-i"/>
+<polygon points="476,104 524,104 502,226 498,226" class="f-m"/>
+<line x1="500" y1="229" x2="500" y2="244" class="s-r" stroke-width="3" stroke-dasharray="3 3"/>
+<text x="510" y="240" class="t2 f-r">e⁻</text>
+</a>
+<a href="#spm">
+<text x="606" y="40" class="t1 f-i">AFM</text><text x="606" y="64" class="t2 f-m">原子力 → 懸臂偏折</text>
+<rect x="612" y="86" width="36" height="16" rx="3" class="f-r"/>
+<polyline points="648,96 744,176 826,104" class="nf s-r" stroke-width="2"/>
+<rect x="818" y="80" width="36" height="36" class="f-p s-b" stroke-width="2"/>
+<line x1="836" y1="80" x2="836" y2="116" class="s-b"/><line x1="818" y1="98" x2="854" y2="98" class="s-b"/>
+<rect x="612" y="168" width="34" height="42" class="f-i"/>
+<path d="M646 178Q700 183 752 176" class="nf s-i" stroke-width="8" stroke-linecap="round"/>
+<polygon points="738,180 758,180 748,228" class="f-m"/>
+</a>
+<a href="#ir">
+<text x="872" y="40" class="t1 f-i">FTIR</text><text x="872" y="64" class="t2 f-m">ATR</text>
+<polygon points="850,244 982,244 956,184 876,184" class="f-b s-b" fill-opacity=".22" stroke-width="2"/>
+<polyline points="830,148 866,214 886,244 912,186 936,244 960,192 992,144" class="nf s-r" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M878 258q4 8 8 0t8 0t8 0M928 258q4 8 8 0t8 0t8 0" class="nf s-r" stroke-width="2"/>
+<text x="872" y="300" class="t2 f-r">evanescent wave</text>
+</a>
+</svg>
+<div class="stats">
+<div class="stat"><b id="sDone">0</b><span>已作答</span></div>
+<div class="stat"><b id="sAcc">–</b><span>正確率</span></div>
+<div class="stat"><b id="sWrong">0</b><span>錯題本</span></div>
+<div class="go"><a class="btn pri" href="#bank">開始刷題</a><a class="btn" href="#cards">翻閃卡</a></div>
+</div>
+</div></header>
+
+<style>
+#principles{background:var(--pan)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.pg details{background:var(--bg);border-radius:14px;padding:14px 16px;border:1.5px solid var(--line)}
+.pg summary{cursor:pointer;list-style:none;min-height:44px}
+.pg summary::-webkit-details-marker{display:none}
+.pg summary b{display:block;font-size:24px;color:var(--blu)}
+.pg summary span{font-size:15px;color:var(--mut)}
+.pg details[open] summary span{color:var(--ink)}
+.pg ol{margin:10px 0 0;padding-left:1.3em}.pg li{margin:4px 0}
+</style>
+<section class="band" id="principles"><div class="wrap">
+<h2>原理速記：先自己說一次，再點開對答案</h2>
+<p class="lead">期末第 1 題每年都考「全名＋原理」。把每張卡蓋著，先口頭講出入射粒子、偵測訊號、能得到什麼資訊。</p>
+<div class="pg">
+<details><summary><b>SIMS</b><span>Secondary Ion Mass Spectrometry</span></summary><ol>
+<li>keV 一次離子（O₂⁺、Cs⁺、Ga⁺、Ar⁺）撞擊樣品，collision cascade 把表面原子／碎片濺射出來。</li>
+<li>少部分（約 1% 以下）帶電成為二次離子。</li>
+<li>質量分析器（magnetic sector、quadrupole、ToF）依 m/z 分離。</li>
+<li>得到元素、同位素、分子碎片；ppm–ppb；depth profile、mapping。</li></ol></details>
+<details><summary><b>SEM</b><span>Scanning Electron Microscopy</span></summary><ol>
+<li>電子槍發射電子，1–30 kV 加速，電磁透鏡聚焦成細束。</li>
+<li>掃描線圈讓電子束在表面逐點掃描。</li>
+<li>收集 SE（< 50 eV，來自表面 50–500 Å → 形貌）或 BSE（產率隨 Z → 成分對比）。</li>
+<li>訊號強度與掃描位置同步成像；EDS 收特徵 X-ray 做元素分析。</li></ol></details>
+<details><summary><b>STM</b><span>Scanning Tunneling Microscopy</span></summary><ol>
+<li>導電針尖靠近導電樣品約 5–10 Å，加偏壓 V。</li>
+<li>電子穿隧過真空能障：$$I\propto V\,e^{-2\kappa d}$$$$\kappa=\frac{\sqrt{2m\phi}}{\hbar}$$</li>
+<li>壓電掃描器逐點掃描，回饋迴路調 z 讓電流維持定值。</li>
+<li>z 位移就是形貌；距離變 1 Å 電流約變 10 倍 → 原子解析。</li></ol></details>
+<details><summary><b>AFM</b><span>Atomic Force Microscopy</span></summary><ol>
+<li>懸臂末端的針尖感受與表面原子間的作用力（排斥、van der Waals 吸引）。</li>
+<li>力使懸臂偏折（contact）或改變振盪的振幅／頻率／相位（non-contact、tapping）。</li>
+<li>雷射打在懸臂背面，反射到四象限光二極體偵測變化。</li>
+<li>回饋迴路驅動壓電掃描器調 z，記錄 z 得形貌；不需導電樣品。</li></ol></details>
+<details><summary><b>FTIR</b><span>Fourier Transform Infrared Spectroscopy</span></summary><ol>
+<li>寬頻 IR 經 Michelson 干涉儀（固定鏡＋移動鏡）產生 interferogram。</li>
+<li>傅立葉轉換成「波數 vs 吸收度」光譜。</li>
+<li>IR 頻率等於鍵振動頻率，且振動會改變偶極矩時才吸收。</li>
+<li>得到官能基、化學鍵、吸附物種；量測方式有 transmission、DRIFTS、ATR。</li></ol></details>
+</div>
+</div></section>
+
+<style>
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:18px}
+.sim{border:1.5px solid var(--line);border-radius:14px;padding:16px 16px 18px;background:var(--bg)}
+.sim h3{color:var(--blu);margin-bottom:4px}
+.ctl{display:grid;gap:8px;margin:12px 0}
+label.r{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;align-items:center;gap:8px;font-size:15px}
+label.r output{text-align:end;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blu);height:36px;margin:0}
+select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.sel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{font-size:14.5px;padding:6px 12px}
+.chips button[aria-pressed=true]{background:var(--blu2);border-color:var(--blu)}
+.out{background:var(--pan);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:10px}
+.verdict{font-size:22px;font-weight:600;color:var(--red);margin:4px 0}
+svg.fig{width:100%;height:auto;display:block;margin-top:6px}#tsvg,#zsvg{max-width:720px}
+.fig text{font-size:14px}
+.bar{height:16px;border-radius:4px;background:var(--blu)}
+.bars{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.4em;gap:6px 8px;align-items:center;font-size:15px;margin:8px 0}
+.tick{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.tick input{width:22px;height:22px;accent-color:var(--blu)}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start;vertical-align:top}
+table.t th{color:var(--mut);font-weight:400}
+tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
+</style>
+<style>
+.anim{margin:4px 0 30px}
+.anim .scn{margin-bottom:10px}
+.aw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.aw{grid-template-columns:minmax(0,1fr)}}
+.stage canvas{width:100%;aspect-ratio:600/380;display:block;border-radius:14px;background:var(--bg);border:1.5px solid var(--line)}
+.ctl2{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.side .ct{color:var(--red);font-size:21px}
+.cx{font-size:16.5px;line-height:1.7}
+.sl{padding-left:1.5em;margin:14px 0 0;color:var(--mut)}
+.sl button{border:0;background:none;padding:6px 8px;text-align:start;color:var(--mut);font-size:15.5px;width:100%;justify-content:flex-start}
+.sl li.on button{color:var(--ink);font-weight:600;background:var(--pan)}
+#sem .stage canvas,#ir .stage canvas{border-color:var(--line)}
+#sem .sl li.on button,#ir .sl li.on button{background:var(--bg)}
+.h-sim{margin:6px 0 12px;font-size:22px}
+</style>
+<section class="band" id="sims"><div class="wrap">
+<div class="sec-h"><h2>SIMS：先判斷正負離子，再選一次離子</h2><button class="goto" data-t="sims">SIMS 題目 →</button></div>
+<p class="lead">每年第 2 題都是「某元素在某基質中 → 正或負離子 → 用 O₂⁺ 還是 Cs⁺ → static 或 dynamic → RSF → tandem MS 模式」。下面四個模擬器把這條線串起來。</p>
+<div class="anim" data-set="sims"></div>
+<h3 class="h-sim">動手調參數</h3>
+<div class="grid">
+
+<div class="sim" style="grid-column:1/-1">
+<h3>正負二次離子判斷器</h3>
+<p class="note">$$\text{IP}=\frac{1}{n}\sum_i\frac{\text{IP}_{\text{matrix}}}{\text{IP}_{\text{impurity},\,i}}$$$$\text{EA}=\frac{1}{n}\ln\sum_i e^{\text{EA}_i}$$n 為 impurity 的成分數。IP 比值大 → 正離子；EA 大 → 負離子；兩者差不到 0.1 時講義表格標 ±。</p>
+<div class="chips" id="ionPre"></div>
+<div class="sel"><label>Matrix <select id="mx"></select></label><label>Impurity 成分 1 <select id="i1"></select></label><label>成分 2 <select id="i2"></select></label></div>
+<div class="out" id="ionOut"></div>
+</div>
+
+<div class="sim">
+<h3>四極桿 scan line：resolution ↔ sensitivity</h3>
+<p class="note">講義：offset 主要影響低質量區、slope 主要影響高質量區；scan line 越靠近三角形頂點，通過窗口越窄 → 解析度高、訊號弱。超過頂點就測不到。</p>
+<div class="ctl">
+<label class="r">Slope<input type="range" id="qs" min="0.10" max="0.34" step="0.005" value="0.30"><output id="qsO"></output></label>
+<label class="r">Offset<input type="range" id="qb" min="-3" max="3" step="0.1" value="0"><output id="qbO"></output></label>
+</div>
+<div class="chips"><button id="qHw">作業解：低質量高解析＋高質量高靈敏</button><button id="qReset">重設</button></div>
+<svg class="fig" id="qsvg" viewBox="0 0 600 330" aria-label="四極桿穩定區與 scan line"></svg>
+<div class="out" id="qOut"></div>
+</div>
+
+<div class="sim">
+<h3>Magnetic sector：誰的半徑大？</h3>
+<p class="note">$$r=\frac{mv}{qB}=\frac{1}{B}\sqrt{\frac{2mV}{q}}$$半徑只由 m/z、加速電壓（動能）、磁場決定。</p>
+<div class="ctl">
+<label class="r">加速電壓<input type="range" id="mv" min="1" max="10" step="0.5" value="4.5"><output id="mvO"></output></label>
+<label class="r">磁場 B<input type="range" id="mb" min="0.2" max="1.2" step="0.05" value="0.5"><output id="mbO"></output></label>
+</div>
+<svg class="fig" id="msvg" viewBox="0 0 600 270" aria-label="Si 與 Cr 離子在磁場中的軌跡"></svg>
+<div class="out" id="mOut"></div>
+</div>
+
+<div class="sim" style="grid-column:1/-1">
+<h3>ToF：ion mirror 為什麼能提高解析度</h3>
+<p class="note">$$t=L\sqrt{\frac{m}{2qV}}$$同質量離子動能有分散 ΔE → 抵達時間分散 → 峰變寬。Ion mirror 讓快的離子在反射場走較深、較遠，與慢的同時抵達。下方放大圖是作業題的 100.00 與 100.15 amu。</p>
+<div class="ctl">
+<label class="tick"><input type="checkbox" id="mir"> 開啟 ion mirror（reflectron）</label>
+<label class="r">動能分散 ΔE<input type="range" id="de" min="5" max="40" step="1" value="20"><output id="deO"></output></label>
+</div>
+<svg class="fig" id="tsvg" viewBox="0 0 600 120" aria-label="各離子飛行時間"></svg>
+<svg class="fig" id="zsvg" viewBox="0 0 600 170" aria-label="100.00 與 100.15 amu 的峰形"></svg>
+<div class="out" id="tOut"></div>
+</div>
+
+</div>
+<h3 class="h-sim" style="margin-top:28px">比較表：遮住格子，自己填</h3>
+<div class="chips"><button id="sHide" class="pri">全部遮住</button><button id="sShow">全部顯示</button></div>
+<p class="note">三種質量分析器（SIMS-II）</p>
+<div class="scroll"><table class="t stack cmp" id="anaT"></table></div>
+<p class="note" style="margin-top:18px">SIMS、XPS、AES（SIMS-II 最後一頁）</p>
+<div class="scroll"><table class="t stack cmp" id="sxaT"></table></div>
+</div></section>
+
+<section class="band" id="sem" style="background:var(--pan)"><div class="wrap">
+<div class="sec-h"><h2>SEM：加速電壓是一把雙面刃</h2><button class="goto" data-t="sem">SEM 題目 →</button></div>
+<p class="lead">電壓升高 → 電子波長變短、探針更細；但作用體積變大，SE₂、BSE 來自更深處，表面細節反而變模糊。拉拉看電壓和材料。</p>
+<div class="anim" data-set="sem"></div>
+<h3 class="h-sim">動手調參數</h3>
+<div class="grid">
+<div class="sim">
+<h3>作用體積與訊號深度</h3>
+<div class="ctl">
+<label class="r">加速電壓<input type="range" id="kv" min="1" max="30" step="1" value="15"><output id="kvO"></output></label>
+<div class="chips" id="matC"></div>
+</div>
+<svg class="fig" id="esvg" viewBox="0 0 600 330" aria-label="電子在樣品內的作用體積"></svg>
+<div class="out" id="eOut"></div>
+</div>
+<div class="sim">
+<h3>Abbe 繞射極限：光學 vs 電子</h3>
+<p class="note">$$d=\frac{0.612\,\lambda}{n\sin\alpha}$$$$\lambda\approx\frac{1.226}{\sqrt{V}}\ \text{nm}$$V 單位為 volt。</p>
+<div class="ctl">
+<label class="r">電子電壓<input type="range" id="av" min="1" max="30" step="1" value="25"><output id="avO"></output></label>
+<label class="r">α（rad）<input type="range" id="aa" min="0.002" max="0.03" step="0.001" value="0.01"><output id="aaO"></output></label>
+</div>
+<div class="out" id="aOut"></div>
+<h3 style="margin-top:18px">電子槍一覽</h3>
+<div class="scroll"><table class="t">
+<thead><tr><th>類型</th><th>發射機制</th><th>溫度</th><th>亮度／解析度</th></tr></thead>
+<tbody>
+<tr><td>W 燈絲</td><td>熱游離（功函數高）</td><td>~2700 K</td><td>最低，光源 3–5 µm</td></tr>
+<tr><td>LaB₆</td><td>熱游離（功函數低）</td><td>~1800 K</td><td>較高</td></tr>
+<tr><td>Schottky（ZrO/W）</td><td>電場輔助熱游離，電子越過被降低的能障</td><td>~1800 K</td><td>高、電流穩定</td></tr>
+<tr><td>Cold FE（W）</td><td>強電場使能障變窄，量子穿隧</td><td>室溫</td><td>最高、能量分散最小，需超高真空</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="spm"><div class="wrap">
+<div class="sec-h"><h2>STM 與 AFM：靠距離吃飯的顯微鏡</h2><button class="goto" data-t="spm">STM · AFM 題目 →</button></div>
+<p class="lead">STM 量穿隧電流，指數關係讓它看得到原子；AFM 量作用力，三種模式落在力–距離曲線的不同區段。</p>
+<div class="anim" data-set="spm"></div>
+<h3 class="h-sim">動手調參數</h3>
+<div class="grid">
+<div class="sim">
+<h3>STM 穿隧電流</h3>
+<div class="ctl">
+<label class="r">距離 d<input type="range" id="sd" min="3" max="10" step="0.1" value="5"><output id="sdO"></output></label>
+<label class="r">能障 φ<input type="range" id="sp" min="2" max="6" step="0.1" value="4.5"><output id="spO"></output></label>
+<label class="r">偏壓 V<input type="range" id="sv" min="0.01" max="1" step="0.01" value="0.1"><output id="svO"></output></label>
+</div>
+<svg class="fig" id="ssvg" viewBox="0 0 600 260" aria-label="穿隧電流隨距離的變化"></svg>
+<div class="out" id="sOut"></div>
+</div>
+<div class="sim">
+<h3>AFM 力–距離曲線與三種模式</h3>
+<div class="chips" id="afmM"><button data-m="c">Contact</button><button data-m="n">Non-contact</button><button data-m="t">Tapping</button></div>
+<label class="r">針尖距離<input type="range" id="az" min="0.95" max="2.6" step="0.01" value="1.6"><output id="azO"></output></label>
+<svg class="fig" id="asvg" viewBox="0 0 600 300" aria-label="力距離曲線"></svg>
+<div class="out" id="aOut2"></div>
+</div>
+<div class="sim" style="grid-column:1/-1">
+<h3>排序：影像解析度由高到低（2025 期末 #6）</h3>
+<p class="note">依序點選四個技術，排完按檢查。</p>
+<div class="chips" id="rkPool"></div>
+<div class="out" id="rkOut">你的排序：</div>
+<div class="chips"><button class="pri" id="rkChk">檢查</button><button id="rkRe">重來</button></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="ir" style="background:var(--pan)"><div class="wrap">
+<div class="sec-h"><h2>FTIR：鍵越強，波數越高</h2><button class="goto" data-t="ir">FTIR 題目 →</button></div>
+<p class="lead">$\tilde{\nu}=\dfrac{1}{2\pi c}\sqrt{\dfrac{k}{\mu}}$。化學吸附讓鍵變弱 → red shift；ATR 晶體選擇先看波數範圍，再比穿透深度。</p>
+<div class="anim" data-set="ir"></div>
+<h3 class="h-sim">動手調參數</h3>
+<div class="grid">
+<div class="sim">
+<h3>彈簧模型：鍵強度、質量與峰位</h3>
+<div class="chips" id="bondC"></div>
+<div class="ctl">
+<label class="r">鍵強度 k<input type="range" id="kk" min="0.8" max="1.2" step="0.01" value="1"><output id="kkO"></output></label>
+<label class="tick"><input type="checkbox" id="dd"> 以 D（氘）取代 H</label>
+</div>
+<svg class="fig" id="isvg" viewBox="0 0 600 150" aria-label="波數位置"></svg>
+<div class="out" id="iOut"></div>
+</div>
+<div class="sim">
+<h3>ATR 晶體選擇（2025 期末 #9b）</h3>
+<p class="note">$$d_p=\frac{\lambda}{2\pi n_1\sqrt{\sin^2\theta-\left(n_2/n_1\right)^2}}$$表格數值為 n₂ = 1.5、1000 cm⁻¹。</p>
+<div class="ctl">
+<label class="r">目標波數<input type="range" id="tw" min="400" max="4000" step="10" value="680"><output id="twO"></output></label>
+<label class="r">樣品 n₂<input type="range" id="tn" min="1.3" max="2.0" step="0.05" value="1.5"><output id="tnO"></output></label>
+<label class="r">入射角 θ<input type="range" id="tt" min="30" max="60" step="1" value="45"><output id="ttO"></output></label>
+</div>
+<div class="scroll"><table class="t" id="atrT"></table></div>
+<div class="out" id="atrOut"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+#compare .cell,.cmp .cell{width:100%;text-align:start;justify-content:flex-start;border:0;padding:6px 8px;background:var(--pan);font-size:15px;min-height:44px}
+#compare .cell.hid,.cmp .cell.hid{color:transparent;background:repeating-linear-gradient(-45deg,var(--blu2),var(--blu2) 6px,var(--pan) 6px,var(--pan) 12px)}
+#compare table{min-width:0}
+#compare td:first-child,.cmp td:first-child{font-weight:600;color:var(--blu);font-size:18px}
+@media(max-width:600px){.cmp td{padding:3px 0;padding-inline-start:6.5em;border:0}.cmp td:first-child{padding-inline-start:0}.cmp td:first-child::before{display:none}.cmp tr{border-bottom:1px solid var(--line)}#cmpT td{padding:3px 0;padding-inline-start:6.5em;border:0}#cmpT td:first-child{padding-inline-start:0}#cmpT td:first-child::before{display:none}#cmpT tr{border-bottom:1px solid var(--line)}}
+</style>
+<section class="band" id="compare"><div class="wrap">
+<div class="sec-h"><h2>比較表：遮住格子，自己填</h2><div class="chips"><button id="cHide" class="pri">全部遮住</button><button id="cShow">全部顯示</button></div></div>
+<p class="lead">點任一格翻開。比較題常問「誰需要導電樣品」「誰最表面敏感」「解析度排序」。</p>
+<div class="scroll"><table class="t stack" id="cmpT"></table></div>
+</div></section>
+
+<style>
+#bank{background:var(--pan)}
+.fbar{display:grid;gap:4px;margin-bottom:14px}
+.fbar .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fbar .lab{font-size:14px;color:var(--mut);width:3.2em}
+.q{background:var(--bg);border-radius:14px;padding:16px;margin:0 0 14px;border:1.5px solid var(--line)}
+.qh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--mut)}
+.tag{background:var(--blu2);color:var(--blu);border-radius:6px;padding:2px 8px;font-weight:600}
+.res1{color:var(--blu);font-weight:600}.res0{color:var(--red);font-weight:600}
+.stem{margin:8px 0;font-size:16.5px}
+.hint{font-size:14px;color:var(--mut);margin:0 0 6px}
+.opts{display:grid;gap:6px}
+.op{width:100%;text-align:start;justify-content:flex-start;align-items:flex-start;line-height:1.45}
+.op .let{flex:none;width:1.6em;font-weight:600;color:var(--mut)}
+.op[aria-pressed=true]{border-color:var(--blu);background:var(--blu2)}
+.op.good{border-color:var(--blu);background:var(--blu2)}
+.op.bad{border-color:var(--red);background:var(--red2)}
+.op.miss{border-color:var(--blu);border-style:dashed}
+.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--pan);font-size:15.5px}
+.exp .vd{font-weight:600;margin:0 0 6px}
+.self{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+#bankList{max-width:900px}
+</style>
+<section class="band" id="bank"><div class="wrap">
+<div class="sec-h"><h2>題庫：作業與考古題</h2><span class="note" id="bankCount"></span></div>
+<p class="lead">選擇題送出後立即批改；申論題先自己想或寫在紙上，再看參考答案並自評。結果只存在這個瀏覽器。</p>
+<div class="fbar">
+<div class="row"><span class="lab">主題</span><span class="chips" id="fT"></span></div>
+<div class="row"><span class="lab">來源</span><span class="chips" id="fS"></span></div>
+<div class="row"><span class="lab">其他</span><span class="chips"><button id="fW" aria-pressed="false">只看錯題</button><button id="fR" aria-pressed="false">隨機順序</button><button id="fClr">清除作答紀錄</button></span></div>
+</div>
+<div id="bankList"></div>
+</div></section>
+
+<style>
+.fc{width:100%;max-width:720px;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:start;padding:22px;border-radius:16px;border:2px solid var(--blu);background:var(--bg);font-size:17px;gap:8px}
+.fc .ft{font-size:clamp(24px,4vw,32px);font-weight:600;color:var(--blu);line-height:1.2}
+.fc .fs{font-size:14px;color:var(--mut)}
+.fc.back{border-color:var(--red)}
+.fcnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
+<section class="band" id="cards"><div class="wrap">
+<div class="sec-h"><h2>閃卡：名詞與公式</h2><span class="note" id="fcCount"></span></div>
+<div class="chips" id="fcT"></div>
+<label class="tick"><input type="checkbox" id="fcU"> 只看還不熟的</label>
+<button class="fc" id="fc" aria-live="polite"></button>
+<div class="fcnav"><button id="fcP">← 上一張</button><button id="fcN">下一張 →</button><button id="fcNo">還不熟</button><button id="fcOk" class="pri">記住了</button></div>
+<p class="note">點卡片翻面；鍵盤左右鍵切換。</p>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap note">內容依專案中的講義（SIMS-I、SIMS-II、SEM、Scanning probe microscopy、Infrared spectroscopy from surface）、作業與考古題整理。標「依批改推測」的答案來自考卷紅筆，若與上課內容不同，以老師講法為準。</div></footer>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS='sa-final-v1';
+let st={res:{},cards:{}};
+try{const v=JSON.parse(localStorage.getItem(LS)||'{}');if(v&&typeof v==='object'){st.res=v.res||{};st.cards=v.cards||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+const fx=(v,d=2)=>Number(v).toFixed(d);
+const KO={throwOnError:false,strict:false};
+const K=(t,d)=>{try{return katex.renderToString(t,Object.assign({displayMode:!!d},KO))}catch(e){return t}};
+window.MR=el=>{try{if(el&&window.renderMathInElement)renderMathInElement(el,Object.assign({delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]},KO))}catch(e){}};
+MR(document.body);
+
+/* ---------- SIMS ion polarity ---------- */
+const E={Si:[8.15,1.39],Ti:[6.82,0.08],O:[13.62,1.46],P:[10.49,0.75],B:[8.30,0.28],Cr:[6.77,0.67],Cu:[7.73,1.24],Fe:[7.90,0.15],Ni:[7.64,1.16],C:[11.26,1.26],F:[17.42,3.40],Li:[5.39,0.62],H:[13.60,0.75],N:[14.53,0],Ge:[7.90,1.23],As:[9.79,0.81]};
+const MX=['Si','Ti','Fe','Ni','Cu','Ge'];
+const PRE=[
+ {n:'B in Si（2022 期末）',m:'Si',a:'B',b:'',t:'講義表格：0.98、0.29 → B⁺。'},
+ {n:'Cr in Si（2025 作業 W9）',m:'Si',a:'Cr',b:'',t:''},
+ {n:'SiP in Si（2026 作業 W11）',m:'Si',a:'Si',b:'P',t:'impurity 是分子 SiP，n = 2。'},
+ {n:'P in TiO₂（2025 期末）',m:'Ti',a:'P',b:'',t:'依批改推測：matrix 取 Ti（P 取代 Ti 位置）、impurity 取 P，n = 1。不要把 Ti、O、P 三個都當 impurity。'},
+ {n:'F in Si',m:'Si',a:'F',b:'',t:'講義表格：0.47、3.40 → F⁻。'},
+ {n:'Cu in Si',m:'Si',a:'Cu',b:'',t:'講義表格：1.05、1.23 → Cu⁻。'}];
+const opt=(arr,blank)=>(blank?'<option value="">（無）</option>':'')+arr.map(k=>`<option value="${k}">${k}（IP ${fx(E[k][0])}, EA ${fx(E[k][1])}）</option>`).join('');
+$('#mx').innerHTML=opt(MX);$('#i1').innerHTML=opt(Object.keys(E));$('#i2').innerHTML=opt(Object.keys(E),true);
+let preNote='';
+$('#ionPre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p.n}</button>`).join('');
+$('#ionPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.i];$('#mx').value=p.m;$('#i1').value=p.a;$('#i2').value=p.b;preNote=p.t;$$('#ionPre button').forEach(x=>x.setAttribute('aria-pressed',x===b));ion()});
+['mx','i1','i2'].forEach(id=>$('#'+id).addEventListener('change',()=>{preNote='';$$('#ionPre button').forEach(x=>x.setAttribute('aria-pressed','false'));ion()}));
+function ion(){
+ const mk=$('#mx').value,m=E[mk][0],cs=[$('#i1').value,$('#i2').value].filter(Boolean),n=cs.length;
+ const ip=cs.reduce((s,c)=>s+m/E[c][0],0)/n;
+ const ea=Math.log(cs.reduce((s,c)=>s+Math.exp(E[c][1]),0))/n;
+ const d=ea-ip,close=Math.abs(d)<0.1,neg=d>0;
+ const sp=cs.join('');
+ const v=close?`${sp}<sup>±</sup>（${neg?'略偏負離子':'略偏正離子'}）`:neg?`${sp}<sup>−</sup> 負離子`:`${sp}<sup>+</sup> 正離子`;
+ const rec=neg?'<b>Cs⁺</b>：Cs 植入使表面功函數下降，濺出的粒子容易從表面得到電子 → 負離子產率提高。':'<b>O₂⁺</b>：O 與元素形成 M–O 鍵，濺射時 O 帶走電子留下 M⁺；表面氧化提高功函數，正離子較不會被中和。';
+ const ipT=cs.map(c=>`\\frac{${fx(m)}}{${fx(E[c][0])}}`).join('+');
+ const eaT=cs.map(c=>`e^{${fx(E[c][1])}}`).join('+');
+ const ipX=n>1?`\\text{IP}=\\frac{1}{${n}}\\left(${ipT}\\right)=\\mathbf{${fx(ip)}}`:`\\text{IP}=${ipT}=\\mathbf{${fx(ip)}}`;
+ const eaX=n>1?`\\text{EA}=\\frac{1}{${n}}\\ln\\left(${eaT}\\right)=\\mathbf{${fx(ea)}}`:`\\text{EA}=\\ln\\left(${eaT}\\right)=\\mathbf{${fx(ea)}}`;
+ const mx=Math.max(ip,ea,1.6);
+ $('#ionOut').innerHTML=`${K(ipX,1)}${K(eaX,1)}
+ <div class="bars"><span>IP 比值</span><div class="bar" style="width:${ip/mx*100}%"></div><span>${fx(ip)}</span><span>EA</span><div class="bar" style="width:${ea/mx*100}%;background:var(--red)"></div><span>${fx(ea)}</span></div>
+ <div class="verdict">${v}</div><div>建議一次離子：${rec}</div>${preNote?`<p class="note" style="margin:8px 0 0">${preNote}</p>`:''}`;
+}
+$('#ionPre button[data-i="3"]').click();
+
+/* ---------- Quadrupole ---------- */
+const QM=[28,69,219],VMX=0.908*235,UMX=0.237*235;
+const qx=V=>40+V/VMX*545,qy=U=>200-U/UMX*180;
+const bnd=(V,m)=>V<=0.706*m?0.4755*V*V/m:1.1733*(0.908*m-V);
+function win(m,s,b){let v1=null,v2=null;const N=1500;for(let i=1;i<=N;i++){const V=0.908*m*i/N,U=s*V+b;if(U>0&&U<=bnd(V,m)){if(v1===null)v1=V;v2=V}}return v1===null||v2-v1<1e-6?null:[v1,v2]}
+function quad(){
+ const s=+$('#qs').value,b=+$('#qb').value;$('#qsO').textContent=fx(s,3);$('#qbO').textContent=fx(b,1);
+ let g=`<line x1="40" y1="200" x2="590" y2="200" class="s-m"/><line x1="40" y1="200" x2="40" y2="12" class="s-m"/><text x="46" y="24" class="f-m">DC (U)</text><text x="520" y="194" class="f-m">RF (V)</text>`;
+ const rows=[];
+ QM.forEach((m,k)=>{let p=`M${qx(0)} ${qy(0)}`;for(let i=1;i<=40;i++){const V=0.706*m*i/40;p+=`L${qx(V).toFixed(1)} ${qy(0.4755*V*V/m).toFixed(1)}`}p+=`L${qx(0.908*m)} ${qy(0)}Z`;
+  g+=`<path d="${p}" class="f-b s-b" fill-opacity=".08" stroke-width="1.5"/><text x="${qx(0.706*m)-18}" y="${qy(0.237*m)-8}" class="f-b">m/z ${m}</text>`;
+  const w=win(m,s,b);
+  if(w){const R=(w[0]+w[1])/2/(w[1]-w[0]),rel=(w[1]-w[0])/m,h=Math.min(1,Math.sqrt(rel/0.4))*70;
+   g+=`<line x1="${qx(w[0])}" y1="${qy(s*w[0]+b)}" x2="${qx(w[0])}" y2="320" class="s-r" stroke-dasharray="3 3"/><line x1="${qx(w[1])}" y1="${qy(s*w[1]+b)}" x2="${qx(w[1])}" y2="320" class="s-r" stroke-dasharray="3 3"/><rect x="${qx(w[0])}" y="${320-h}" width="${Math.max(2,qx(w[1])-qx(w[0]))}" height="${h}" class="f-r" opacity=".75"/>`;
+   rows.push(`<tr><td>m/z ${m}</td><td>${fx(R,0)}</td><td><div class="bar" style="width:${Math.max(4,h/70*100)}%;background:var(--red)"></div></td></tr>`)}
+  else rows.push(`<tr><td>m/z ${m}</td><td colspan="2" style="color:var(--red)">scan line 超過頂點，測不到</td></tr>`)});
+ const x2=VMX,y2=s*x2+b;g+=`<line x1="${qx(0)}" y1="${qy(b)}" x2="${qx(x2)}" y2="${qy(Math.min(y2,UMX))}" class="s-r" stroke-width="2.5"/><text x="${qx(x2)-80}" y="${qy(Math.min(y2,UMX))+18}" class="f-r">scan line</text><line x1="40" y1="320" x2="590" y2="320" class="s-m"/><text x="46" y="236" class="f-m">訊號</text>`;
+ $('#qsvg').innerHTML=g;
+ $('#qOut').innerHTML=`<table class="t"><thead><tr><th>離子</th><th>解析度 R ≈ m/Δm</th><th>相對訊號</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+['qs','qb'].forEach(id=>$('#'+id).addEventListener('input',quad));
+$('#qHw').addEventListener('click',()=>{$('#qs').value=0.26;$('#qb').value=1.0;quad()});
+$('#qReset').addEventListener('click',()=>{$('#qs').value=0.30;$('#qb').value=0;quad()});
+quad();
+
+/* ---------- Magnetic sector ---------- */
+const AMU=1.66054e-27,QE=1.602177e-19;
+const rad=(m,V,B)=>Math.sqrt(2*m*AMU*V*QE)/(QE*B)*100;
+function mag(){
+ const V=+$('#mv').value*1000,B=+$('#mb').value;$('#mvO').textContent=fx(V/1000,1)+' kV';$('#mbO').textContent=fx(B,2)+' T';
+ const ions=[[28,'Si⁺','var(--blu)'],[52,'Cr⁺','var(--red)']];
+ let g=`<line x1="20" y1="230" x2="590" y2="230" class="s-m"/><circle cx="40" cy="230" r="5" class="f-i"/><text x="20" y="254" class="f-m">入口</text>`;
+ const out=[];
+ ions.forEach(([m,l,c])=>{const r=rad(m,V,B),px=Math.min(r*9,270);g+=`<path d="M40 230A${px} ${px} 0 0 1 ${40+2*px} 230" fill="none" style="stroke:${c}" stroke-width="3"/><text x="${40+2*px-16}" y="250" style="fill:${c}">${l}</text>`;out.push(`${l}（m = ${m}）：r = <b>${fx(r,1)} cm</b>`)});
+ $('#msvg').innerHTML=g;
+ $('#mOut').innerHTML=out.join('<br>')+'<br>Cr⁺ 較重 → 半徑較<b>大</b>。偵測器電壓、一次離子電流都不影響軌跡。';
+}
+['mv','mb'].forEach(id=>$('#'+id).addEventListener('input',mag));mag();
+
+/* ---------- ToF ---------- */
+const L=2,VA=3000;
+const tof=m=>L*Math.sqrt(m*AMU/(2*QE*VA))*1e6;
+function tofD(){
+ const mir=$('#mir').checked,dE=+$('#de').value;$('#deO').textContent=dE+' eV';
+ const rel=0.5*dE/VA/(mir?15:1),R=1/(2*rel);
+ const ions=[[28,'Si⁺'],[52,'Cr⁺'],[56,'Fe⁺'],[100,'m 100']],tmax=tof(110);
+ let g=`<line x1="20" y1="80" x2="590" y2="80" class="s-m"/><text x="20" y="104" class="f-m">0 µs</text><text x="530" y="104" class="f-m">${fx(tmax,1)} µs</text>`;
+ ions.forEach(([m,l],k)=>{const t=tof(m),x=20+t/tmax*570,w=Math.max(2,t*rel*2/tmax*570);g+=`<rect x="${x-w/2}" y="${40}" width="${w}" height="40" class="f-b" opacity=".75"/><text x="${x-14}" y="${k%2?36:18}" class="f-i">${l}</text>`});
+ $('#tsvg').innerHTML=g;
+ const t1=tof(100),t2=tof(100.15),fw=t1*rel*2,sg=fw/2.3548,sep=t2-t1;
+ const lo=t1-3*fw-0.3*sep,hi=t2+3*fw+0.3*sep,X=t=>20+(t-lo)/(hi-lo)*560;
+ let p1='',p2='',ps='';const f=(t,c)=>Math.exp(-((t-c)**2)/(2*sg*sg));
+ for(let i=0;i<=200;i++){const t=lo+(hi-lo)*i/200,a=f(t,t1),b=f(t,t2),y=v=>(140-v*110).toFixed(1),cmd=i?'L':'M';p1+=`${cmd}${X(t).toFixed(1)} ${y(a)}`;p2+=`${cmd}${X(t).toFixed(1)} ${y(b)}`;ps+=`${cmd}${X(t).toFixed(1)} ${y(Math.min(1.25,a+b)/1.25*1)}`}
+ const ok=sep>fw;
+ $('#zsvg').innerHTML=`<line x1="20" y1="140" x2="580" y2="140" class="s-m"/><path d="${p1}" class="nf s-b" stroke-width="1.5" stroke-dasharray="4 3"/><path d="${p2}" class="nf s-r" stroke-width="1.5" stroke-dasharray="4 3"/><path d="${ps}" class="nf s-i" stroke-width="2.5"/><text x="${X(t1)-50}" y="160" class="f-b">100.00</text><text x="${X(t2)+4}" y="160" class="f-r">100.15</text><text x="24" y="20" class="f-m">放大：m/z 100 附近（實線為偵測到的總訊號）</text>`;
+ $('#tOut').innerHTML=`解析度 ${K(`R=\\dfrac{t}{2\\Delta t}\\approx\\mathbf{${Math.round(R)}}`)}；分開 100.00 與 100.15 需要 ${K('R=\\dfrac{100}{0.15}\\approx 667')}。<div class="verdict">${ok?'分得開':'分不開，兩峰合成一個'}</div>${mir?'Ion mirror 補償了動能分散，Δt 縮小約 15 倍。':'試著打開 ion mirror。'}`;
+}
+['mir','de'].forEach(id=>$('#'+id).addEventListener('input',tofD));tofD();
+
+/* ---------- SEM ---------- */
+const MAT={C:[6,12.01,2.26],Si:[14,28.09,2.33],Fe:[26,55.85,7.87],Au:[79,196.97,19.32]};
+let mat='Si';
+$('#matC').innerHTML=Object.keys(MAT).map(k=>`<button data-k="${k}" aria-pressed="${k===mat}">${k}（Z = ${MAT[k][0]}）</button>`).join('');
+$('#matC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mat=b.dataset.k;$$('#matC button').forEach(x=>x.setAttribute('aria-pressed',x===b));sem()});
+function sem(){
+ const kv=+$('#kv').value;$('#kvO').textContent=kv+' kV';
+ const [Z,A,rho]=MAT[mat],R=0.0276*A*kv**1.67/(Z**0.889*rho);
+ const dp=24+200*Math.sqrt(Math.min(R,12)/12),w=dp*(Z>40?1.25:Z>20?1.05:0.85),cx=300,y0=60;
+ const lam=1.226/Math.sqrt(kv*1000);
+ $('#esvg').innerHTML=`<polygon points="${cx-30},0 ${cx+30},0 ${cx+2},${y0} ${cx-2},${y0}" class="f-b" opacity=".35"/>
+ <rect x="0" y="${y0}" width="600" height="${330-y0}" class="f-p"/><line x1="0" y1="${y0}" x2="600" y2="${y0}" class="s-i" stroke-width="2"/>
+ <path d="M${cx} ${y0}C${cx-w*0.25} ${y0+dp*0.15} ${cx-w/2} ${y0+dp*0.45} ${cx-w/2} ${y0+dp*0.62}C${cx-w/2} ${y0+dp*0.95} ${cx-w*0.2} ${y0+dp} ${cx} ${y0+dp}C${cx+w*0.2} ${y0+dp} ${cx+w/2} ${y0+dp*0.95} ${cx+w/2} ${y0+dp*0.62}C${cx+w/2} ${y0+dp*0.45} ${cx+w*0.25} ${y0+dp*0.15} ${cx} ${y0}Z" class="f-r" opacity=".14"/>
+ <path d="M${cx} ${y0}C${cx-w*0.25} ${y0+dp*0.12} ${cx-w*0.42} ${y0+dp*0.3} ${cx-w*0.42} ${y0+dp*0.38}L${cx+w*0.42} ${y0+dp*0.38}C${cx+w*0.42} ${y0+dp*0.3} ${cx+w*0.25} ${y0+dp*0.12} ${cx} ${y0}Z" class="f-b" opacity=".28"/>
+ <rect x="${cx-12}" y="${y0}" width="24" height="5" class="f-r"/>
+ <line x1="${cx+16}" y1="${y0+3}" x2="440" y2="${y0+22}" class="s-r"/><text x="444" y="${y0+27}" class="f-r">SE：表面 5–50 nm</text>
+ <line x1="${cx+w*0.3}" y1="${y0+dp*0.3}" x2="440" y2="${y0+dp*0.3+18}" class="s-b"/><text x="444" y="${y0+dp*0.3+23}" class="f-b">BSE：較深</text>
+ <line x1="${cx-w*0.4}" y1="${y0+dp*0.75}" x2="150" y2="${y0+dp*0.75+10}" class="s-i"/><text x="20" y="${y0+dp*0.75+15}" class="f-i">特徵 X-ray：整個體積</text>
+ <text x="20" y="320" class="f-m">深度以平方根尺度示意</text>`;
+ $('#eOut').innerHTML=`電子波長 λ ≈ <b>${fx(lam*1000,2)} pm</b>；Kanaya–Okayama 穿透範圍 R ≈ <b>${R<1?fx(R*1000,0)+' nm':fx(R,2)+' µm'}</b>（${mat}）<br>${kv>=20?'高電壓：探針細、訊號強，但作用體積大 → 表面細節模糊、不導電樣品更容易 charging。':kv<=5?'低電壓：作用體積小、表面細節清楚、charging 少，但波長長、像差大，解析度受限。':'中等電壓：兼顧解析度與表面細節。'}Z 越大，作用體積越小、越接近半球形，BSE 產率越高。`;
+}
+$('#kv').addEventListener('input',sem);sem();
+function abbe(){
+ const kv=+$('#av').value,a=+$('#aa').value;$('#avO').textContent=kv+' kV';$('#aaO').textContent=fx(a,3);
+ const lam=1.226/Math.sqrt(kv*1000),d=0.612*lam/Math.sin(a),dl=0.612*550/1.25;
+ $('#aOut').innerHTML=`光學顯微鏡（λ = 550 nm、n·sinα = 1.25）：${K(`d=\\frac{0.612\\times550}{1.25}=\\mathbf{${fx(dl,0)}\\ nm}`,1)}電子（${kv} kV）：${K(`\\begin{aligned}\\lambda&=\\frac{1.226}{\\sqrt{${kv*1000}}}=${fx(lam,5)}\\ \\text{nm}\\\\ d&=\\frac{0.612\\times${fx(lam,5)}}{\\sin(${fx(a,3)})}=\\mathbf{${fx(d,2)}\\ nm}\\end{aligned}`,1)}差距約 ${Math.round(dl/d)} 倍。作業題（25 kV、α = 0.01）答案約 0.47 nm。`;
+}
+['av','aa'].forEach(id=>$('#'+id).addEventListener('input',abbe));abbe();
+
+/* ---------- STM ---------- */
+const kap=p=>0.5123*Math.sqrt(p);
+function stm(){
+ const d=+$('#sd').value,p=+$('#sp').value,V=+$('#sv').value;$('#sdO').textContent=fx(d,1)+' Å';$('#spO').textContent=fx(p,1)+' eV';$('#svO').textContent=fx(V,2)+' V';
+ const I=(V/0.1)*Math.exp(-2*kap(p)*d)/Math.exp(-2*kap(4.5)*5),fac=Math.exp(2*kap(p));
+ const X=x=>60+(x-3)/7*520,ly=v=>{const l=Math.log10(Math.max(v,1e-6));return 230-(l+6)/9*200};
+ let path='';for(let i=0;i<=70;i++){const x=3+i/10;path+=(i?'L':'M')+X(x).toFixed(1)+' '+ly((V/0.1)*Math.exp(-2*kap(p)*x)/Math.exp(-2*kap(4.5)*5)).toFixed(1)}
+ let g=`<line x1="60" y1="230" x2="585" y2="230" class="s-m"/><line x1="60" y1="230" x2="60" y2="20" class="s-m"/>`;
+ [-6,-3,0,3].forEach(e=>g+=`<text x="8" y="${ly(10**e)+5}" class="f-m">10${e<0?'⁻':''}${['⁰','¹','²','³','⁴','⁵','⁶'][Math.abs(e)]}</text>`);
+ [3,5,7,9].forEach(x=>g+=`<text x="${X(x)-10}" y="250" class="f-m">${x} Å</text>`);
+ g+=`<path d="${path}" class="nf s-b" stroke-width="3"/><circle cx="${X(d)}" cy="${ly(I)}" r="7" class="f-r"/><text x="70" y="34" class="f-m">電流（nA，對數軸）</text>`;
+ $('#ssvg').innerHTML=g;
+ $('#sOut').innerHTML=`I ≈ <b>${I>=0.01?fx(I,3):I.toExponential(2)} nA</b>（以 d = 5 Å、φ = 4.5 eV、V = 0.1 V 時為 1 nA）<br>${K(`\\kappa=\\frac{\\sqrt{2m\\phi}}{\\hbar}\\approx ${fx(kap(p),2)}\\ \\text{Å}^{-1}`)} → 距離每增加 1 Å，電流降為 <b>1/${fx(fac,1)}</b>。能障越高，電流越小、隨距離衰減越快。`;
+}
+['sd','sp','sv'].forEach(id=>$('#'+id).addEventListener('input',stm));stm();
+
+/* ---------- AFM ---------- */
+const FZ=z=>24*(2/z**13-1/z**7);
+const MODE={c:{z:1.04,amp:0,t:'<b>Contact</b>：排斥力區（0.1–1000 nN，含毛細力）。用<b>軟</b>懸臂（低 k），量<b>偏折</b>。解析度高，但側向剪力會刮傷軟樣品、有機層。'},
+ n:{z:1.7,amp:0.08,t:'<b>Non-contact</b>：吸引力區（~10⁻¹³ N），距表面 50–150 Å。用<b>硬</b>懸臂（高 k）以免被吸到表面；小振幅 1–10 nm、100–400 kHz，量<b>頻率／相位／振幅</b>變化。不破壞樣品，解析度較低、易受水層干擾。'},
+ t:{z:1.38,amp:0.33,t:'<b>Tapping</b>：大振幅振盪、間歇碰觸表面，<b>吸引與排斥都有</b>，量<b>振幅</b>變化。沒有側向拖曳，適合軟、生物、有機樣品，解析度高。'}};
+let am=null;
+$('#afmM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;am=b.dataset.m;$('#az').value=MODE[am].z;$$('#afmM button').forEach(x=>x.setAttribute('aria-pressed',x===b));afm()});
+$('#az').addEventListener('input',()=>{am=null;$$('#afmM button').forEach(x=>x.setAttribute('aria-pressed','false'));afm()});
+function afm(){
+ const z=+$('#az').value;$('#azO').textContent=fx(z,2)+' σ';
+ const X=v=>60+(v-0.95)/1.65*520,Y=f=>170-Math.max(-3,Math.min(6,f))/9*130-0;
+ const y0=Y(0);
+ let p='';for(let i=0;i<=160;i++){const v=0.95+1.65*i/160;p+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(FZ(v)).toFixed(1)}
+ const amp=am?MODE[am].amp:0,F=FZ(z);
+ let g=`<rect x="${X(0.95)}" y="40" width="${X(1.122)-X(0.95)}" height="200" class="f-r" opacity=".1"/><rect x="${X(1.45)}" y="40" width="${X(2.2)-X(1.45)}" height="200" class="f-b" opacity=".1"/>
+ <text x="${X(0.96)}" y="58" class="f-r">contact</text><text x="${X(1.6)}" y="58" class="f-b">non-contact</text>
+ <line x1="${X(1.05)}" y1="232" x2="${X(1.71)}" y2="232" class="s-i" stroke-width="2"/><text x="${X(1.2)}" y="252" class="f-i">tapping 橫跨兩區</text>
+ <line x1="60" y1="${y0}" x2="585" y2="${y0}" class="s-m"/><text x="520" y="${y0-6}" class="f-m">F = 0</text><text x="64" y="30" class="f-m">力（↑排斥 ↓吸引）</text><text x="480" y="285" class="f-m">針尖–樣品距離 →</text>
+ <path d="${p}" class="nf s-i" stroke-width="3"/>`;
+ if(amp)g+=`<rect x="${X(z-amp)}" y="${Y(FZ(z))-6}" width="${X(z+amp)-X(z-amp)}" height="12" class="f-r" opacity=".3"/>`;
+ g+=`<circle cx="${X(z)}" cy="${Y(F)}" r="8" class="f-r"/>`;
+ $('#asvg').innerHTML=g;
+ const reg=z<1.122?'排斥力區 → 懸臂向上彎':'吸引力區 → 懸臂向下彎';
+ $('#aOut2').innerHTML=`${reg}（F = ${fx(F,2)}，約化單位）<br>${am?MODE[am].t:'點上方模式按鈕看各模式的工作位置。'}`;
+}
+afm();
+
+/* ---------- Ranking ---------- */
+const RK=['STM','AFM contact','AFM non-contact','SEM'];let rk=[];
+function rkDraw(){
+ const pool=['SEM','AFM non-contact','STM','AFM contact'];
+ $('#rkPool').innerHTML=pool.map(x=>`<button data-x="${x}" ${rk.includes(x)?'disabled':''}>${x}</button>`).join('');
+ $('#rkOut').innerHTML='你的排序：'+(rk.length?rk.map((x,i)=>`<b>${x}</b>`).join(' > '):'（依序點選）');
+}
+$('#rkPool').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;rk.push(b.dataset.x);rkDraw()});
+$('#rkRe').addEventListener('click',()=>{rk=[];rkDraw()});
+$('#rkChk').addEventListener('click',()=>{if(rk.length<4){$('#rkOut').innerHTML+='<br>還沒排完。';return}const ok=rk.join()===RK.join();$('#rkOut').innerHTML=`你的排序：${rk.map(x=>`<b>${x}</b>`).join(' > ')}<div class="verdict">${ok?'正確':'不對'}</div>老師批改答案：STM > AFM contact > AFM non-contact > SEM。STM 電流隨距離指數變化，訊號只來自針尖最前端原子；contact 在排斥力區、力梯度陡；non-contact 距離遠、作用力弱且範圍長；SEM 受電子探針大小與作用體積限制。`});
+rkDraw();
+
+/* ---------- IR spring ---------- */
+const BD=[['C–H',5.0,12,1],['O–H',7.2,16,1],['N–H',6.4,14,1],['C≡N',17.7,12,14],['C≡C',15.6,12,12],['C=O',12.1,12,16],['C=C',9.6,12,12],['C–O',5.0,12,16],['C–C',4.5,12,12]];
+let bd=5;
+$('#bondC').innerHTML=BD.map((b,i)=>`<button data-i="${i}" aria-pressed="${i===bd}">${b[0]}</button>`).join('');
+$('#bondC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bd=+b.dataset.i;$$('#bondC button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#kk').value=1;irs()});
+['kk','dd'].forEach(id=>$('#'+id).addEventListener('input',irs));
+const wn=(k,m1,m2)=>1302.8*Math.sqrt(k/(m1*m2/(m1+m2)));
+function irs(){
+ const [n,k,a,b]=BD[bd],f=+$('#kk').value,D=$('#dd').checked;$('#kkO').textContent='×'+fx(f,2);
+ const m2=b===1&&D?2:b,w0=wn(k,a,b),w=wn(k*f,a,m2);
+ const X=v=>20+(4000-v)/3600*560;
+ const zones=[[4000,2500,'X–H 伸縮'],[2500,2000,'三鍵'],[2000,1500,'雙鍵'],[1500,400,'指紋區']];
+ let g=zones.map(([h,l,t],i)=>`<rect x="${X(h)}" y="30" width="${X(l)-X(h)}" height="60" class="${i%2?'f-p':'f-bg'}"/><text x="${X(h)+6}" y="50" class="f-m">${t}</text>`).join('');
+ g+=`<line x1="20" y1="90" x2="580" y2="90" class="s-m"/>`+[4000,3000,2000,1000,400].map(v=>`<text x="${X(v)-14}" y="110" class="f-m">${v}</text>`).join('');
+ g+=`<line x1="${X(w0)}" y1="34" x2="${X(w0)}" y2="90" class="s-m" stroke-dasharray="4 3"/><polygon points="${X(w)-8},90 ${X(w)+8},90 ${X(w)},62" class="f-r"/><text x="${Math.min(X(w)-30,500)}" y="135" class="f-r">${fx(w,0)} cm⁻¹</text>`;
+ $('#isvg').innerHTML=g;
+ const dw=w-w0;
+ $('#iOut').innerHTML=`${n}${D&&b===1?'（H→D）':''}${K(`\\begin{aligned}\\tilde\\nu&=1303\\sqrt{\\frac{k}{\\mu}}=1303\\sqrt{\\frac{${fx(k*f,1)}}{${fx(a*m2/(a+m2),2)}}}\\\\ &\\approx\\mathbf{${fx(w,0)}}\\ \\text{cm}^{-1}\\end{aligned}`,1)}k 單位 mdyn/Å，μ 單位 amu。<br>${Math.abs(dw)<1?'鍵強度不變。':dw<0?`往低波數移 ${fx(-dw,0)} cm⁻¹ → <b>red shift，鍵變弱</b>（如 NH₃ 的 N–H 配位到 Lewis acid 後）。`:`往高波數移 ${fx(dw,0)} cm⁻¹ → <b>blue shift，鍵變強</b>。`}${D&&b===1?' 換成較重的 D，μ 變大 → 波數下降約 √2 倍。':''}`;
+}
+irs();
+
+/* ---------- ATR ---------- */
+const XT=[['AMTIR',2.5,11000,625],['Diamond/ZnSe',2.4,30000,525],['Diamond/KRS-5',2.4,30000,250],['Germanium',4.0,5500,780],['KRS-5',2.37,17900,250],['Silicon',3.4,8900,1500],['Silicon/ZnSe',3.4,8900,525],['ZnS',2.2,17000,850],['ZnSe',2.4,15000,525]];
+function atr(){
+ const w=+$('#tw').value,n2=+$('#tn').value,th=+$('#tt').value*Math.PI/180;$('#twO').textContent=w;$('#tnO').textContent=fx(n2,2);$('#ttO').textContent=$('#tt').value+'°';
+ const lam=1e4/w;
+ const rows=XT.map(([nm,n1,hi,lo])=>{const s=Math.sin(th)**2-(n2/n1)**2,dp=s>0?lam/(2*Math.PI*n1*Math.sqrt(s)):null,cov=w<=hi&&w>=lo,edge=cov&&(w-lo)<80;return{nm,n1,hi,lo,dp,cov,edge}});
+ const ok=rows.filter(r=>r.cov&&!r.edge&&r.dp),best=ok.reduce((a,r)=>!a||r.dp>a.dp?r:a,null);
+ const mx=Math.max(...rows.map(r=>r.dp||0));
+ $('#atrT').innerHTML=`<thead><tr><th>晶體</th><th>n₁</th><th>範圍 cm⁻¹</th><th>dp（µm）</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r===best?'best':(!r.cov||!r.dp)?'off':''}"><td>${r.nm}${r.edge?'（接近截止）':''}${!r.cov?'（範圍外）':''}</td><td>${r.n1}</td><td>${r.hi}–${r.lo}</td><td>${r.dp?`<div class="bar" style="width:${r.dp/mx*100}%;min-width:4px;${r.cov?'':'background:var(--line)'}"></div>${fx(r.dp,2)}`:'無全反射'}</td></tr>`).join('')}</tbody>`;
+ $('#atrOut').innerHTML=best?`建議：<b>${best.nm}</b>。先排除範圍不涵蓋 ${w} cm⁻¹ 或太接近截止的晶體，再選 dp 最大的（evanescent wave 伸得較深 → 吸收訊號較強）。`:'沒有晶體適合這個條件。';
+}
+['tw','tn','tt'].forEach(id=>$('#'+id).addEventListener('input',atr));atr();
+
+/* ---------- Compare ---------- */
+const CH=['技術','入射','偵測訊號','得到資訊','解析度／深度','樣品與環境'];
+const CR=[
+ ['SIMS','keV 一次離子（O₂⁺、Cs⁺、Ga⁺、Ar⁺）','二次離子的 m/z','元素、同位素、分子碎片；depth profile、mapping','探測深度 0.2–30 nm（95% 二次粒子來自最上數層）；偵測極限 ppm–ppb；橫向 20 nm–1 µm；深度解析度一般 10–20 nm','固體、UHV；破壞性；matrix effect，需標準片定量'],
+ ['SEM','電子束 1–30 kV','SE（形貌）、BSE（Z 對比）、X-ray（EDS）','表面形貌、成分對比、元素組成','約 1–10 nm；SE 來自表面 50–500 Å、BSE 約 5000 Å，EDS 約 1 µm','需導電或鍍 Au/Pt/C；真空'],
+ ['STM','導電針尖＋偏壓','穿隧電流 $I\\propto V e^{-2\\kappa d}$','原子級形貌、局部電子態','橫向約 0.1 nm、垂直約 0.01 nm（最佳）','樣品必須導電；UHV、大氣、液體皆可'],
+ ['AFM','懸臂探針','作用力 → 偏折或振盪變化（雷射＋PSPD）','3D 形貌、粗糙度、力學性質','contact 高於 non-contact；垂直約 0.1 nm','不需導電；大氣、液體、真空皆可'],
+ ['FTIR','寬頻 IR（Michelson 干涉儀）','吸收（interferogram 經 FT）','官能基、化學鍵、吸附物種、表面酸位','ATR dp 約 0.5–5 µm；無橫向成像','振動須改變偶極矩；大氣可量；非破壞']];
+$('#cmpT').innerHTML=`<thead><tr>${CH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${CR.map(r=>`<tr>${r.map((c,i)=>i?`<td><button class="cell hid" aria-label="翻開">${c}</button></td>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+MR($('#cmpT'));$('#cmpT').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b){b.classList.toggle('hid');b.removeAttribute('aria-label')}});
+$('#cHide').addEventListener('click',()=>$$('#cmpT .cell').forEach(b=>b.classList.add('hid')));
+const mkCmp=(id,Hd,Rw)=>{const el=$('#'+id);el.innerHTML=`<thead><tr>${Hd.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${Rw.map(r=>`<tr>${r.map((c,i)=>i?`<td><button class="cell hid" aria-label="翻開">${c}</button></td>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;MR(el);el.addEventListener('click',e=>{const b=e.target.closest('.cell');if(b){b.classList.toggle('hid');b.removeAttribute('aria-label')}})};
+mkCmp('anaT',['分析器','解析度 m/Δm','質量範圍','穿透率','偵測方式','相對靈敏度','怎麼分離'],[
+ ['Magnetic sector','~10⁴（最高）','< 10⁴','0.1–0.5','逐一（sequential）','10','固定半徑、掃描 B'],
+ ['Quadrupole','10²–10³（最低）','< 10³','0.01–0.1（最低）','逐一（sequential）','1','掃描 U、V（scan line）'],
+ ['ToF','> 10³','10³–10⁴','0.5–1.0（最高）','平行（parallel）','10⁴（最高）','脈衝定 t₀，依飛行時間']]);
+mkCmp('sxaT',['技術','入射','偵測','可測元素','探測深度','橫向解析度','化學態','定量等級'],[
+ ['SIMS','一次離子','二次離子','全部（含 H、He、同位素）','0.2–30 nm','> 20 nm','不行','ppm'],
+ ['XPS','X-ray','光電子','H、He 以外','< 10 nm','> 2 µm','可以','%'],
+ ['AES','電子','Auger 電子','H、He 以外','< 6 nm','< 15 nm','可以','%']]);
+$('#sHide').addEventListener('click',()=>$$('.cmp .cell').forEach(b=>b.classList.add('hid')));
+$('#sShow').addEventListener('click',()=>$$('.cmp .cell').forEach(b=>b.classList.remove('hid')));
+
+$('#cShow').addEventListener('click',()=>$$('#cmpT .cell').forEach(b=>b.classList.remove('hid')));
+
+/* ---------- Question bank ---------- */
+const Q=[
+{id:'f25-1',t:'mix',s:'2025 期末 #1',k:'sa',q:`State the full names and fundamental principles of the following techniques: (a) SIMS, (b) SEM, (c) STM, (d) AFM, and (e) FTIR.`,x:`SIMS — Secondary Ion Mass Spectrometry：一次離子濺射，二次離子依 m/z 分析。<br>SEM — Scanning Electron Microscopy：聚焦電子束掃描，收集 SE（形貌）、BSE（Z 對比）。<br>STM — Scanning Tunneling Microscopy：導電針尖與導電樣品相距約 5–10 Å、加偏壓，產生穿隧電流 $I\\propto V e^{-2\\kappa d}$，回饋維持電流定值記錄 z。<br>AFM — Atomic Force Microscopy：懸臂探針感受原子間作用力，雷射＋PSPD 偵測偏折或振盪變化，回饋調 z；不需導電。<br>FTIR — Fourier Transform Infrared Spectroscopy：Michelson 干涉儀產生 interferogram，經 FT 得光譜；振動改變偶極矩才吸收。要寫出<b>能得到的資訊</b>：官能基、化學鍵、吸附物種（2025 批改在 FTIR 旁問 what information）。`},
+{id:'h26-10-1',t:'sims',s:'2026 作業 W10 #1 · 2025 W8 #1',k:'sa',q:`What is the fundamental principle of SIMS?`,x:`<b>Secondary Ion Mass Spectrometry</b>。keV 一次離子（O₂⁺、Cs⁺、Ga⁺、Ar⁺）撞擊樣品，經 collision cascade 把動量傳給表面原子，最上 1–2 層的原子／分子碎片被濺射出來；其中少部分（約 1% 以下）帶電成為<b>二次離子</b>，經質量分析器（magnetic sector、quadrupole、ToF）依 <b>m/z</b> 分離偵測 → 元素、同位素、分子碎片資訊。`},
+{id:'h26-10-2',t:'sims',s:'2026 作業 W10 #2 · 2025 W8 #2',k:'sa',q:`What are the strengths of SIMS compared with XPS and AES for surface analysis?`,x:`<b>優點（講義）</b>：<br>• 所有元素都測得到（含 H、He），可分辨<b>同位素</b>。<br>• 偵測極限 ppm–ppb，dynamic range 大（XPS、AES 只有 %）。<br>• 由碎片離子相對強度得到<b>分子資訊</b>。<br>• 橫向解析度 20 nm–1 µm；深度解析度最佳 2–5 nm、一般 10–20 nm。<br>• 絕緣體、導體都能分析。<br><b>缺點</b>：破壞性；<b>質量干擾</b>（²⁸Si⁺ 與 ¹²C¹⁶O⁺ 都在 m/z 28）；二次離子產率隨元素與基質變化大，定量需要大量標準片；要好的深度解析度需平整表面；不能判斷化學態。`},
+{id:'h26-10-3',t:'sims',s:'2026 作業 W10 #3 · 2025 W8 #3',k:'sa',q:`Explain the difference between dynamic SIMS and static SIMS.`,x:`<b>Static</b>：一次離子能量與電流很低（< 1 nA/cm²），分析期間移除不到最上層原子的 1%，表面保持完整（monolayer lifetime 遠長於分析時間）→ 看得到較大的分子碎片，適合表面化學、吸附物、觸媒、聚合物。<br><b>Dynamic</b>：一次離子能量與電流高，表面一層層被挖掉，分析深度可到 1–2 µm → 元素鑑定與定量、point analysis、mapping、depth profile；因移除了許多層，偵測極限可到 sub-ppm，但分子資訊被破壞。`},
+{id:'h26-10-4',t:'sims',s:'2026 作業 W10 #4 · 2025 W8 #4',k:'sa',q:`Given a mass spectrum of methanol, identify the possible ions corresponding to the labeled peaks (all singly positive).`,x:`原題附圖，常見峰如下，對照圖上標記作答：<br>m/z 32 CH₃OH⁺（分子離子）<br>m/z 31 CH₂OH⁺／CH₃O⁺（失去一個 H，通常最強）<br>m/z 30 CH₂O⁺、m/z 29 CHO⁺、m/z 28 CO⁺<br>m/z 15 CH₃⁺；另可能有 m/z 17 OH⁺、m/z 1 H⁺。`},
+{id:'h26-10-5',t:'sims',s:'2026 作業 W10 #5 · 2025 W8 #5',k:'sa',q:`A SIMS spectrum of a steel sample shows peaks at m/z = 52, 56, and 58. What elements might these correspond to? (singly positive)`,x:`m/z 52：<b>⁵²Cr⁺</b>（Cr 最豐同位素）<br>m/z 56：<b>⁵⁶Fe⁺</b>（Fe 最豐同位素）<br>m/z 58：<b>⁵⁸Ni⁺</b>（Ni 最豐同位素；⁵⁸Fe 只占約 0.3%）<br>不鏽鋼主成分就是 Fe、Cr、Ni。`},
+{id:'h26-11-1',t:'sims',s:'2026 作業 W11 #1 · 2025 W9 #1',k:'mc',q:`Which of the following factors determine the secondary ion yield of a given element in SIMS?`,o:[`Primary ion energy`,`Type of primary ions`,`Matrix effects`,`The ionization potential (IP) and electron affinity (EA) of the element`],a:[0,1,2,3],x:`四個都對。二次離子產率 ≈ sputter yield × 離子化機率。Sputter yield 由一次離子的質量、電荷、能量與樣品結晶性決定；離子化機率由元素的 IP／EA、matrix effect（金屬、氧化物、鹽類差很多）與一次離子種類（O₂⁺ 增強正離子、Cs⁺ 增強負離子）決定。`},
+{id:'h26-11-2',t:'sims',s:'2026 作業 W11 #2',k:'sa',q:`(a) Predict whether SiP in a Si matrix tends to form positive or negative secondary ions. Show your calculations. (b) What primary ion is recommended to enhance the SiP yield? (c) How does it enhance the yield?`,x:`(a) matrix = Si；impurity 是分子 SiP，有 Si、P 兩個成分，n = 2。<br>$$\\begin{aligned}\\text{IP}&=\\frac{1}{2}\\left(\\frac{8.15}{8.15}+\\frac{8.15}{10.49}\\right)\\\\ &=\\frac{1}{2}(1+0.777)=\\mathbf{0.89}\\\\[4pt] \\text{EA}&=\\frac{1}{2}\\ln\\left(e^{1.39}+e^{0.75}\\right)\\\\ &=\\frac{1}{2}\\ln(4.01+2.12)=\\mathbf{0.91}\\end{aligned}$$EA 略大於 IP 比值，兩者很接近（講義表格的 NSi、AsSi 也標 ±），傾向 <b>SiP⁻</b>。<br>(b) <b>Cs⁺</b>。<br>(c) Cs 植入表面使功函數 φ 下降，濺出的粒子較容易從表面得到電子，負離子產率提高數個數量級。可在上方「正負二次離子判斷器」選 SiP 預設驗算。`},
+{id:'h25-9-3',t:'sims',s:'2025 作業 W9 #3',k:'sa',q:`(a) Predict whether Cr in a Si matrix tends to form positive or negative secondary ions. Show your calculations. (b) What primary ion is recommended to enhance the Cr yield?`,x:`(a)$$\\begin{aligned}\\frac{\\text{IP}_{\\text{matrix}}}{\\text{IP}_{\\text{Cr}}}&=\\frac{8.15}{6.77}=\\mathbf{1.20}\\\\ \\text{EA}_{\\text{Cr}}&=\\mathbf{0.67}\\end{aligned}$$1.20 > 0.67 → <b>Cr⁺</b>（經驗規則：IP < 10 eV 傾向正離子）。<br>(b) <b>O₂⁺</b>：O 植入形成 M–O 鍵，濺射時 O 帶走電子留下 M⁺；表面氧化提高功函數，降低正離子被中和的機率。`},
+{id:'h25-9-2',t:'sims',s:'2025 作業 W9 #2',k:'sa',q:`How to obtain the RSF for semi-quantification of the Fe/Ti ratio in an Fe-doped TiO₂ sample?`,x:`只看元素比例時：$$\\frac{n_{\\text{Fe}}}{n_{\\text{Ti}}}=\\frac{I_{\\text{Fe}}}{I_{\\text{Ti}}}\\times\\text{RSF}$$<br>1. 準備<b>相同基質（TiO₂）</b>、Fe/Ti 已知的標準片數個（或已知佈植劑量的 TiO₂）。<br>2. 用與樣品<b>相同的條件</b>（一次離子種類、能量、電流、分析面積）量 $I_{\\text{Fe}}$、$I_{\\text{Ti}}$。<br>3. 作 $n_{\\text{Fe}}/n_{\\text{Ti}}$ 對 $I_{\\text{Fe}}/I_{\\text{Ti}}$ 的檢量線，<b>斜率即 RSF</b>。<br>4. 量未知樣品的強度比，乘上 RSF 得 Fe/Ti。必須 matrix-matched，因為 matrix effect 會改變離子產率。`},
+{id:'h26-11-3',t:'sims',s:'2026 作業 W11 #3',k:'sa',q:`Match each primary ion source with its generation mechanism and typical ion (format 1-A-a).<br>Sources: 1 Electron bombardment · 2 Plasma ionization · 3 Surface ionization · 4 Field ionization<br>Mechanisms: A strong-field ionization and evaporation of metal atoms from a liquid metal tip · B electron transfer to a heated metal surface · C gas ionization by electrons from a heated filament · D gas ionization in an electrical discharge<br>Ions: a Cs⁺ · b Ga⁺ · c O₂⁺ · d Ar⁺`,x:`<b>1-C-d、2-D-c、3-B-a、4-A-b</b><br>• Electron bombardment：燈絲熱電子撞擊 Ar、Xe 氣體 → Ar⁺；static SIMS、清潔、depth profile。<br>• Plasma（duoplasmatron）：放電電弧形成高密度電漿 → O₂⁺、O⁻。<br>• Surface ionization：Cs 原子接觸高溫高功函數金屬，電子轉移到金屬 → Cs⁺。<br>• Field ionization（LMIG）：液態 Ga 在 W 針尖被強電場拉出 → Ga⁺；光點約 20 nm，最適合 imaging。`},
+{id:'h26-11-4',t:'sims',s:'2026 作業 W11 #4 · 2025 W9 #4',k:'mc',q:`Which statements about the radius of curvature of an ion’s path in a magnetic sector analyzer are correct? (Si = 28, Cr = 52)`,o:[`Cr⁺ has a smaller radius than Si⁺`,`Ion detector voltage determines the radius`,`Ion kinetic energy determines the radius`,`Magnetic field strength determines the radius`,`Primary ion beam current determines the radius`],a:[2,3],x:`$$r=\\frac{mv}{qB}=\\frac{1}{B}\\sqrt{\\frac{2mV}{q}}$$半徑由 m/z、離子動能（加速電壓）與磁場 B 決定。Cr⁺ 較重 → 半徑較<b>大</b>，(a) 錯。偵測器電壓與一次離子電流都不影響軌跡。`},
+{id:'h26-11-5',t:'sims',s:'2026 作業 W11 #5 · 2025 W9 #5',k:'sa',q:`Suggest how to tune the scanning line if you want to improve mass resolution in the low-mass range and also gain high sensitivity for high-mass ions. Justify your answer.`,x:`講義：<b>offset 主要影響低質量區，slope 主要影響高質量區</b>；scan line 越靠近穩定三角形頂點 → 通過窗口越窄 → resolution↑、sensitivity↓。<br>• 低質量區要高解析：<b>提高 offset</b>，讓 scan line 在低質量三角形靠近頂點。<br>• 高質量區要高靈敏：<b>降低 slope</b>，讓 scan line 在高質量三角形遠離頂點，窗口變寬、穿透率提高。<br>• 檢查：低質量處不能超過頂點（會測不到），高質量處窗口不能寬到相鄰峰重疊。可到 SIMS 區的四極桿模擬器按「作業解」看結果。`},
+{id:'h26-12-1',t:'sims',s:'2026 作業 W12 #1 · 2025 W10 #1',k:'mc',q:`Which of the following statements regarding primary ions used in SIMS are correct?`,o:[`Ar⁺ is used for non-reactive, uniform sputtering during depth profiling.`,`O₂⁺ primary ions reduce the work function of the sample surface.`,`Ga⁺ is most suitable for high-resolution imaging.`,`Cs⁺ can be produced in pulse.`,`Ar⁺ is produced via field ionization.`],a:[0,2,3],x:`(a) 對：Ar⁺ 是惰性氣體離子，不改變表面化學，均勻濺射。<br>(b) 錯：O₂⁺ <b>提高</b>功函數（增強正離子）；降低功函數的是 Cs⁺。<br>(c) 對：LMIG 的 Ga⁺ 光點約 20 nm、亮度 10¹⁰ A/m²·sr。<br>(d) 對：離子束可用 beam blanking 切成脈衝，ToF-SIMS 也用脈衝 Cs⁺；若老師講義另有說法以講義為準。<br>(e) 錯：Ar⁺ 來自 electron bombardment；field ionization 產生 Ga⁺。`},
+{id:'h26-12-2',t:'sims',s:'2026 作業 W12 #2 · 2025 W10 #2',k:'sa',q:`How does the ion mirror in a ToF mass analyzer improve mass resolution?`,x:`同一質量的離子離開樣品時動能略有差異 → 速度不同 → 抵達時間分散 → 峰變寬。<br>Ion mirror（reflectron）是一組逐漸增強的減速電場：動能較高的離子跑得較快，但<b>更深入</b>反射場、路徑較長；動能較低的離子較早折返、路徑較短。調整後同質量離子幾乎<b>同時抵達</b>偵測器（energy focusing），Δt 變小 → m/Δm 提高。反射也加長總飛行距離，t 變大，同樣有助解析度。`},
+{id:'h26-12-3',t:'sims',s:'2026 作業 W12 #3 · 2025 W10 #3',k:'mc',single:1,q:`Two ions have masses of 100.00 amu and 100.15 amu. The FWHM of the peak at 100 amu is 0.10 amu. Can the instrument resolve these two ions?`,o:[`Yes`,`No`],a:[0],x:`儀器解析度$$R=\\frac{m}{\\text{FWHM}}=\\frac{100}{0.10}=\\mathbf{1000}$$分開兩峰需要$$R=\\frac{m}{\\Delta m}=\\frac{100}{0.15}\\approx\\mathbf{667}$$$1000>667$ → <b>可以</b>（兩峰相距 0.15 amu，大於 FWHM 0.10 amu）。`},
+{id:'h26-12-4',t:'sims',s:'2026 作業 W12 #4 · 2025 W10 #4',k:'mc',q:`Which of the following statements regarding a tandem mass spectrometry system are correct?`,o:[`Tandem mass spectrometry uses a triple quadrupole (QqQ) configuration`,`The second mass analyzer (MS2) is used to remove solvent peaks`,`Precursor ion refers to the ion selected in MS1 that will be fragmented`,`Collision-induced dissociation in the collision cell is responsible for generating the product ions used for structural identification`,`Neutral-loss mode is used to eliminate background noise by removing all neutral species from the spectrum`],a:[0,2,3],x:`(a) 對：典型組態為 QqQ（Q1 選母離子、q 碰撞室、Q3 分析碎片）；講義也有 QqTOF。<br>(b) 錯：MS2 分析 CID 產生的碎片離子。<br>(c)(d) 對。<br>(e) 錯：neutral-loss scan 讓 MS1 與 MS2 以固定質量差同步掃描，找出會失去某個特定中性碎片的母離子，不是移除中性物種。`},
+{id:'h26-12-5',t:'sims',s:'2026 作業 W12 #5 · 2025 W10 #5',k:'sa',q:`(a) Describe the operating principle of a dual-ion system. (b) How does a dual-ion system prevent the crater edge effect to improve the dynamic range of quantification in SIMS?`,x:`(a) 兩支離子槍分工、交替運作：<b>sputter beam</b>（O₂⁺／Cs⁺，低能量、大電流、大面積 raster）負責挖坑；<b>analysis beam</b>（Ga⁺／Bi⁺，細、脈衝）只打坑底<b>中央</b>的小區域，產生的二次離子才送去分析。<br>(b) Crater edge effect：坑壁屬於較淺的深度，坑壁濺出的離子混入訊號 → 深度解析度變差、背景升高、偵測極限變高。Dual-ion 只分析坑底中央（與 electronic gate、optical gate 同概念），排除坑壁訊號 → 背景下降，可量的最高與最低濃度差距（dynamic range）變大。兩支束還能分開最佳化：sputter 用 O₂⁺／Cs⁺ 增強離子化，analysis 用細束得到好的橫向解析度。`},
+{id:'h26-12-6',t:'sims',s:'2026 作業 W12 #6',k:'sa',q:`Compare magnetic sector, quadrupole, and ToF analyzers: (a) Which can acquire a full mass spectrum without scanning its mass-separation parameters? Why? (b) Which requires a pulsed ion beam for mass separation? Why?`,x:`(a) <b>ToF</b>。所有離子以相同動能加速，依 $t=L\\sqrt{m/2qV}$ 依序抵達同一個偵測器，一次脈衝就記錄全部質量（parallel detection）。Magnetic sector 要掃描 B，quadrupole 要掃描 U／V，一次只讓一個 m/z 通過。<br>(b) <b>ToF</b>。飛行時間需要明確的起點 t₀；連續離子束無法知道每個離子何時出發，所以一次離子（或擷取電場）必須脈衝化。`},
+{id:'L-mz',t:'sims',s:'講義 SIMS-I',k:'sa',q:`Calculate m/z: (a) a molecule of 802 amu with +1 charge; (b) 1000 amu with +2 charge; (c) CH₃⁺; (d) O₂⁻; (e) O₂²⁻; (f) TiO⁺ and TiO₂⁺ (Ti = 48).`,x:`$$\\frac{m}{z}=\\frac{\\text{質量（amu）}}{\\text{電荷數}}$$(a) 802/1 = <b>802</b>；(b) 1000/2 = <b>500</b>；(c) 12 + 3 = <b>15</b>；(d) 32/1 = <b>32</b>；(e) 32/2 = <b>16</b>；(f) TiO⁺ = 48 + 16 = <b>64</b>，TiO₂⁺ = 48 + 32 = <b>80</b>。<br>注意：多價離子會出現在一半（或 1/z）的位置，例如 ⁵⁶Fe²⁺ 落在 m/z 28。`},
+{id:'L-interf',t:'sims',s:'講義 SIMS-I',k:'mc',q:`A low-resolution SIMS spectrum shows a peak at m/z = 28. Which ions could contribute to this peak?`,o:[`²⁸Si⁺`,`¹²C¹⁶O⁺`,`¹⁴N₂⁺`,`⁵⁶Fe²⁺`,`²⁸Si²⁺`],a:[0,1,2,3],x:`這就是講義缺點中的<b>質量干擾（mass interference）</b>。²⁸Si⁺、¹²C¹⁶O⁺、¹⁴N₂⁺ 的整數質量都是 28；⁵⁶Fe²⁺ 是 56/2 = 28。²⁸Si²⁺ 落在 m/z 14。<br>精確質量：²⁸Si = 27.977、¹²C¹⁶O = 27.995，差約 0.018 →$$R=\\frac{m}{\\Delta m}=\\frac{28}{0.018}\\approx1600$$quadrupole（10²–10³）分不開，magnetic sector（~10⁴）或 ToF（> 10³）才分得開。`},
+{id:'L-mono',t:'sims',s:'講義 SIMS-I',k:'sa',q:`What are "static conditions"? Using the monolayer lifetime $t_m=10^{15}/(I_p\\,y)$, estimate $t_m$ for $I_p=10^{-9}$ A/cm² and $10^{-7}$ A/cm² ($y=1$). Why must static SIMS use a low primary current?`,x:`Static conditions：在分析的時間內，表面那一層保持完整（講義：移除不到最上層原子的 1%，電流 < 1 nA/cm²）。<br>一層原子約 $10^{15}$ atoms/cm²；$1\\ \\text{A}=6.2\\times10^{18}$ 個帶電粒子/s。$$I_p=10^{-9}\\ \\text{A/cm}^2\\ \\Rightarrow\\ 6.2\\times10^{9}\\ \\text{ions/cm}^2\\text{s}$$$$t_m=\\frac{10^{15}}{6.2\\times10^{9}\\times1}\\approx1.6\\times10^{5}\\ \\text{s}$$（講義標約 2500 min ≈ 41.6 h）。$I_p=10^{-7}$ A/cm² 時 $t_m\\approx1600$ s ≈ 26.6 min。<br>電流越低，表面壽命越長；static 要在表面被破壞前完成量測，才能看到完整的分子碎片。`},
+{id:'L-sputmech',t:'sims',s:'講義 SIMS-I',k:'sa',q:`Describe the sputtering mechanisms in SIMS (knock-on, electronic sputtering, vibrational excitation). What processes produce the sputtered species when C₂H₃ adsorbed on Pt(111) is bombarded by 500 eV Ar⁺?`,x:`• <b>Knock-on</b>：點粒子間的彈性碰撞，一次離子能量高時適用 → dynamic SIMS。<br>• <b>Electronic sputtering</b>：與電子激發有關，在低能量（幾 keV）時變重要 → 常見於 static SIMS。<br>• <b>Vibrational excitation</b>：對有機物放出叢集或分子離子很重要。<br>C₂H₃／Pt(111) 例子（Taylor & Garrison）：濺出 CH₃、C–CH₃、CH₄、HCCH、HCCH₂ 等，來自三種過程：① 吸附物<b>整塊脫附</b>（可用來分析吸附物結構）；② <b>單分子解離與重排</b>（Pt 往 C₂H₃ 方向撞出）；③ 分子之間<b>反應</b>（如形成 CH₄）。濺出物種取決於基材原子、基材與吸附物、吸附物彼此之間的作用。`},
+{id:'L-ionmodel',t:'sims',s:'講義 SIMS-I',k:'sa',q:`Compare the nascent ion-molecule model and the desorption ionization model for secondary ion formation.`,x:`<b>Nascent ion-molecule model</b>：表面附近電子轉移很快，在表面形成的離子都會被中和；二次離子是<b>中性分子／叢集離開表面一段距離後</b>，非絕熱解離產生的。無機氧化物多以 MeO 這類離子對形式放出，只有少數內能夠高的才會解離成離子。<br><b>Desorption ionization model</b>：離子化發生在<b>脫附過程中</b>，原本就帶電的離子可直接放出。有機分子分兩步：① 表面附近發生快速離子-分子反應或電子游離，形成母離子；② 在真空中不穩定的母離子解離成結構碎片離子。`},
+{id:'L-int',t:'sims',s:'講義 SIMS-I / II',k:'sa',q:`Write the secondary ion intensity equation and explain each term. Which terms belong to the ion source, the sample, and the analyzer? Give typical values of sputter yield and ionization probability.`,x:`$$I_s^m=I_p\\,y_m\\,\\alpha^+\\,\\theta_m\\,\\eta$$• $I_p$：一次離子通量（<b>離子源</b>）<br>• $y_m$：sputter yield（濺出粒子／入射離子），典型 5–15（<b>樣品＋離子源</b>）<br>• $\\alpha^+$：離子化機率，約 $10^{-6}$–$10^{-2}$（<b>樣品</b>：元素 IP／EA、matrix effect、去激發；與一次離子種類有關）<br>• $\\theta_m$：m 在表面層的分率濃度（<b>樣品</b>）<br>• $\\eta$：分析器穿透率（<b>分析器與偵測器</b>）<br>因為 $\\alpha^+$ 變化可達好幾個數量級，SIMS 定量必須靠 RSF 與標準片。`},
+{id:'L-yield',t:'sims',s:'講義 SIMS-I',k:'sa',q:`Sputter yield of Al as a function of primary ion energy for He⁺, Ar⁺, and Xe⁺: (a) Does the yield increase or decrease with primary ion mass? (b) Does it increase with primary ion energy? (c) What else affects sputter yield?`,x:`(a) <b>增加</b>：He⁺ < Ar⁺ < Xe⁺。離子越重，傳給表面原子的動量越多。<br>(b) 在一般 keV 範圍內<b>隨能量增加</b>；能量太高時離子鑽得太深、能量沉積在深處，產率趨於飽和甚至下降。<br>(c) 同一能量下不同元素的產率差 3–5 倍（質量與結合能不同）；對同一樣品，還取決於一次離子的質量、電荷、能量，以及樣品的結晶性與表面形貌。`},
+{id:'L-ipphi',t:'sims',s:'講義 SIMS-I',k:'sa',q:`Using the work function φ, explain when a sputtered atom leaves as a cation or as an anion.`,x:`• <b>正離子</b>：表面必須提供 $\\text{IP}-\\phi$ 的能量，把濺出原子的電子拉回到 Fermi level。IP 越小越容易 → 低 IP、低 EA → 正離子。<br>• <b>負離子</b>：表面提供 $\\phi-\\text{EA}$ 的能量，把電子給濺出原子。EA 越大越容易 → 高 IP、高 EA → 負離子。<br>經驗規則：IP < 10 eV 傾向正，IP > 10 eV 或 EA > 1.2 eV 傾向負。<br>所以 O₂⁺（提高 φ）有利正離子，Cs⁺（降低 φ，$\\phi-\\text{EA}$ 變小）有利負離子。開殼層（valence shell 未填滿）的原子較容易得失電子。`},
+{id:'L-select',t:'sims',s:'講義 SIMS-I',k:'mc',q:`Which of the following are criteria for selecting the primary ion in SIMS?`,o:[`Secondary ion yield (detection limit)`,`Depth resolution`,`Lateral resolution`,`Sputtering rate`,`Charge neutralization`,`Availability`,`Detector voltage`],a:[0,1,2,3,4,5],x:`講義列的六項：二次離子產率（偵測極限）、深度解析度、橫向解析度、濺射速率、電荷中和、可取得性。偵測器電壓與一次離子的選擇無關。<br>補充：離子源的關鍵參數是<b>亮度</b>與<b>能量分散</b>；離子越重越難聚焦，橫向解析度與束徑、能量和質量有關。`},
+{id:'L-ebomb',t:'sims',s:'講義 SIMS-I',k:'sa',q:`In an electron-bombardment ion source, why is an inert gas (Ar, Xe) used, and why is the beam commonly defocused for static SIMS? Why are Ar⁺/Xe⁺ preferred for polymers?`,x:`W 燈絲加熱到約 2500 K，放出約 160 eV 的電子游離氣體。用<b>惰性氣體</b>是為了<b>避免 W 燈絲氧化</b>。離子能量 0.5–5 keV、束徑約 50 µm。<br>Static SIMS 要低電流密度，所以把束<b>散焦打在大面積</b>，降低單位面積的通量，延長 monolayer lifetime。<br>Ar⁺、Xe⁺ 不與樣品起化學反應，聚合物（如 PTFE）可得到強的<b>分子碎片</b>二次離子。`},
+{id:'L-tofres',t:'sims',s:'講義 SIMS-II',k:'mc',q:`Which factors determine the mass resolution of a ToF mass spectrometer?`,o:[`Pulse length (Δt) of the primary ion pulse`,`Kinetic energy distribution (ΔE) of the secondary ions`,`Magnetic field strength`,`RF frequency applied to the rods`],a:[0,1],x:`講義：ToF 的解析度取決於<b>脈衝長度 Δt</b> 和<b>能量分散 ΔE</b>。$$R=\\frac{m}{\\Delta m}=\\frac{t}{2\\Delta t}$$脈衝越短，起跑時間越一致；ion mirror 補償 ΔE（E+ΔE 的離子在反射場走較遠、E−ΔE 的較近，最後同時到達）。磁場是 magnetic sector 的參數，RF 是 quadrupole 的參數。`},
+{id:'L-ana',t:'sims',s:'講義 SIMS-II',k:'sa',q:`Compare magnetic sector, quadrupole, and ToF analyzers in resolution, mass range, transmission, mass detection mode, and relative sensitivity.`,x:`<table class="t"><thead><tr><th></th><th>Magnetic</th><th>Quadrupole</th><th>ToF</th></tr></thead><tbody><tr><td>解析度</td><td>10⁴</td><td>10²–10³</td><td>> 10³</td></tr><tr><td>質量範圍</td><td>< 10⁴</td><td>< 10³</td><td>10³–10⁴</td></tr><tr><td>穿透率</td><td>0.1–0.5</td><td>0.01–0.1</td><td>0.5–1.0</td></tr><tr><td>偵測</td><td>sequential</td><td>sequential</td><td>parallel</td></tr><tr><td>相對靈敏度</td><td>10</td><td>1</td><td>10⁴</td></tr></tbody></table>重點：解析度最高是 magnetic sector；穿透率與靈敏度最高、質量範圍最大的是 ToF（平行偵測）；quadrupole 便宜、小，但解析度與穿透率最低。`},
+{id:'L-tandem',t:'sims',s:'講義 SIMS-II',k:'mc',q:`Which statements about tandem mass spectrometry are correct?`,o:[`The collision cell contains a low pressure of inert gas.`,`Typical collision energy is 5–20 eV.`,`Neutral loss scan is used to identify functional groups and evaluate the relationship between two ions.`,`Product ion scan is mainly used to increase selectivity and S/N in quantitative measurement.`,`A precursor ion scan with Q3 fixed at PO₃⁻ (m/z 79) finds all ions containing phosphate groups.`],a:[0,1,2,4],x:`(d) 錯：product ion scan（Q1 固定一個母離子、Q3 掃碎片）用來取得<b>結構資訊</b>；提高 selectivity 與 S/N 的是 <b>precursor ion scan</b>。<br>(e) 對：講義例子，Q1 掃描、Q3 只讓 PO₃⁻（79）通過，記錄到的母離子都含磷酸根。<br>Tandem 的兩個目的：取得化學結構資訊；提高定量的 selectivity 與 S/N。QqTOF 用 ToF 的平行偵測得到高靈敏度與解析度。`},
+{id:'L-spec',t:'sims',s:'講義 SIMS-I / II',k:'sa',q:`How does a static SIMS mass spectrum tell you about a compound? Define molecular (parent) ion and base peak. What do mass differences of 15, 29, and 43 indicate?`,x:`看五件事：① <b>molecular（parent）ion</b>：分子失去一個電子形成的離子，給出分子量；② <b>base peak</b>：譜中最強的峰；③ 碎片的質量；④ 碎片之間的<b>質量差</b>：−15 為失去 CH₃、−29 為 CH₂CH₃、−43 為 CH₂CH₂CH₃；⑤ 碎片之間的相對強度。<br>同分異構物（isomers）分子式相同，但碎片的種類與相對強度不同，可以區分。Static SIMS 也用來估計聚合物平均分子量（講義 polystyrene 約 7000）。應用：吸附物狀態、觸媒、有機材料與聚合物表面化學。`},
+{id:'L-copoly',t:'sims',s:'講義 SIMS-II',k:'sa',q:`How can static SIMS quantify the composition of a PMMA–PEMA copolymer?`,x:`共聚物可為 random、alternating、block。選每種單體<b>特有</b>的碎片離子：PMMA 的側基 OCH₃ 給 m/z 31，PEMA 的 OC₂H₅ 給 m/z 45；較大的特徵碎片 m/z 141（PMMA）與 155（PEMA）。<br>用已知組成的標準品作 $I_{45}/I_{31}$（或 $I_{155}/I_{141}$）對組成的檢量線，再由未知樣品的強度比讀出組成。`},
+{id:'L-dynmode',t:'sims',s:'講義 SIMS-II',k:'sa',q:`Describe the three modes of dynamic SIMS and the primary ion used in each. Which gives the lower detection limit, point analysis or mapping? Why?`,x:`• <b>Point analysis</b>：重點是靈敏度（二次離子產率）→ 用 O 或 Cs。<br>• <b>Mapping</b>：重點是橫向解析度 → 用 Ga⁺（LMIG），常搭配 <b>O flooding</b> 提高離子化。<br>• <b>Depth profiling</b>：重點是深度解析度與 dynamic range → 用 O 或 Cs，搭配 dual ion system。<br><b>Point analysis 偵測極限較低</b>：分析區域大、時間長，可濺出很多原子；mapping 每個像素很小，能取樣的原子太少。`},
+{id:'L-mapdl',t:'sims',s:'講義 SIMS-II',k:'sa',q:`For mapping, assume sputter yield = 1, ionization probability = 10⁻³, transmission = 10⁻¹, and at least 10 secondary ions are needed per pixel. How many atoms of the element must be sputtered from each pixel?`,x:`$$N_{\\text{偵測}}=N_{\\text{atoms}}\\times y\\times\\alpha\\times\\eta$$$$N_{\\text{atoms}}=\\frac{10}{1\\times10^{-3}\\times10^{-1}}=10^{5}\\ \\text{atoms}$$每個像素至少要濺出約 10⁵ 個該元素原子。像素越小（橫向解析度越好）能取樣的原子越少，所以 mapping 的偵測極限比 point analysis 差。`},
+{id:'L-steady',t:'sims',s:'講義 SIMS-II',k:'sa',q:`What is steady-state sputtering? Why is the initial part of a depth profile (e.g., Ta₂O₅ section I) not used for calculating stoichiometry?`,x:`以 O₂⁺ 打 Si wafer 為例，一開始 ³⁰Si⁺ 有 <b>surface peak</b>（表面自然氧化層），之後下降再上升，直到植入的 O 濃度達平衡，訊號穩定 → 進入 <b>steady state</b>；達到平衡前挖掉的深度稱 equilibrium depth。<br>Ta₂O₅ 的 section I：① 移除表面污染物；② O 相對於 Ta 被<b>優先濺射</b>；③ 少量還原 → 組成還沒穩定，<b>不能用來算化學計量比</b>。`},
+{id:'L-dr',t:'sims',s:'講義 SIMS-II',k:'mc',q:`Dynamic range is the concentration of the dopant that can be monitored from the maximum to the minimum level. Which factors influence the dynamic range?`,o:[`Crater edge effect`,`Memory effect`,`Matrix effect`,`Instrumental conditions (sputter, ionization)`,`Abbe diffraction limit`],a:[0,1,2,3],x:`講義列的因素：crater edge effect、memory effect、元素本身、matrix effect、儀器條件（濺射、離子化）。<br><b>Memory effect</b>：前一次分析的殘留物在這次分析中被放出，抬高背景 → 改善真空系統。Crater edge 用 electronic／optical gate 或 dual beam 解決。Abbe 極限是光學顯微鏡的概念。`},
+{id:'L-depthres',t:'sims',s:'講義 SIMS-II',k:'sa',q:`What factors affect depth resolution in SIMS depth profiling, and how can depth resolution be improved?`,x:`<b>因素</b>：① 儀器效應（離子束品質、crater edge）；② 表面形貌與結晶性：結晶材料的特定晶面被優先濺射 → 坑底變粗糙（非晶 Ta₂O₅ 比結晶膜好）；③ 輻射效應：<b>ion mixing</b>（recoil mixing），一次離子把原子往深處推散，越深越嚴重。<br><b>改善</b>：一次離子用低能量、低電流；低入射角；最佳化 d/Δ 比以減少微粗糙度；分析時<b>旋轉樣品</b>。可到 SIMS 動畫「深度解析度」看過程。`},
+{id:'L-mix',t:'sims',s:'講義 SIMS-II',k:'mc',single:1,q:`Sb depth profiles were measured with 1.5 keV and 12 keV O₂⁺. Which profile is closer to the true ("zero energy") distribution?`,o:[`1.5 keV O₂⁺`,`12 keV O₂⁺`,`They are the same`],a:[0],x:`<b>1.5 keV</b>。能量越高，一次離子打得越深、collision cascade 範圍越大，<b>ion mixing</b> 把 Sb 往深處推，profile 尾巴拉長。低能量的 profile 接近外插得到的零能量分佈。`},
+{id:'L-sxa',t:'sims',s:'講義 SIMS-II',k:'sa',q:`Compare SIMS, XPS, and AES: probing source, detected particles, elements detected, probing depth, lateral resolution, chemical state, and quantification.`,x:`<table class="t"><thead><tr><th></th><th>SIMS</th><th>XPS</th><th>AES</th></tr></thead><tbody><tr><td>入射</td><td>一次離子</td><td>X-ray</td><td>電子</td></tr><tr><td>偵測</td><td>二次離子</td><td>光電子</td><td>Auger 電子</td></tr><tr><td>元素</td><td>全部</td><td>H、He 以外</td><td>H、He 以外</td></tr><tr><td>探測深度</td><td>0.2–30 nm</td><td>< 10 nm</td><td>< 6 nm</td></tr><tr><td>橫向解析度</td><td>> 20 nm</td><td>> 2 µm</td><td>< 15 nm</td></tr><tr><td>化學態</td><td>不行</td><td>可以</td><td>可以</td></tr><tr><td>定量</td><td>ppm</td><td>%</td><td>%</td></tr></tbody></table>三者都能定性、depth profiling、mapping。`},
+{id:'f25-2',t:'sims',s:'2025 期末 #2',k:'sa',q:`P-modified TiO₂ analyzed by SIMS for P quantification. (Ti: IP 6.82, EA 0.08; O: IP 13.62, EA 1.46; P: IP 10.49, EA 0.75)<br>(a) Cation or anion? (Hint: identify matrix and impurity first) (b) Which primary ion source? (c) Static or dynamic SIMS? (d) How to obtain the RSF? (e) Precursor-ion or product-ion scan?`,x:`(a) 依批改推測：<b>matrix 取 Ti、impurity 取 P</b>（P 取代 Ti 的位置），n = 1。答案卷把 Ti、O、P 三個都當 impurity 取平均被打問號。<br>$$\\begin{aligned}\\text{IP}&=\\frac{\\text{IP}_{\\text{Ti}}}{\\text{IP}_{\\text{P}}}=\\frac{6.82}{10.49}=\\mathbf{0.65}\\\\ \\text{EA}&=\\ln e^{0.75}=\\mathbf{0.75}\\end{aligned}$$EA > IP 比值 → 偏向 <b>P⁻</b>（兩者差約 0.1，講義表格對很接近的情況會標 ±，答題寫「EA 較大 → 偏負離子 → 選 Cs⁺」）。經驗規則也一致：P 的 IP = 10.49 > 10 eV，傾向負離子。<br>(b) <b>Cs⁺</b>：Cs 植入降低功函數，濺出的 P 容易捕獲電子形成 P⁻。<br>(c) <b>Dynamic</b>：高劑量持續濺射，達穩態、可 depth profile、偵測極限低，搭配 RSF 可定量；static 只看最表層，適合分子資訊而不適合定量摻雜。<br>(d) 用 <b>P 離子佈植的 TiO₂ 標準片</b>（劑量 φ 已知），在相同條件下做 depth profile 並量坑深 d：$$\\text{RSF}=\\frac{\\phi}{d}\\cdot\\frac{C\\,I_m\\,t}{\\sum I_i-I_b\\,C}$$或用多個已知濃度標準片作檢量線，斜率即 RSF。答案卷只寫 $\\rho_i=\\dfrac{I_i}{I_m}\\,\\text{RSF}$ 拿 3/5，要寫出標準片怎麼取得。<br>(e) <b>Precursor-ion scan</b>（老師紅筆更正）：MS1 掃描全部 m/z → CID → MS2 固定只讓 P 的特徵碎片（如 ³¹P⁻）通過，只記錄會產生 P 碎片的母離子，濾掉基質叢集與同質量干擾 → selectivity 與 S/N 提高。`},
+{id:'x22-2',t:'sims',s:'2022 期末 #2',k:'sa',q:`B-doped Si (B: IP 8.30, EA 0.28; Si: IP 8.15, EA 1.39). (a) B⁺ or B⁻? (b) Suitable ion source? (c) How to obtain RSF? (d) Static or dynamic SIMS?`,x:`(a) $\\dfrac{8.15}{8.30}=0.98>0.28$ → <b>B⁺</b>（講義表格同為 B⁺）。公式是 $\\text{IP}_{\\text{matrix}}/\\text{IP}_{\\text{impurity}}$，不是兩者平均。<br>(b) <b>O₂⁺</b>（duoplasmatron）：增強正離子。<br>(c) B 離子佈植的 Si 標準片，已知劑量 φ、量坑深 d，由 depth profile 求 RSF；或用檢量線斜率。<br>(d) <b>Dynamic</b>：摻雜元素需要縱深分佈與定量。`},
+{id:'x22-3',t:'sims',s:'2022 期末 #3',k:'sa',q:`(a) State the principle of the dual-beam mode and its advantages. (b) Recommend an ion beam for chemical imaging with SIMS. (c) Recommend a tandem MS mode to improve the sensitivity of Ti⁴⁺.`,x:`(a) 見 dual-ion 題：sputter beam 挖坑、analysis beam 只分析坑底中央 → 避免 crater edge effect、深度解析度與偵測極限改善、兩支束可分開最佳化、可做 3D 成像。答案卷寫成「O₂⁺ 和 Cs⁺ 同時打」只拿 2 分。<br>(b) <b>Ga⁺</b>（LMIG，field ionization）：光源極小、亮度最高，可聚焦到約 20 nm，可脈衝化供 ToF-SIMS。<br>(c) <b>Precursor ion scan</b>：MS2 固定在 Ti 特徵碎片，只記錄會產生它的母離子 → selectivity、S/N 提高。`},
+{id:'h25-11-1',t:'sem',s:'2026 作業 W14 #1 · 2025 W11 #1',k:'sa',q:`(a) By Abbe’s limit, what is the smallest resolvable distance using visible light λ = 550 nm and n·sinα = 1.25? (b) What is the smallest feature observable with an electron microscope with α = 10⁻² rad, V = 25 kV, n = 1.0? (d = 0.612λ / n·sinα)`,x:`(a)$$d=\\frac{0.612\\,\\lambda}{n\\sin\\alpha}=\\frac{0.612\\times550}{1.25}=\\mathbf{269\\ nm}$$(b)$$\\begin{aligned}\\lambda&=\\frac{1.226}{\\sqrt{V}}=\\frac{1.226}{\\sqrt{25000}}\\\\ &=\\mathbf{0.00775\\ nm}\\\\[4pt] d&=\\frac{0.612\\times0.00775}{1.0\\times0.01}=\\mathbf{0.47\\ nm}\\end{aligned}$$（λ 經相對論修正後為 0.00760 nm。）實際 SEM 受像差與探針大小限制，約 1–10 nm。`},
+{id:'h25-11-2',t:'sem',s:'2026 作業 W14 #2 · 2025 W11 #2',k:'sa',q:`State the principle of SEM.`,x:`<b>Scanning Electron Microscopy</b>。電子槍發出的電子經 1–30 kV 加速，電磁透鏡聚焦成細束，掃描線圈使其在樣品表面逐點掃描。電子與樣品作用產生 <b>SE</b>（< 50 eV，只來自表面約 50–500 Å，產率隨傾斜角變 → 形貌）、<b>BSE</b>（接近入射能量，產率隨 Z 增加 → 成分對比）與特徵 X-ray（EDS）。偵測器訊號與掃描位置同步，組成影像。`},
+{id:'h25-11-3',t:'sem',s:'2026 作業 W14 #3 · 2025 W11 #3',k:'mc',q:`Which of the following statements correctly describes how SEM forms an image?`,o:[`SEM detects photons emitted when electrons in the sample are excited to higher energy levels.`,`SEM scans a focused electron beam across the sample surface and collects signals such as secondary electrons to generate topographic contrast.`,`SEM passes electrons through an ultrathin specimen to form a transmission image.`,`Backscattered electrons are measured mainly for surface morphology.`,`Backscattered electrons are more sensitive to surface morphology.`,`Samples with low conductivity for SEM are required to be coated with a Pt or Au film.`],a:[1,5],x:`(a) 是 cathodoluminescence，不是 SEM 成像原理。(c) 是 TEM。(d)(e) 錯：BSE 主要給<b>成分（Z）對比</b>，形貌用 SE。(f) 對：不導電樣品會 charging，需鍍 Au、Pt（或 C）並接地。`},
+{id:'h25-11-4',t:'sem',s:'2026 作業 W14 #4 · 2025 W11 #4',k:'mc',q:`Which of the following descriptions regarding electron guns are correct?`,o:[`A field-emission electron gun emits electrons based on the thermal ionization effect.`,`A W filament emits electrons at a lower temperature than LaB₆ in a thermionic gun because it has a lower work function.`,`A Schottky field emission gun emits thermionic electrons.`,`A Schottky emission gun emits tunneling electrons.`,`A field-emission gun can achieve higher lateral resolution than a Schottky emission gun.`],a:[2,4],x:`(a) 錯：FE 靠強電場使能障變窄，電子<b>量子穿隧</b>射出。(b) 錯：W 的功函數<b>高於</b> LaB₆，要加熱到約 2700 K；LaB₆ 約 1800 K。(c) 對、(d) 錯：Schottky 是 field-assisted <b>thermionic</b> emission，ZrO/W 降低功函數、電場再降低能障，電子熱游離越過。(e) 對：cold FE 光源最小、能量分散最小、亮度最高。`},
+{id:'h26-14-5a',t:'sem',s:'2026 作業 W14 #5a',k:'mc',single:1,q:`True or false? EDS can identify elements and determine their chemical states. Justify your answer.`,o:[`True`,`False`],a:[1],x:`<b>False</b>。EDS 可以判斷<b>元素種類與含量</b>，但<b>不能</b>判斷化學態。特徵 X-ray 來自內層之間的躍遷（如 $E_{K\\alpha}=E_K-E_L$），兩個內層能階受化學鍵影響幾乎一樣，能量差的變化極小；加上 EDS 偵測器能量解析度只有約 130 eV，看不出化學位移。要分辨化學態（氧化態、鍵結環境）需用 XPS 的 chemical shift。`},
+{id:'h26-14-5b',t:'sem',s:'2026 作業 W14 #5b',k:'mc',single:1,q:`True or false? EDS, like XPS and AES, is a surface-sensitive analytical technique. (Hint: consider the signal escape depth.) Justify your answer.`,o:[`True`,`False`],a:[1],x:`<b>False</b>。關鍵是偵測粒子的逃逸深度：<br>• EDS 偵測<b>特徵 X-ray</b>，X-ray 在固體中不易被吸收，整個作用體積產生的都逃得出來 → 取樣深度約 <b>1 µm</b>（隨加速電壓增加），反映近塊材組成。<br>• XPS、AES 偵測<b>電子</b>（光電子、Auger 電子），受非彈性散射限制，只有約 3 倍 IMFP 內（< 10 nm）的電子能不失能量地逃出 → 表面敏感。<br>所以同一個表面有氧化層或污染時，XPS／AES 看到的是最表層，EDS 看到的是下方整體。`},
+{id:'f25-3',t:'sem',s:'2025 期末 #3',k:'mc',q:`Which of the following statements correctly describes how SEM forms an image?`,o:[`SEM passes electrons through an ultrathin specimen to form a transmission image.`,`SEM measures Auger electrons to generate surface morphology.`,`Backscattered electrons are more sensitive than secondary electrons to surface morphology because they are more quantitative and have a longer penetration depth.`,`Increasing the electron accelerating voltage can improve the size resolution.`,`Increasing the electron accelerating voltage can enhance surface morphology contrast.`,`The depth of field increases as magnification decreases.`,`Samples with low conductivity for SEM are required to be coated with a Pt or Au film.`],a:[3,5,6],x:`(d) 對：電壓↑ → 波長↓、色像差↓，探針可聚焦更細。(e) 錯：電壓↑ → 作用體積變大，SE₂、BSE 來自較深處，表面細節反而模糊。(f) 對：倍率低時可容許的模糊圈較大，景深較大。(g) 對。(a) 是 TEM，(b) Auger 是 AES，(c) 形貌用 SE。答案卷選 d、g 得 3/5，漏了 f。`},
+{id:'f25-4',t:'sem',s:'2025 期末 #4',k:'sa',q:`An energy-dispersive X-ray spectrometer (EDS) is commonly integrated with an SEM. Describe the fundamental principles of EDS in SEM and what information can be obtained.`,x:`一次電子打出內層（如 K 層）電子 → 外層電子填補空位，多餘能量以<b>特徵 X-ray</b> 放出（$E_{K\\alpha}=E_K-E_L$），能量由元素決定（Moseley 定律）。偵測器（Si(Li)、SDD）把 X-ray 轉成與能量成正比的電子-電洞對，多頻道分析得到能量譜。<br>可得：<b>元素種類</b>（峰位）、<b>含量</b>（峰強度，ZAF 校正）、元素 mapping／line scan。取樣深度約 1 µm（整個作用體積），不能分辨化學態，H、He 測不到。<br>注意偵測的是 X-ray，不是 SE、BSE（2022 答案卷寫錯只拿 1 分）。`},
+{id:'f25-5',t:'sem',s:'2025 期末 #5',k:'mc',q:`Which of the following descriptions regarding electron guns are correct?`,o:[`A field-emission electron gun emits electrons through the quantum mechanical tunneling effect.`,`A W filament emits electrons at a higher temperature than LaB₆ in a thermionic gun because it has a higher work function.`,`A Schottky field emission gun emits thermionic electrons.`,`A Schottky emission gun emits tunneling electrons.`,`A field-emission gun can achieve higher lateral resolution than a Schottky emission gun.`,`A field-emission gun requires a higher vacuum level than a Schottky emission gun.`],a:[0,1,2,4,5],x:`只有 (d) 錯：Schottky 的電子是熱游離越過被電場降低的能障，不是穿隧。Cold FE 針尖在室溫工作，表面吸附氣體會讓電流不穩，所以需要更高的真空。答案卷選 a、b、c、e、f 滿分。`},
+{id:'x22-5',t:'sem',s:'2022 期末 #5–6',k:'sa',q:`(a) Describe field emission and Schottky field emission guns. (b) Why is SEM resolution controlled by acceleration voltage? (c) EDX vs XPS results? (hint: sampling depth)`,x:`(a) Cold FE：W 單晶尖端加強電場（~10⁹ V/m），能障變窄，室溫下電子從 Fermi level 穿隧射出；亮度最高、能量分散最小，需超高真空。Schottky：ZrO/W 加熱約 1800 K＋電場，ZrO 降低功函數、Schottky effect 再降能障，電子熱游離越過；電流穩定、壽命長。<br>(b) $\\lambda\\approx1.226/\\sqrt{V}$ nm，電壓↑ → 波長↓、繞射極限↓，色像差（ΔE/E）↓、亮度↑ → 探針更細。但過高 → 作用體積大、表面細節模糊、絕緣樣品易 charging。<br>(c) EDX：入射電子、偵測 X-ray，取樣深度約 1 µm，近塊材組成，無化學態。XPS：入射 X-ray、偵測光電子，受 IMFP 限制 < 10 nm，表面組成＋化學態。`},
+{id:'x24-8',t:'sem',s:'2024 期末',k:'sa',q:`(a) Why are secondary electrons more suitable than backscattered electrons for imaging morphology? (b) What is the charging effect in SEM and how can it be reduced?`,x:`(a) SE 能量低（< 50 eV），只從表面約 50–500 Å 內逃出，位置對應精確；產率隨局部傾斜角改變（edge effect）→ 形貌對比強；數量多、易收集。BSE 來自較深且大的作用體積，主要反映 Z。<br>(b) 不導電樣品導不走電子，局部累積負電，偏折入射束與 SE → 異常亮區、條紋、漂移。降低方法：鍍 Au／Pt／C 並接地、降低加速電壓與束流、低真空或環境式 SEM。`},
+{id:'h26-13-1',t:'spm',s:'2026 作業 W13 #1 · 2025 W12 #1',k:'sa',q:`Explain the fundamental of SPM for imaging.`,x:`以極尖的探針由<b>壓電掃描器</b>帶著在樣品表面逐點掃描，量測探針與表面間某個<b>隨距離急遽變化的交互作用</b>（STM：穿隧電流；AFM：原子間作用力）。<b>回饋迴路</b>調整 z 使該訊號維持定值，把每點的 z（或訊號本身）記錄成影像，得到 3D 形貌。逆壓電效應讓位移精度達 sub-Å。`},
+{id:'h26-13-2',t:'spm',s:'2026 作業 W13 #2 · 2025 W12 #2',k:'sa',q:`Rank STM, AFM-contact mode, and AFM-non-contact mode by image resolution and explain your reason.`,x:`<b>STM > AFM contact > AFM non-contact</b>。<br>STM：$I\\propto V e^{-2\\kappa d}$，距離變 1 Å 電流約變 10 倍，訊號幾乎只來自針尖最前端一個原子 → 原子解析。<br>Contact：針尖在排斥力區、距離最短，作用力隨距離變化陡 → 解析度高。<br>Non-contact：距表面 50–150 Å 量弱吸引力（~10⁻¹³ N），作用範圍長、訊號被平均 → 解析度較低。`},
+{id:'h26-13-3',t:'spm',s:'2026 作業 W13 #3',k:'mc',q:`Which of the following statements regarding tunneling current in STM are correct? ($I\\propto V\\exp(-2kd)$)`,o:[`Tunneling current results from electrons penetrating a potential energy barrier even when their energy is lower than the barrier height.`,`Tunneling current decreases linearly with increasing tip-sample separation.`,`At a constant bias voltage, tunneling current generally decreases with increasing tunneling barrier height.`,`Tunneling current depends only on the tip-sample separation.`,`The exponential dependence of tunneling current on tip-sample separation enables STM to achieve high vertical resolution.`],a:[0,2,4],x:`$\\kappa=\\sqrt{2m\\phi}/\\hbar$，能障 φ 越高 κ 越大，電流越小 → (c) 對。電流隨距離<b>指數</b>下降，不是線性 → (b) 錯。電流也取決於偏壓、能障高度、局部電子態 → (d) 錯。指數關係讓 0.1 Å 的高度變化也測得到 → (e) 對。`},
+{id:'h26-13-4',t:'spm',s:'2026 作業 W13 #4 · 2025 W12 #3',k:'mc',q:`Which of the following statements are correct?`,o:[`STM measures thermionic current to image the surface`,`Sample conductivity influences the image resolution of STM.`,`AFM measures electrostatic force to image the surface.`,`STM can only operate in ultra-high vacuum.`,`Tip-sample force response is translated into height in AFM`],a:[1,4],x:`(a) 錯：量的是<b>穿隧</b>電流。(b) 對：STM 需導電樣品，導電性差 → 穿隧電流小、雜訊大。(c) 錯：AFM 量原子間作用力（短距排斥、van der Waals 吸引等），不限於靜電力。(d) 錯：STM 可在大氣、液體中操作，UHV 是為了乾淨表面。(e) 對：回饋迴路把力（偏折或振盪變化）換成 z 高度。`},
+{id:'h26-13-5',t:'spm',s:'2026 作業 W13 #5 · 2025 W12 #4',k:'mc',q:`Which of the following regarding AFM operation modes are correct?`,o:[`Contact mode uses a flexible cantilever to image the surface.`,`Contact mode uses a stiff cantilever to reduce noise sensitivity.`,`Contact mode measures the deflection of the cantilever to image the surface.`,`Non-contact mode measures changes in cantilever oscillation to image the surface.`,`Tapping mode oscillates the cantilever while imaging the surface.`,`Tapping mode infers the tip-sample distance from changes in cantilever oscillation caused by intermittent repulsive forces only.`],a:[0,2,3,4],x:`Contact 用<b>軟</b>懸臂（低 k），力小才不會壓壞樣品、對偏折敏感 → (a) 對、(b) 錯。Contact 量偏折 → (c) 對。Non-contact 量振盪的頻率／相位／振幅 → (d) 對。Tapping 振盪且間歇碰觸，同時受<b>吸引與排斥</b>力 → (e) 對、(f) 錯（錯在 only）。`},
+{id:'h26-13-6a',t:'spm',s:'2026 作業 W13 #6a',k:'mc',single:1,q:`True or false? Surface morphology images do not necessarily provide quantitative height information.`,o:[`True`,`False`],a:[0],x:`True。例如 SEM 的 SE 影像有立體感，但亮度來自傾斜角與 edge effect，不是高度數值；AFM、STM 才把 z 位移直接記錄成高度。`},
+{id:'h26-13-6b',t:'spm',s:'2026 作業 W13 #6b',k:'mc',single:1,q:`True or false? STM reveals surface morphology but cannot quantify surface height variations.`,o:[`True`,`False`],a:[1],x:`False。STM 在 constant-current 模式下記錄壓電掃描器的 z 位移，可直接量出台階高度（如單原子台階約 0.1–0.3 nm）。影像會受局部電子態影響，但高度仍可量化。`},
+{id:'f25-6',t:'spm',s:'2025 期末 #6',k:'sa',q:`Please rank the following techniques based on their image resolution and explain your reasoning: STM, AFM-contact mode, AFM-non-contact mode, and SEM.`,x:`老師批改答案：<b>STM > AFM contact > AFM non-contact > SEM</b>（答案卷把 SEM 排第一，被改到最後）。理由同作業題；SEM 受電子探針尺寸、像差與作用體積限制（約 1–10 nm），SPM 垂直解析度可達 0.01–0.1 nm。可到 STM · AFM 區玩排序小遊戲。`},
+{id:'f25-7',t:'spm',s:'2025 期末 #7',k:'mc',q:`Which of the following regarding AFM operation modes are correct?`,o:[`Conductive samples are required for AFM`,`Contact mode uses a flexible cantilever to reduce noise sensitivity.`,`Contact mode measures the changes in cantilever oscillation to image the surface`,`Non-contact mode measures changes in cantilever oscillation to image the surface.`,`The cantilever used in non-contact mode typically has a higher spring constant than that used in contact mode.`,`Tapping mode oscillates the cantilever while imaging the surface.`,`In tapping mode, the tip experiences both attractive and repulsive tip-sample forces.`,`Contact mode is suitable for imaging organic coatings because it is more sensitive to surface morphology than non-contact mode.`],a:[3,4,5,6],x:`(a) 錯：AFM 不需導電（STM 才需要）。(b) 錯：contact 用軟懸臂是為了降低作用力、提高偏折靈敏度，不是降雜訊。(c) 錯：contact 量偏折、不振盪。(e) 對：non-contact 用硬懸臂（高 k、高共振頻率），避免被吸引力拉到表面。(h) 錯：contact 的側向剪力會刮壞有機層。批改紅筆註明 e 的 spring constant 較高、h 的 contact mode 會刮壞有機層。`},
+{id:'x22-4',t:'spm',s:'2022 期末 #4',k:'sa',q:`A single organic molecule on Au(111) is imaged; the color scale is df (Hz). (a) Is contact or non-contact mode suitable? Why? (b) How does that mode acquire the image?`,x:`(a) <b>Non-contact</b>（frequency-modulation nc-AFM）：色階 df 是共振頻率偏移，正是 non-contact 的訊號；吸附分子與基板作用弱，contact 的排斥力與側向拖曳會把分子推走。答案卷選 contact 只拿 2 分。<br>(b) 硬懸臂在共振頻率附近以小振幅（1–10 nm）振盪，針尖距表面約 50–150 Å；力梯度改變有效彈性常數 → 共振頻率偏移 $\\Delta f\\approx-\\dfrac{f_0}{2k}\\dfrac{\\partial F}{\\partial z}$。回饋維持 Δf 定值記錄 z，或定高直接記錄 Δf 成像。`},
+{id:'x24-5',t:'spm',s:'2024 期末',k:'sa',q:`Explain the piezoelectric effect and how it is used in SPM. Also compare contact, non-contact, and tapping modes.`,x:`正壓電：施加應力 → 晶體產生電壓。<b>逆壓電</b>：施加電壓 → 晶體形變。SPM 用 PZT tube scanner：外側四象限電極加電壓使管子彎曲 → XY 掃描；內電極加電壓使整根伸縮 → Z，精度 sub-Å，回饋迴路的 Z 電壓即形貌訊號。<br>三模式：contact（排斥力、軟懸臂、偏折、解析度高但會損傷）；non-contact（吸引力、硬懸臂、頻率／相位／振幅、不損傷但解析度低）；tapping（兩種力都有、振幅變化、適合軟樣品）。<b>一定要寫雷射＋光二極體＋回饋迴路</b>（2024 扣分點）。`},
+{id:'h25-13-1',t:'ir',s:'2025 作業 W13 #1',k:'mc',q:`Which of the following statements regarding IR are correct?`,o:[`Infrared absorption occurs primarily due to electronic transitions`,`Infrared absorption occurs primarily due to chemical bond vibrations`,`Stretching vibrations are more sensitive to bond strength than bending vibrations`,`Wavenumber is proportional to wavelength`,`Wavenumber is proportional to photon energy`,`Bending vibration changes bond lengths`,`Near IR has higher energy than far IR`],a:[1,2,4,6],x:`IR 吸收來自化學鍵<b>振動</b>（電子躍遷是 UV-Vis）。$\\tilde\\nu=1/\\lambda$，與波長<b>成反比</b>、與能量 $E=hc\\tilde\\nu$ 成正比。Stretching 改變鍵長，直接受力常數 k 控制 → 對鍵強度較敏感；bending 改變鍵角，不改變鍵長。Near IR 能量高於 far IR。`},
+{id:'h25-13-2',t:'ir',s:'2025 作業 W13 #2',k:'sa',q:`Which of the following π bonds are IR inactive? (原題為附圖單選)`,x:`判斷原則：振動時<b>偶極矩不改變</b>就是 IR inactive。對稱取代的 π 鍵，例如 H₂C=CH₂ 的 C=C、HC≡CH 的 C≡C、N≡N、對稱的 R–C≡C–R，伸縮時兩端完全對稱，偶極矩始終為 0 → inactive。不對稱的（如 C=O、R–C≡C–H）偶極會變 → active。`},
+{id:'h25-13-3',t:'ir',s:'2025 作業 W13 #3',k:'mc',q:`Which of the following statements regarding IR spectral features are correct?`,o:[`A single chemical bond produces only one peak in an IR spectrum.`,`The stretching vibration of a chemical bond occurs at a higher wavenumber than its bending vibrations.`,`The N-H bond in ammonia exhibits a red shift after chemisorption onto a solid surface.`,`The C=O bond absorbs at a higher wavenumber than the C=C bond.`,`Two N-H stretching peaks are characteristic features of a secondary amine.`],a:[1,2,3],x:`(a) 錯：同一個鍵有對稱／不對稱伸縮與多種彎曲模式，會有多個峰。(b) 對。(c) 對：NH₃ 以 N 孤對電子配位到 Lewis acid，N–H 鍵電子密度下降、鍵變弱 → red shift。(d) 對：C=O 約 1700 cm⁻¹（極性大、k 大），C=C 約 1650 cm⁻¹。(e) 錯：兩個 N–H 伸縮峰是<b>一級胺</b>的特徵，二級胺只有一個。`},
+{id:'h25-13-4',t:'ir',s:'2025 作業 W13 #4',k:'sa',q:`State the fundamental principles of (a) transmission mode, (b) diffuse reflectance mode, and (c) ATR mode.`,x:`(a) <b>Transmission</b>：IR 直接穿過樣品（常用 KBr 錠片稀釋，KBr 在中紅外區無吸收），量 I/I₀ 得吸收光譜（Beer–Lambert），反映整體。<br>(b) <b>Diffuse reflectance（DRIFTS）</b>：IR 照到粉末或粗糙表面，光進入顆粒被部分吸收後向各方向散射，用橢球鏡收集散射光；以 Kubelka–Munk 函數處理。適合粉末、觸媒，可原位加熱通氣看吸附物種。<br>(c) <b>ATR</b>：IR 在高折射率晶體內以大於臨界角全反射，界面的 evanescent wave 伸入樣品約 0.5–5 µm，樣品吸收使反射光衰減 → 表面敏感、免製錠。`},
+{id:'f25-8',t:'ir',s:'2025 期末 #8',k:'sa',q:`C=O appears in amide, carboxylic acid, aldehyde, ketone, and ester. (a) Do they appear at similar wavenumbers? Explain. (b) Which spectral feature (peak position, intensity, or width) best demonstrates that stretching vibrations are more sensitive to bond strength than bending vibrations?`,x:`(a) <b>不相同</b>。一般教科書值：酯 ~1735–1750 > 醛 ~1725–1740 > 酮 ~1715 > 羧酸 ~1700–1725（二聚體 ~1710）> 醯胺 ~1630–1690 cm⁻¹。取代基改變 C=O 鍵強：酯的 –OR 拉電子誘導效應強 → C=O 強、波數高；醯胺的 N 孤對電子共振最強（C=O ↔ ⁺C–O⁻），C=O 單鍵性增加 → 波數最低；羧酸有氫鍵二聚 → 變弱。批改提示：酮的 C=O 有偶極，可被 IR 偵測。<br>(b) <b>Peak position</b>：$$\\tilde\\nu=\\frac{1}{2\\pi c}\\sqrt{\\frac{k}{\\mu}}$$k 的變化直接移動伸縮峰位；不同化合物的 C=O 伸縮峰可差上百 cm⁻¹，彎曲峰位變化小。強度主要反映偶極矩變化與濃度，寬度反映氫鍵與環境。`},
+{id:'f25-9a',t:'ir',s:'2025 期末 #9a',k:'sa',q:`State the fundamental principle of ATR, including how infrared radiation interacts with the ATR crystal and the sample.`,x:`IR 光進入高折射率晶體（n₁），在晶體／樣品界面（n₂ < n₁）以大於臨界角 $\\theta_c=\\sin^{-1}(n_2/n_1)$ 入射 → <b>全內反射</b>。界面產生 <b>evanescent wave</b>，強度隨深度指數衰減 $E=E_0\\,e^{-z/d_p}$，伸入樣品約 0.5–5 µm；樣品在吸收頻率吸收能量，反射光被衰減，多次反射後到偵測器得吸收光譜。<br>$$d_p=\\frac{\\lambda}{2\\pi n_1\\sqrt{\\sin^2\\theta-(n_2/n_1)^2}}$$：n₁↑、θ↑ → dp↓；λ↑（低波數）→ dp↑。`},
+{id:'f25-9b',t:'ir',s:'2025 期末 #9b',k:'mc',single:1,q:`A transparent polymer (n ≈ 1.5) has a characteristic band at ~680 cm⁻¹. Which ATR crystal is more suitable? (n₁, range, dp)`,o:[`AMTIR (2.5, 11000–625, 1.70)`,`Germanium (4.0, 5500–780, 0.66)`,`Silicon (3.4, 8900–1500, 0.85)`,`ZnS (2.2, 17000–850, 3.86)`,`KRS-5 (2.37, 17900–250, 2.13)`],a:[4],x:`第一步看 <b>ATR range 有沒有涵蓋 680 cm⁻¹</b>：Ge（到 780）、Si（到 1500）、ZnS（到 850）都測不到。AMTIR 下限 625 太接近 680，靠近截止處穿透率低、雜訊大。<br>第二步在可用的晶體中選 <b>dp 最大</b>的 → 吸收訊號最強：<b>KRS-5（dp 2.13 µm）</b>，n₁ = 2.37 > 1.5 可全反射。答案卷選 KRS-5 滿分。可到 FTIR 區的 ATR 模擬器改波數試試。`},
+{id:'x22-7',t:'ir',s:'2022 期末 #7b',k:'mc',q:`Which of the following are IR active?`,o:[`CH₄`,`KBr`,`ZrO₂`,`O₂`],a:[0,2],x:`CH₄：C–H 有偶極，不對稱伸縮與彎曲會改變偶極矩 → active（只有對稱伸縮 inactive）。ZrO₂：Zr–O 極性鍵晶格振動 → active（< 800 cm⁻¹）。O₂：同核雙原子，偶極永遠為 0 → inactive。KBr：離子晶體，中紅外區無吸收，所以拿來壓錠。`},
+{id:'x22-7c',t:'ir',s:'2022 期末 #7a,c',k:'sa',q:`(a) Why is ATR suitable for surface analysis? (c) If NH₃ chemisorbs on ZrO₂ via Lewis acid–base interaction, will the N–H vibration red shift, blue shift, or not change? Why?`,x:`(a) Evanescent wave 隨深度指數衰減，只探測與晶體接觸的約 0.5–5 µm 表層；免製錠，可直接量薄膜、塗層、液體。<br>(c) <b>Red shift</b>。ZrO₂ 表面配位不飽和的 Zr⁴⁺ 是 Lewis acid，NH₃ 以 N 的孤對電子配位，N 電子密度被拉走，N–H 鍵變弱（k↓）→ 波數下降。講義：red shift → 鍵變弱；blue shift → 鍵變強。注意講義圖中 NH₃ 的對稱變形振動 δs 吸附後往<b>高</b>波數移，酸越強移越多；若題目問 δs，方向相反。`},
+{id:'x24-9',t:'ir',s:'2024 期末',k:'sa',q:`(a) Why is KBr used in FTIR sample preparation? (b) Explain stretching and bending vibrations.`,x:`(a) KBr 在中紅外區（4000–400 cm⁻¹）<b>沒有吸收</b>（離子晶體，沒有會改變偶極矩的共價鍵振動），加壓可成透明錠片並均勻稀釋樣品；KBr 會吸水，需乾燥保存。<br>(b) Stretching：鍵長改變（對稱、不對稱），能量較高 → 高波數，對鍵強度敏感。Bending：鍵角改變（scissoring、rocking、wagging、twisting），能量較低、模式較多 → 低波數。`}
+];
+const TOP={all:'全部',sims:'SIMS',sem:'SEM',spm:'STM · AFM',ir:'FTIR'};
+const SRC={all:'全部',h26:'2026 作業',h25:'2025 作業',exam:'考古題',lec:'講義問題'};
+const cat=q=>q.s.startsWith('2026')?'h26':q.s.startsWith('2025 作業')?'h25':q.s.startsWith('講義')?'lec':'exam';
+let fT='all',fS='all',fW=false,fR=false,order=null;
+$('#fT').innerHTML=Object.entries(TOP).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+$('#fS').innerHTML=Object.entries(SRC).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+const press=(wrap,k)=>$$(wrap+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+$('#fT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fT=b.dataset.k;press('#fT',fT);bank()});
+$('#fS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fS=b.dataset.k;press('#fS',fS);bank()});
+$('#fW').addEventListener('click',e=>{fW=!fW;e.currentTarget.setAttribute('aria-pressed',fW);bank()});
+$('#fR').addEventListener('click',e=>{fR=!fR;e.currentTarget.setAttribute('aria-pressed',fR);order=null;bank()});
+$('#fClr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){st.res={};save();b.textContent='清除作答紀錄';delete b.dataset.c;bank();stats()}else{b.dataset.c=1;b.textContent='再按一次確認清除'}});
+$$('.goto').forEach(b=>b.addEventListener('click',()=>{fT=b.dataset.t;fS='all';press('#fT',fT);press('#fS','all');bank();$('#bank').scrollIntoView()}));
+const resTag=id=>st.res[id]===1?'<span class="res1">已答對</span>':st.res[id]===0?'<span class="res0">在錯題本</span>':'';
+function card(q){
+ const head=`<div class="qh"><span class="tag">${TOP[q.t]||'綜合'}</span><span>${q.s}</span><span class="rt">${resTag(q.id)}</span></div><p class="stem">${q.q}</p>`;
+ if(q.k==='mc')return `<article class="q" data-id="${q.id}">${head}<p class="hint">${q.single?'單選':'可複選'}</p><div class="opts">${q.o.map((o,i)=>`<button class="op" data-i="${i}" aria-pressed="false"><span class="let">${'abcdefgh'[i]}</span><span>${o}</span></button>`).join('')}</div><div class="act"><button class="pri chk">送出</button></div><div class="exp" hidden></div></article>`;
+ return `<article class="q" data-id="${q.id}">${head}<div class="act"><button class="pri rev">看參考答案</button></div><div class="exp" hidden>${q.x}<div class="self"><span>自評：</span><button class="ok">會了</button><button class="no">還不熟</button></div></div></article>`;
+}
+function bank(){
+ let L=Q.filter(q=>(fT==='all'||q.t===fT||q.t==='mix')&&(fS==='all'||cat(q)===fS)&&(!fW||st.res[q.id]===0));
+ if(fR){if(!order)order=Object.fromEntries(Q.map(q=>[q.id,Math.random()]));L=[...L].sort((a,b)=>order[a.id]-order[b.id])}
+ $('#bankCount').textContent=`共 ${L.length} 題`;
+ $('#bankList').innerHTML=L.map(card).join('')||`<p class="lead">${fW?'錯題本是空的。':'這個篩選條件沒有題目。'}</p>`;MR($('#bankList'));
+}
+function setRes(id,v,art){st.res[id]=v;save();art.querySelector('.rt').innerHTML=resTag(id);stats()}
+$('#bankList').addEventListener('click',e=>{
+ const art=e.target.closest('.q');if(!art)return;const q=Q.find(x=>x.id===art.dataset.id);
+ const op=e.target.closest('.op');
+ if(op&&!art.dataset.done){if(q.single)art.querySelectorAll('.op').forEach(b=>b!==op&&b.setAttribute('aria-pressed','false'));op.setAttribute('aria-pressed',op.getAttribute('aria-pressed')!=='true');return}
+ if(e.target.closest('.chk')){
+  const btn=e.target.closest('.chk'),ops=[...art.querySelectorAll('.op')];
+  if(art.dataset.done){delete art.dataset.done;ops.forEach(b=>{b.className='op';b.setAttribute('aria-pressed','false')});art.querySelector('.exp').hidden=true;btn.textContent='送出';return}
+  const sel=ops.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>+b.dataset.i);
+  if(!sel.length){btn.textContent='先選答案再送出';return}
+  const ok=sel.length===q.a.length&&sel.every(i=>q.a.includes(i));
+  ops.forEach((b,i)=>{const inA=q.a.includes(i),s=sel.includes(i);b.classList.add(inA&&s?'good':s?'bad':inA?'miss':'x')});
+  const ex=art.querySelector('.exp');ex.innerHTML=`<p class="vd" style="color:${ok?'var(--blu)':'var(--red)'}">${ok?'答對了':'答錯了'}：正解 ${q.a.map(i=>'abcdefgh'[i]).join('、')}</p>${q.x}`;MR(ex);ex.hidden=false;
+  art.dataset.done=1;btn.textContent='再做一次';setRes(q.id,ok?1:0,art);return}
+ if(e.target.closest('.rev')){art.querySelector('.exp').hidden=false;e.target.closest('.rev').hidden=true;return}
+ if(e.target.closest('.ok'))setRes(q.id,1,art);
+ if(e.target.closest('.no'))setRes(q.id,0,art);
+});
+function stats(){
+ const ids=new Set(Q.map(q=>q.id)),r=Object.entries(st.res).filter(([k])=>ids.has(k)),c=r.filter(([,v])=>v===1).length;
+ $('#sDone').textContent=r.length;$('#sAcc').textContent=r.length?Math.round(c/r.length*100)+'%':'–';$('#sWrong').textContent=r.length-c;
+}
+bank();stats();
+
+/* ---------- Flashcards ---------- */
+const F=[
+['sims','Collision cascade','一次離子把動量傳給晶格原子，連鎖碰撞使最上 1–2 層原子／碎片被濺射出來。'],
+['sims','Sputter yield','每個入射離子濺出的原子數；取決於元素、一次離子的質量／電荷／能量、樣品結晶性與形貌。'],
+['sims','Matrix effect','同元素、同濃度在不同基質中，二次離子產率可差好幾個數量級 → 定量要用 matrix-matched 標準片。'],
+['sims','正負離子判斷','$\\text{IP}_{\\text{matrix}}/\\text{IP}_{\\text{impurity}}$ 與 EA 比較：比值大 → 正；EA 大 → 負；接近 → ±。經驗：IP < 10 eV 傾向正，EA > 1.2 eV 傾向負。'],
+['sims','O₂⁺ 一次離子','形成 M–O 鍵、提高功函數 → 增強<b>正</b>離子；duoplasmatron（plasma）產生。'],
+['sims','Cs⁺ 一次離子','降低功函數 → 增強<b>負</b>離子；surface ionization 產生。'],
+['sims','Ga⁺（LMIG）','Field ionization，液態金屬針尖；光點約 20 nm、亮度 10¹⁰ → imaging。'],
+['sims','Static vs dynamic SIMS','Static：< 1 nA/cm²，移除不到最上層的 1%，看分子碎片。Dynamic：高能量高電流持續濺射，depth profile、定量。'],
+['sims','RSF','$$\\rho_i=\\frac{I_i}{I_m}\\,\\text{RSF}$$用已知劑量的離子佈植標準片（相同基質、相同條件）求得。'],
+['sims','Crater edge effect','坑壁（較淺處）的離子混入 → 深度解析度差、偵測極限升高。解法：electronic gate、optical gate、dual beam。'],
+['sims','Magnetic sector','$$r=\\frac{1}{B}\\sqrt{\\frac{2mV}{q}}$$固定出口半徑，掃描 B 依序讓不同 m/z 通過。'],
+['sims','Quadrupole scan line','DC＋RF；越靠近穩定三角形頂點 → 解析度↑、靈敏度↓。Offset 管低質量、slope 管高質量。'],
+['sims','ToF','$$t=L\\sqrt{\\frac{m}{2qV}}$$需脈衝一次離子；平行偵測、不需掃描；ion mirror 做能量聚焦。'],
+['sims','Mass resolution','$$R=\\frac{m}{\\Delta m}$$Δm 取 FWHM。'],
+['sims','Precursor ion scan','MS1 掃描、MS2 固定在特徵碎片 → 找出會產生該碎片的母離子；提高 selectivity 與 S/N，用於定量。'],
+['sims','Product ion scan','MS1 固定一個母離子、MS2 掃描碎片 → 結構鑑定。'],
+['sims','Neutral loss scan','MS1、MS2 以固定質量差同步掃描 → 找出會失去特定中性分子的母離子。'],
+['sims','Monolayer lifetime','把最上層原子（約 10¹⁵ atoms/cm²）打光所需時間：$$t_m=\\frac{10^{15}}{I_p\\,y}$$1 A = 6.2×10¹⁸ 帶電粒子/s。10⁻⁹ A/cm² → 約 1.6×10⁵ s。'],
+['sims','Static conditions','分析期間表面層保持完整；電流 < 1 nA/cm²，移除不到最上層的 1%。'],
+['sims','Knock-on vs electronic sputtering','Knock-on：彈性碰撞，高能量（dynamic）。Electronic sputtering：電子激發，低能量（static）。振動激發：有機叢集。'],
+['sims','Nascent ion-molecule model','中性分子離開表面後才解離成離子（表面附近的離子會被中和）。'],
+['sims','Desorption ionization model','離子化發生在脫附時；有機物：表面附近形成母離子 → 真空中解離成碎片。'],
+['sims','二次離子強度','$$I_s=I_p\\,y\\,\\alpha^+\\,\\theta\\,\\eta$$y 約 5–15；α⁺ 約 10⁻⁶–10⁻²。'],
+['sims','Mass interference','不同離子落在同一 m/z，如 ²⁸Si⁺、¹²C¹⁶O⁺、⁵⁶Fe²⁺ 都在 28；需高解析度。'],
+['sims','選一次離子的考量','產率（偵測極限）、深度解析度、橫向解析度、濺射速率、電荷中和、可取得性。'],
+['sims','Ar⁺／Xe⁺ 的用途','惰性、不改變表面化學；聚合物分子碎片強；散焦大面積做 static。'],
+['sims','O flooding','Ga⁺ mapping 時通入 O₂ 提高離子化產率。'],
+['sims','分析器比較','解析度：magnetic 10⁴ > ToF > 10³ > quad 10²–10³。穿透率與靈敏度：ToF 最高。ToF 平行偵測，其餘逐一。'],
+['sims','Parent ion／base peak','Parent ion：分子失去一個電子。Base peak：最強的峰。質量差 15、29、43 = CH₃、C₂H₅、C₃H₇。'],
+['sims','Steady-state sputtering','植入的一次離子濃度達平衡後訊號才穩定；之前的 surface peak 區不能拿來定量。'],
+['sims','Dynamic range','可監測的摻雜濃度從最高到最低的範圍；受 crater edge、memory effect、matrix、儀器條件影響。'],
+['sims','Memory effect','前一次分析的殘留物被放出 → 背景升高；改善真空系統。'],
+['sims','Ion mixing','一次離子把原子推散（recoil mixing），profile 變寬；能量越高、越深越嚴重。'],
+['sims','改善深度解析度','低能量低電流、低入射角、最佳化 d/Δ、旋轉樣品。'],
+['sims','SIMS vs XPS vs AES','深度 0.2–30／< 10／< 6 nm；橫向 > 20 nm／> 2 µm／< 15 nm；化學態 ✗／✓／✓；定量 ppm／%／%。'],
+['sem','Secondary electron（SE）','< 50 eV，只從表面 50–500 Å 內逃出；產率隨傾斜角變 → <b>形貌</b>；E-T 偵測器收集。'],
+['sem','Backscattered electron（BSE）','接近入射能量；原子核彈性散射；來源約 5000 Å；產率隨 Z 增加 → <b>成分對比</b>。'],
+['sem','作用體積','加速電壓↑ → 變大變深；原子序 Z↑ → 變小、偏半球形。'],
+['sem','電子波長','$$\\lambda\\approx\\frac{1.226}{\\sqrt{V}}\\ \\text{nm}$$25 kV 時約 0.0078 nm。'],
+['sem','Abbe 繞射極限','$$d=\\frac{0.612\\,\\lambda}{n\\sin\\alpha}$$'],
+['sem','Thermionic gun','W 約 2700 K（功函數高）、LaB₆ 約 1800 K（功函數低）；加熱讓電子越過功函數。'],
+['sem','Cold field emission','室溫、強電場使能障變窄 → 穿隧；亮度最高、能量分散最小、需超高真空。'],
+['sem','Schottky emission','ZrO/W 約 1800 K＋電場；field-assisted thermionic；電流穩定、壽命長。'],
+['sem','Charging','不導電樣品累積電子 → 影像異常；鍍 Au／Pt／C、降低電壓、低真空 SEM。'],
+['sem','Depth of field','倍率降低 → 景深增加；小光圈、長工作距離也增加景深。'],
+['sem','EDS','特徵 X-ray（$E_{K\\alpha}=E_K-E_L$）→ 元素與含量；取樣深度約 1 µm；無化學態。'],
+['spm','STM 穿隧電流','$I\\propto V e^{-2\\kappa d}$，$\\kappa=\\sqrt{2m\\phi}/\\hbar\\approx1\\ \\text{Å}^{-1}$ → 距離變 1 Å，電流約變 10 倍。'],
+['spm','STM 兩種模式','Constant current：回饋調 z，記錄 z（常用）。Constant height：z 固定，記錄 I（快、需平坦表面）。'],
+['spm','AFM 偵測','雷射打在懸臂背面 → 反射到四象限光二極體（PSPD）→ 回饋迴路調 z。'],
+['spm','Contact mode','排斥力 0.1–1000 nN；軟懸臂；量偏折；解析度高、會損傷樣品。'],
+['spm','Non-contact mode','吸引力 ~10⁻¹³ N；距表面 50–150 Å；硬懸臂；振幅 1–10 nm、100–400 kHz；量頻率／相位／振幅。'],
+['spm','Tapping mode','大振幅、間歇碰觸；吸引＋排斥；量振幅；適合軟樣品。'],
+['spm','Piezo scanner','逆壓電效應：加電壓 → 形變。Tube scanner 外電極彎曲做 XY，內電極伸縮做 Z。'],
+['ir','IR active 條件','振動時偶極矩必須改變。同核雙原子（O₂、N₂）、對稱 π 鍵為 inactive。'],
+['ir','波數公式','$$\\tilde\\nu=\\frac{1}{2\\pi c}\\sqrt{\\frac{k}{\\mu}}\\approx1303\\sqrt{\\frac{k}{\\mu}}$$k 用 mdyn/Å、μ 用 amu。'],
+['ir','Red / blue shift','Red shift（往低波數）→ 鍵變弱；blue shift → 鍵變強。'],
+['ir','Stretching vs bending','Stretching 改鍵長、在高波數、對鍵強敏感；bending 改鍵角、在低波數。'],
+['ir','FTIR 干涉儀','Michelson：分光鏡、固定鏡、移動鏡 → interferogram → FT。優點：Fellgett、Jacquinot、Connes。'],
+['ir','KBr 壓錠','中紅外區無吸收、可壓成透明錠片；會吸水。'],
+['ir','DRIFTS','粉末漫反射，收集散射光；Kubelka–Munk 處理；可原位看吸附物種。'],
+['ir','ATR 穿透深度','$$d_p=\\frac{\\lambda}{2\\pi n_1\\sqrt{\\sin^2\\theta-(n_2/n_1)^2}}$$；n₁↑、θ↑ → dp↓；低波數 dp 較大。'],
+['ir','ATR 晶體選擇','先確認 ATR range 涵蓋目標波數（避開截止邊緣），再選 dp 較大者。'],
+['ir','C=O 波數順序','酯 > 醛 > 酮 > 羧酸 > 醯胺；共振越強（醯胺），C=O 越像單鍵、波數越低。']];
+let fcT='all',fcI=0,fcB=false;
+$('#fcT').innerHTML=Object.entries(TOP).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+const deck=()=>F.filter(c=>(fcT==='all'||c[0]===fcT)&&(!$('#fcU').checked||st.cards[c[1]]!==1));
+function fc(){
+ const D=deck(),n=D.length;if(fcI>=n)fcI=0;
+ const known=F.filter(c=>(fcT==='all'||c[0]===fcT)&&st.cards[c[1]]===1).length;
+ $('#fcCount').textContent=n?`第 ${fcI+1} / ${n} 張 · 已記住 ${known}`:'';
+ const c=D[fcI],el=$('#fc');el.classList.toggle('back',fcB);
+ el.innerHTML=!c?'<span class="ft">都記住了</span><span class="fs">取消「只看還不熟的」可再複習。</span>':fcB?`<span class="fs">${TOP[c[0]]} · ${c[1]}</span><span>${c[2]}</span>`:`<span class="fs">${TOP[c[0]]}${st.cards[c[1]]===1?' · 已記住':st.cards[c[1]]===0?' · 還不熟':''}</span><span class="ft">${c[1]}</span><span class="fs">點一下翻面</span>`;MR(el);
+}
+$('#fcT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fcT=b.dataset.k;press('#fcT',fcT);fcI=0;fcB=false;fc()});
+$('#fcU').addEventListener('change',()=>{fcI=0;fcB=false;fc()});
+$('#fc').addEventListener('click',()=>{fcB=!fcB;fc()});
+const step=d=>{const n=deck().length;if(!n)return;fcI=(fcI+d+n)%n;fcB=false;fc()};
+$('#fcP').addEventListener('click',()=>step(-1));$('#fcN').addEventListener('click',()=>step(1));
+const mark=v=>{const c=deck()[fcI];if(!c)return;st.cards[c[1]]=v;save();if($('#fcU').checked&&v===1){fcB=false;fc()}else step(1)};
+$('#fcOk').addEventListener('click',()=>mark(1));$('#fcNo').addEventListener('click',()=>mark(0));
+$('#cards').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+fc();
+}
+</script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W=600,H=380,FF='Literata,"Noto Serif TC",serif';
+const P={};
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+function pal(){for(const k of ['bg','ink','mut','line','pan','red','blu','blu2','red2']){probe.style.color=`var(--${k})`;P[k]=getComputedStyle(probe).color}}
+pal();
+const lerp=(a,b,p)=>a+(b-a)*p,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=p=>p<.5?2*p*p:1-((-2*p+2)**2)/2;
+const rng=s=>()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
+function TM(c,s,x,y,o={}){const z=o.s||22;let cx=x;for(const tok of s.split(/(\^\{[^}]*\}|_\{[^}]*\})/)){if(!tok)continue;let t=tok,sz=z,dy=0;if(tok[0]==='^'){t=tok.slice(2,-1);sz=z*.68;dy=-z*.42}else if(tok[0]==='_'){t=tok.slice(2,-1);sz=z*.68;dy=z*.22}c.font=`${o.w||400} ${o.it&&sz===z?'italic ':''}${sz}px ${FF}`;c.fillStyle=o.c||P.ink;c.textAlign='left';c.textBaseline='alphabetic';c.fillText(t,cx,y+dy);cx+=c.measureText(t).width}}
+function T(c,s,x,y,o={}){c.font=`${o.w||400} ${o.s||22}px ${FF}`;c.fillStyle=o.c||P.ink;c.textAlign=o.a||'left';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y)}
+function L(c,x1,y1,x2,y2,col,w=2,dash){c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
+function A(c,x1,y1,x2,y2,col,w=2.5){L(c,x1,y1,x2,y2,col,w);const a=Math.atan2(y2-y1,x2-x1),h=11;c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-.42),y2-h*Math.sin(a-.42));c.lineTo(x2-h*Math.cos(a+.42),y2-h*Math.sin(a+.42));c.closePath();c.fill()}
+function C(c,x,y,r,f,s,lw=2){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw;c.stroke()}}
+function R(c,x,y,w,h,f,s,lw=2){if(f){c.fillStyle=f;c.fillRect(x,y,w,h)}if(s){c.strokeStyle=s;c.lineWidth=lw;c.strokeRect(x,y,w,h)}}
+function PL(c,pts,col,w=2,dash){if(pts.length<2)return;c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.stroke();c.setLineDash([])}
+function POLY(c,pts,f,a=1){c.globalAlpha=a;c.fillStyle=f;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(const q of pts.slice(1))c.lineTo(q[0],q[1]);c.closePath();c.fill();c.globalAlpha=1}
+function WAVE(c,x1,y1,x2,y2,col,amp=5,n=4,w=2){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l;c.strokeStyle=col;c.lineWidth=w;c.beginPath();for(let i=0;i<=40;i++){const s=i/40,o=Math.sin(s*n*Math.PI*2)*amp;const x=x1+dx*s-uy*o,y=y1+dy*s+ux*o;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+const at=(c,x,y,r,f,lab,lc)=>{C(c,x,y,r,f,P.ink,1.5);if(lab)T(c,lab,x,y+1,{s:r>14?20:16,a:'center',b:'middle',c:lc||P.bg,w:600})};
+const ptOn=(pts,f)=>{let L2=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L2+=l}let d=f*L2;const out=[pts[0]];for(let i=1;i<pts.length;i++){if(d>=seg[i-1]){out.push(pts[i]);d-=seg[i-1]}else{const r=d/seg[i-1];out.push([lerp(pts[i-1][0],pts[i][0],r),lerp(pts[i-1][1],pts[i][1],r)]);break}}return out};
+
+/* ================= SIMS ================= */
+const casc={name:'濺射與離子化',steps:[
+[3,'一次離子入射','O₂⁺、Cs⁺、Ga⁺ 或 Ar⁺ 以數 keV 打進樣品。一次離子的種類會改變表面化學：O₂⁺ 形成 M–O 鍵並提高功函數，增強<b>正</b>離子；Cs⁺ 降低功函數，增強<b>負</b>離子。'],
+[4,'Collision cascade','入射離子把動量傳給晶格原子，被撞的原子再撞別的原子，形成連鎖碰撞。一次離子本身停在樣品內（植入），所以 O、Cs 會留在表面層並改變離子化機率。'],
+[4,'濺射','連鎖碰撞把動量傳回表面時，最上 1–2 層的原子與分子碎片得到超過表面結合能的能量而飛出。每個入射離子濺出的原子數就是 <b>sputter yield</b>，取決於元素、一次離子質量／能量與結晶性。'],
+[3.5,'離子化：只有約 1% 帶電','飛出的粒子大多是中性，只有一小部分成為正或負二次離子。離子化機率由元素的 IP、EA 與 <b>matrix effect</b> 決定，同一元素在不同基質中可差好幾個數量級，所以定量要用 matrix-matched 標準片。'],
+[4,'萃取與質量分析','萃取電場只把帶電的二次離子拉進質量分析器，依 m/z 分離；中性粒子不被偵測。Static SIMS 電流 < 1 nA/cm²，分析期間移除不到最上層的 1%（保留分子碎片）；dynamic SIMS 持續濺射，表面一層層被挖掉 → depth profile。']],
+init(){const a=[];for(let r=0;r<5;r++)for(let k=0;k<21;k++)a.push({x:12+k*30+(r%2?15:0),y:222+r*30,r});this.at=a;
+ this.seg=[[300,210,316,252,0],[300,210,282,250,.05],[316,252,286,282,.18],[316,252,346,282,.22],[282,250,256,250,.3],[286,282,262,252,.38],[346,282,372,252,.42],[256,250,240,222,.55],[262,252,270,222,.6],[372,252,390,222,.62],[346,282,330,222,.7]];
+ this.sp=[[240,-70,-125,0],[270,-25,-155,1],[330,25,-150,0],[390,75,-118,2],[210,-95,-88,0],[360,45,-165,0]];
+ this.gone=new Set([240,270,330,390,210,360])},
+draw(c,s,p,t){
+ R(c,0,207,W,H-207,P.blu2);
+ for(const a of this.at){if(s>=2&&a.r===0&&this.gone.has(a.x))continue;const d=Math.hypot(a.x-300,a.y-222),j=s>=1&&s<=2?Math.max(0,1-d/130)*5*Math.sin(t*22+a.x):0;C(c,a.x+j,a.y,11,P.blu)}
+ if(s===0){const x=lerp(130,300,ease(p)),y=lerp(20,205,ease(p));L(c,130,20,x,y,P.red,3,[6,5]);C(c,x,y,9,P.red);T(c,'O₂⁺ / Cs⁺，數 keV',150,40,{c:P.red})}
+ else{const q=s===1?ease(p):1;C(c,lerp(300,318,q),lerp(208,292,q),8,P.red,P.bg,2);if(s>=1)T(c,'植入',330,300,{c:P.red,s:20})}
+ if(s>=1){c.globalAlpha=s===1?1:.28;for(const [x1,y1,x2,y2,dl] of this.seg){const f=s===1?cl((p-dl)/.3):1;if(f>0)A(c,x1,y1,lerp(x1,x2,f),lerp(y1,y2,f),P.red,2.5)}c.globalAlpha=1;if(s===1)T(c,'連鎖碰撞（動量傳遞）',330,195,{c:P.red})}
+ if(s>=2){const tau=s===2?ease(p)*.8:s===3?.8+p*.3:1.1;
+  this.sp.forEach(([x0,vx,vy,ty],i)=>{let x=x0+vx*tau,y=210+vy*tau,al=1;
+   if(s===4){if(ty){const e=ease(p);x=lerp(x0+vx*1.1,ty===1?285:315,e);y=lerp(210+vy*1.1,58,e)}else{x=x0+vx*(1.1+p*.25);y=210+vy*(1.1+p*.25);al=1-p*.7}}
+   c.globalAlpha=al;const ion=s>=3&&ty;const col=ion?(ty===1?P.blu:P.red):P.mut;
+   if(i===2){C(c,x-7,y,9,col);C(c,x+7,y+3,8,col)}else C(c,x,y,10,col);
+   if(ion)T(c,ty===1?'+':'−',x,y+1,{a:'center',b:'middle',c:P.bg,w:600});c.globalAlpha=1});
+  if(s===2)T(c,'sputter yield = 濺出原子數 / 入射離子',20,200,{s:20});
+  if(s===3)T(c,'中性（灰）居多，約 1% 帶電',20,200,{s:20})}
+ if(s===4){R(c,220,8,160,44,P.pan,P.ink);T(c,'質量分析器 m/z',300,37,{a:'center',s:20});for(const x of [250,350])A(c,x,190,x,70,P.blu,1.5);T(c,'萃取電場',360,130,{c:P.blu,s:20})}
+}};
+
+const src={name:'一次離子源比較',steps:[
+[5.5,'Electron bombardment → Ar⁺、Xe⁺','燈絲加熱放出熱電子，電子撞擊通入的 Ar（或 Xe）氣體原子，打掉一個電子形成 Ar⁺，再被萃取、加速成離子束。惰性氣體離子不改變表面化學、濺射均勻，用於 static SIMS、表面清潔與 depth profile。光點約 50 µm，亮度約 $10^5\\ \\text{A/m}^2\\text{sr}$。'],
+[5.5,'Plasma（duoplasmatron）→ O₂⁺','陰極與中間電極之間低電壓電弧放電，磁鐵把電弧侷限在中間電極與陽極之間，形成高密度電漿；O₂ 氣體被游離成 O₂⁺（也有 O⁻），由萃取電極拉出。光點 5 µm–1 mm，亮度約 $10^4$–$10^7\\ \\text{A/m}^2\\text{sr}$，用於 dynamic SIMS，<b>增強正二次離子</b>。'],
+[5.5,'Surface ionization → Cs⁺','加熱的 Cs 蒸氣碰到高溫、高功函數的多孔 W 表面。因為 $\\phi_{\\text{W}}\\approx4.5\\ \\text{eV}>\\text{IP}_{\\text{Cs}}=3.89\\ \\text{eV}$，Cs 的價電子轉移到 W，Cs 以 Cs⁺ 離開表面再被萃取。亮度約 $10^6\\ \\text{A/m}^2\\text{sr}$，用於 dynamic SIMS，<b>增強負二次離子</b>。'],
+[6,'Field ionization（LMIG）→ Ga⁺','Ga 熔點只有 29.76 °C。加熱的液態 Ga 以毛細作用潤濕 W 針尖，針尖與萃取電極間加 4–10 kV，強電場把液膜拉成尖錐（Taylor cone），Ga 原子在尖端被場游離、蒸發成 Ga⁺。光源極小、亮度最高（約 $10^{10}\\ \\text{A/m}^2\\text{sr}$），光點約 20–200 nm，可脈衝化 → <b>高解析 imaging</b>、ToF-SIMS。'],
+[6,'O₂⁺ 與 Cs⁺ 為什麼能增強離子化','<b>O₂⁺</b>：O 植入表面與元素形成 M–O 鍵；濺射時鍵斷裂，電負度高的 O 帶走電子，留下 M⁺；表面氧化也提高功函數，正離子離開時較不會被電子中和 → 正離子產率提高。<br><b>Cs⁺</b>：Cs 植入使表面功函數大幅下降，濺出的粒子容易從表面得到電子 → 負離子產率提高。'],
+[6,'四種離子源比較','對照作業 W11 #3：1-C-d（electron bombardment–燈絲電子游離氣體–Ar⁺）、2-D-c（plasma–放電–O₂⁺）、3-B-a（surface ionization–電子轉移到熱金屬–Cs⁺）、4-A-b（field ionization–液態金屬尖端–Ga⁺）。選離子源的口訣：正離子用 O₂⁺、負離子用 Cs⁺、成像用 Ga⁺、不想改變表面化學用 Ar⁺。']],
+init(){const r=rng(5);this.ar=[];for(let i=0;i<14;i++)this.ar.push([170+r()*200,140+r()*120,r()])},
+ion(c,x,y,col,lab){C(c,x,y,8,col);T(c,lab||'+',x,y+1,{s:14,a:'center',b:'middle',c:P.bg,w:600})},
+draw(c,s,p,t){
+ if(s===0){
+  R(c,140,120,260,160,null,P.ink,2);T(c,'游離室',150,112,{s:18,c:P.mut});
+  A(c,270,40,270,116,P.mut,2);T(c,'Ar 氣體',282,62,{s:20,c:P.mut});
+  c.strokeStyle=P.red;c.lineWidth=3;c.beginPath();for(let i=0;i<=8;i++){const y=170+i*8;c.lineTo(i%2?96:116,y)}c.stroke();T(c,'燈絲',72,262,{s:20,c:P.red});T(c,'（熱電子）',60,286,{s:18,c:P.red});
+  for(let k=0;k<9;k++){const x=120+((t*170+k*31)%270),y=200+Math.sin(k*1.7)*55;C(c,x,y,3.5,P.blu)}
+  L(c,400,170,400,186,P.ink,3);L(c,400,214,400,230,P.ink,3);R(c,436,160,8,30,P.ink);R(c,436,210,8,30,P.ink);T(c,'萃取',426,152,{s:18});
+  const u=(t*.22)%1;
+  this.ar.forEach(([x,y,ti])=>{if(u>ti){const f=(u-ti)*3;const xx=x+f*420,yy=lerp(y,200,cl(f*1.5));if(xx<600)this.ion(c,xx,yy,P.red)}else C(c,x+Math.sin(t*2+ti*9)*4,y,7,P.mut)});
+  L(c,450,200,590,200,P.red,2,[6,4]);T(c,'Ar⁺ 束',500,186,{s:20,c:P.red,w:600});
+  T(c,'e⁻ + Ar → Ar⁺ + 2e⁻',150,330,{w:600,c:P.blu});
+ }
+ if(s===1){
+  R(c,40,180,40,40,P.ink);T(c,'陰極',36,250,{s:18});
+  POLY(c,[[120,140],[300,140],[350,194],[350,206],[300,260],[120,260],[120,230],[290,230],[322,206],[322,194],[290,170],[120,170]],P.mut,.9);T(c,'中間電極',150,130,{s:18});
+  R(c,230,70,120,40,P.blu2,P.blu);T(c,'磁鐵',268,97,{s:18,c:P.blu});R(c,230,290,120,40,P.blu2,P.blu);T(c,'磁鐵',268,317,{s:18,c:P.blu});
+  R(c,378,120,10,70,P.ink);R(c,378,210,10,70,P.ink);T(c,'陽極',368,112,{s:18});
+  R(c,440,140,10,50,P.ink);R(c,440,210,10,50,P.ink);T(c,'萃取',428,132,{s:18});
+  A(c,20,200,38,200,P.mut,2);T(c,'O₂',14,186,{s:18,c:P.mut});
+  L(c,82,200,330,200,P.red,2,[3,3]);
+  c.globalAlpha=.35+.2*Math.sin(t*12);c.fillStyle=P.red;c.beginPath();c.ellipse(362,200,26,16,0,0,7);c.fill();c.globalAlpha=1;T(c,'高密度電漿',300,370,{s:20,c:P.red});A(c,340,352,358,222,P.red,1.5);
+  for(let k=0;k<6;k++){const f=(t*.7+k/6)%1;this.ion(c,lerp(372,590,f),200+Math.sin(k*2)*6*(1-f),P.red)}
+  T(c,'O₂⁺（及 O⁻）',470,180,{s:20,c:P.red,w:600});T(c,'電弧放電',150,200-12,{s:18,c:P.red});
+ }
+ if(s===2){
+  R(c,30,150,90,100,P.pan,P.ink,2);T(c,'Cs 爐',44,140,{s:20});T(c,'（加熱）',40,272,{s:18,c:P.mut});
+  const g=.55+.25*Math.sin(t*6);c.globalAlpha=g;R(c,300,110,22,180,P.red);c.globalAlpha=1;R(c,300,110,22,180,null,P.ink,2);T(c,'熱 W（多孔）',258,100,{s:20,c:P.red});
+  R(c,440,140,10,50,P.ink);R(c,440,210,10,50,P.ink);T(c,'萃取',428,132,{s:18});
+  for(let k=0;k<7;k++){const u=(t*.3+k/7)%1,y0=170+k*10,y1=150+k*16;
+   if(u<.45){const f=u/.45;C(c,lerp(120,296,f),lerp(y0,y1,f),8,P.mut);T(c,'Cs',lerp(120,296,f),lerp(y0,y1,f)+1,{s:12,a:'center',b:'middle',c:P.bg})}
+   else if(u<.6){const f=(u-.45)/.15;C(c,292,y1,8,P.mut);C(c,lerp(296,316,f),y1,3.5,P.blu)}
+   else{const f=(u-.6)/.4;this.ion(c,lerp(330,590,f),lerp(y1,200,cl(f*1.6)),P.red)}}
+  TM(c,'φ_{W} ≈ 4.5 eV > IP_{Cs} = 3.89 eV',70,340,{w:600,c:P.blu});T(c,'→ 電子轉移到 W',330,370,{s:20,c:P.blu});
+  T(c,'Cs⁺',500,186,{c:P.red,w:600});
+ }
+ if(s===3){
+  c.strokeStyle=P.red;c.lineWidth=2.5;for(let i=0;i<6;i++){c.beginPath();c.ellipse(110+i*14,200,6,30,0,0,7);c.stroke()}T(c,'加熱線圈',70,158,{s:18,c:P.red});
+  R(c,60,182,100,36,P.blu2,P.blu);T(c,'Ga 儲槽',64,252,{s:18,c:P.blu});
+  POLY(c,[[160,192],[160,208],[292,201],[292,199]],P.mut,1);
+  POLY(c,[[160,188],[160,212],[296,202],[296,198]],P.blu,.35);T(c,'W 針＋液態 Ga 膜',150,282,{s:18});
+  POLY(c,[[288,192],[288,208],[306,200]],P.blu,.8);T(c,'Taylor cone',196,170,{s:18,c:P.blu});
+  R(c,336,150,8,42,P.ink);R(c,336,208,8,42,P.ink);T(c,'萃取 4–10 kV',300,140,{s:18});
+  for(const x of [420,500]){c.strokeStyle=P.ink;c.lineWidth=2;c.beginPath();c.ellipse(x,200,8,40,0,0,7);c.stroke()}T(c,'離子透鏡',430,140,{s:18});
+  for(const ang of [-1,0,1])for(let k=0;k<4;k++){const f=(t*.8+k/4+ang*.13)%1,x=lerp(306,590,f);const spread=x<420?(x-306)/114*16*ang:x<500?16*ang*(1-(x-420)/80*.6):16*ang*.4*(1-(x-500)/90);this.ion(c,x,200+spread,P.red)}
+  R(c,588,190,10,20,P.ink);T(c,'光點 ~20 nm',440,262,{s:20,c:P.red,w:600});
+  for(const d of [-1,1]){WAVE(c,300,200+d*6,330,200+d*30,P.mut,2,2,1.5)}
+  T(c,'Ga mp 29.76 °C',60,340,{s:20,c:P.blu});
+ }
+ if(s===4){
+  const half=(x0,mode)=>{R(c,x0,250,280,100,P.blu2);for(let i=0;i<9;i++)for(let j=0;j<3;j++)C(c,x0+20+i*30+(j%2)*15,262+j*26,9,P.blu);
+   for(let i=0;i<6;i++){const xx=x0+35+i*42,yy=262+(i%2)*26;C(c,xx,yy,6,mode?P.mut:P.red)}
+   const f=ease(p);
+   if(!mode){C(c,lerp(x0+140,x0+90,f),lerp(250,135,f),10,P.blu);T(c,'+',lerp(x0+140,x0+90,f),lerp(250,135,f)+1,{s:16,a:'center',b:'middle',c:P.bg,w:600});C(c,lerp(x0+150,x0+190,f*.4),lerp(252,230,f*.4),6,P.red);if(f>.3){T(c,'M⁺',x0+104,lerp(250,135,f)-6,{w:600,c:P.blu})}T(c,'O 帶走電子',x0+150,215,{s:18,c:P.red})}
+   else{const ex=lerp(x0+140,x0+150,f),ey=lerp(250,135,f);C(c,ex,ey,10,P.red);T(c,'−',ex,ey+1,{s:16,a:'center',b:'middle',c:P.bg,w:600});if(f<.5)C(c,lerp(x0+120,ex,f*2),lerp(262,ey,f*2),4,P.blu);if(f>.3)T(c,'X⁻',ex+16,ey-6,{w:600,c:P.red});T(c,'電子轉移給濺出粒子',x0+20,215,{s:18,c:P.blu})}
+  };
+  half(10,0);half(310,1);L(c,300,30,300,360,P.line,1.5);
+  T(c,'O₂⁺：M–O 鍵',20,40,{w:600,c:P.red});T(c,'功函數↑ → 正離子↑',20,70,{s:20});
+  T(c,'Cs⁺：Cs 植入',320,40,{w:600,c:P.mut});T(c,'功函數↓ → 負離子↑',320,70,{s:20});
+ }
+ if(s===5){
+  const rows=[['Ar⁺／Xe⁺','electron bombardment','static、清潔',5,5,'~50 µm'],['O₂⁺','plasma','dynamic、正離子↑',4,7,'5 µm–1 mm'],['Cs⁺','surface ionization','dynamic、負離子↑',6,6,'—'],['Ga⁺','field ionization','imaging、ToF',10,10,'20–200 nm']];
+  T(c,'亮度（A/m²sr，對數）',250,34,{s:18,c:P.mut});T(c,'光點',490,34,{s:18,c:P.mut});
+  const X=e=>250+(e-3)*30;[3,5,7,9].forEach(e=>{L(c,X(e),44,X(e),360,P.line,1);TM(c,`10^{${e}}`,X(e)-12,376,{s:16,c:P.mut})});
+  rows.forEach(([n,m,u,a,b,sp],i)=>{const y=80+i*76,g=ease(cl(p*1.4-i*.12));T(c,n,20,y,{w:600,c:P.red});T(c,m,20,y+24,{s:18,c:P.mut});T(c,u,20,y+48,{s:18,c:P.blu});
+   R(c,X(3),y-4,(X(a)-X(3))*g,16,P.blu,null);if(b>a){c.globalAlpha=.35;R(c,X(a),y-4,(X(b)-X(a))*g,16,P.blu);c.globalAlpha=1}
+   T(c,sp,490,y+10,{s:20,w:600})});
+ }
+}};
+
+const sd={name:'Static vs Dynamic',steps:[
+[5,'兩種需求，兩種模式','講義：「What specific needs can be met by SIMS?」<br>• <b>分子鑑定</b> → 需要<b>大的分子碎片</b> → static SIMS<br>• <b>靈敏的元素定量</b> → 需要<b>大量二次離子</b> → dynamic SIMS<br>兩者差在一次離子的能量與電流，依分析需求選擇。'],
+[4,'最上層有多少原子','一層原子約 $10^{15}$ atoms/cm²。Static 條件：在分析的時間內，表面這一層要保持完整。Monolayer lifetime 是把這一層打光所需的時間：$$t_m=\\frac{10^{15}}{I_p\\,y}$$$I_p$ 為一次離子通量（換成 ions/cm²·s），$y$ 為 sputter yield。'],
+[6,'Static：低電流，表面幾乎不變','$I_p=10^{-9}\\ \\text{A/cm}^2$（< 1 nA/cm²）。$1\\ \\text{A}=6.2\\times10^{18}$ 個帶電粒子/s，所以 $I_p=6.2\\times10^{9}$ ions/cm²·s。取 $y=1$：$$t_m=\\frac{10^{15}}{6.2\\times10^{9}}\\approx1.6\\times10^{5}\\ \\text{s}$$分析 1500 s 只移除不到 1% 的最上層，每個位置幾乎只被打一次 → 表面保持完整（preserve surface integrity）。'],
+[6,'Static：保留大的分子碎片','低能量（幾 keV）時以 <b>electronic sputtering</b> 為主，吸附物或聚合物可以整塊或大片脫附，質譜出現高質量的 molecular（parent）ion 與結構碎片 → <b>分子鑑定</b>、表面化學。資訊只來自最上層（ultra-surface analysis），元素與分子都能分析。<br>常用：散焦大面積的 Ar⁺／Xe⁺（聚合物碎片強），或脈衝 Ga⁺ 搭配 ToF（平行偵測、穿透率高、質量範圍大）。應用：吸附物狀態、觸媒、有機材料與聚合物。'],
+[6,'Dynamic：高電流，一層層挖掉','$I_p=10^{-5}\\ \\text{A/cm}^2$ 時 $t_m\\approx16$ s，表面一層層被快速挖掉，分析深度可達 1–2 µm，是破壞性分析。'],
+[6,'Dynamic：分子碎成原子','高能量時以 <b>knock-on</b>（彈性碰撞的 collision cascade）為主，同一個分子被打碎成原子與小叢集，質譜以低質量的元素離子為主，分子結構資訊消失 → 改做<b>元素鑑定與濃度測定</b>。'],
+[6.5,'Dynamic：偵測極限低、可做 depth profile','持續挖掉很多層，累積大量二次離子 → 偵測極限可到 <b>sub-ppm</b>（講義：因為移除了許多表面層）。依時間記錄訊號 → <b>depth profile</b>；搭配 O₂⁺／Cs⁺ 增強離子化、RSF 標準片定量。訊號要等到 steady-state sputtering 才能拿來定量。Dynamic 的三種模式：point analysis（O、Cs）、mapping（Ga⁺＋O flooding）、depth profiling（O、Cs、dual ion）。'],
+[5,'電流與 t_m 的關係','講義表格：$I_p=10^{-5}$、$10^{-7}$、$10^{-9}$、$10^{-11}$ A/cm² 對應 $t_m=16$ s、1600 s（約 26.6 min）、$1.6\\times10^5$ s（講義標約 2500 min ≈ 41.6 h）、$1.6\\times10^7$ s。電流降 100 倍，表面壽命延長 100 倍。'],
+[7,'總整理','<b>Static</b>：低能量、< 1 nA/cm²；移除 < 1% 最上層；electronic sputtering；分子碎片與結構；ultra-surface；吸附物、觸媒、聚合物。<br><b>Dynamic</b>：高能量、高電流；一層層挖掉、深到 1–2 µm；knock-on；元素鑑定與定量、depth profile、mapping；sub-ppm；摻雜分析。<br>考題規律：2022 的 B、2024 的 Cu、2025 的 P 都是「定量摻雜元素 → <b>dynamic</b>」。']],
+init(){const r=rng(3),o=[...Array(128).keys()].map(i=>[i,r()]).sort((a,b)=>a[1]-b[1]);this.rk=[];o.forEach(([i],k)=>this.rk[i]=k);
+ this.fly=[];for(let i=0;i<12;i++){const a=-Math.PI*(.15+r()*.7);this.fly.push([Math.cos(a)*(90+r()*120),Math.sin(a)*(80+r()*140)])}},
+chain(c,x0,y0,n,off=0,skip){for(let i=0;i<n;i++){if(skip&&skip(i))continue;const x=x0+i*20,y=y0-(i%2)*10;if(i<n-1&&!(skip&&skip(i+1)))L(c,x,y,x+20,y0-((i+1)%2)*10,P.ink,3);if(i%3===1){L(c,x,y,x,y-16,P.ink,2);C(c,x,y-20,5,P.red)}C(c,x,y,7,P.mut,P.ink,1.5)}},
+spec(c,peaks,lab,col){const x0=360,y0=330,w=225,h=200;L(c,x0,y0,x0+w,y0,P.ink,1.5);L(c,x0,y0,x0,y0-h,P.ink,1.5);T(c,'m/z →',x0+w-50,y0+22,{s:18,c:P.mut});T(c,'0',x0-4,y0+22,{s:16,c:P.mut});T(c,'200',x0+w-30,y0+42,{s:16,c:P.mut});
+ peaks.forEach(([m,v])=>R(c,x0+m/220*w-2.5,y0-v*h*.9,5,v*h*.9,col));if(lab)T(c,lab,x0+6,y0-h-8,{s:18,c:col,w:600})},
+grid(c,frac,layer,rate,t){const gx=30,gy=96,cs=20,NX=16,NY=8;T(c,'表面最上層（俯視）',gx,gy-14,{s:20});
+ const nrm=Math.floor(frac*NX*NY);for(let i=0;i<NX*NY;i++){const x=gx+(i%NX)*cs,y=gy+Math.floor(i/NX)*cs;C(c,x+cs/2,y+cs/2,cs/2-1.5,this.rk[i]<nrm?P.line:(layer%2?P.mut:P.blu))}
+ if(rate){const n=rate>5?14:1;for(let k=0;k<n;k++){const h=Math.floor(t*rate)*31+k*97,i=(h*2654435761>>>0)%(NX*NY);C(c,gx+(i%NX)*cs+cs/2,gy+Math.floor(i/NX)*cs+cs/2,5,P.red)}}},
+side(c,d,t,n,lab,col){const sx=380,sy=110;T(c,'側視',sx,sy-14,{s:20,c:P.mut});R(c,sx,sy,200,200,P.blu2);for(let j=0;j<8;j++)L(c,sx,sy+j*12,sx+200,sy+j*12,P.line,1);
+ if(d>0)POLY(c,[[sx+30,sy],[sx+45,sy+d],[sx+155,sy+d],[sx+170,sy]],P.bg);
+ for(let k=0;k<n;k++){const f=(t*(n>1?2:.5)+k/n)%1;C(c,lerp(sx+60+k*20,sx+80+k*15,f),lerp(20,sy,f),5,P.red)}T(c,'一次離子',sx+120,40,{s:18,c:P.red});T(c,lab,sx+20,sy+240,{s:20,c:col})},
+draw(c,s,p,t){
+ if(s===0){
+  L(c,300,20,300,360,P.line,1.5);
+  R(c,20,230,260,90,P.blu2);this.chain(c,40,220,11);T(c,'表面吸附的有機分子',30,200-50,{s:18,c:P.mut});
+  T(c,'需求：分子鑑定',20,40,{w:600});A(c,150,66,150,120,P.blu,2.5);T(c,'Static：要大碎片',60,350,{w:600,c:P.blu});
+  R(c,320,160,260,160,P.blu2);const r=[[350,190],[420,280],[470,220],[530,300],[560,180],[390,250]];r.forEach(([x,y])=>C(c,x,y,5,P.red));T(c,'塊材中的微量摻雜',330,150,{s:18,c:P.mut});
+  T(c,'需求：元素定量',320,40,{w:600});A(c,450,66,450,140,P.red,2.5);T(c,'Dynamic：要大量離子',320,350,{w:600,c:P.red});
+  const g=(t*.8)%1;c.globalAlpha=1-g;C(c,lerp(150,150,g),lerp(140,90,g),6,P.blu);c.globalAlpha=1;
+  return}
+ if(s===7){
+  const rows=[['10^{−5}',16,'16 s'],['10^{−7}',1600,'1600 s ≈ 26.6 min'],['10^{−9}',1.6e5,'1.6×10⁵ s'],['10^{−11}',1.6e7,'1.6×10⁷ s']];
+  TM(c,'t_{m} = 10^{15} / (I_{p} y)',20,44,{w:600,c:P.red});T(c,'I_p（A/cm²）',20,86,{s:18,c:P.mut});T(c,'t_m（對數長度）',180,86,{s:18,c:P.mut});
+  rows.forEach(([ip,tm,lab],i)=>{const y=126+i*62,g=ease(cl(p*1.4-i*.15)),w=(Math.log10(tm)+.2)*42*g;TM(c,ip,20,y+12,{w:600});R(c,180,y-4,w,22,i<2?P.red:P.blu);T(c,lab,190+w,y+13,{s:18})});
+  T(c,'dynamic 區',590,160,{s:18,c:P.red,a:'right'});T(c,'static 區',590,284,{s:18,c:P.blu,a:'right'});
+  return}
+ if(s===8){
+  const rows=[['一次離子','低能量、< 1 nA/cm²','高能量、高電流'],['表面移除','< 1% 最上層','一層層挖掉'],['資訊深度','最上層','可到 1–2 µm'],['濺射機制','electronic sputtering','knock-on cascade'],['得到資訊','分子碎片、結構','元素、濃度、profile'],['偵測極限','較高','sub-ppm'],['常用離子','Ar⁺/Xe⁺ 散焦、Ga⁺','O₂⁺、Cs⁺（Ga⁺ mapping）'],['應用','吸附物、觸媒、聚合物','摻雜定量、薄膜']];
+  T(c,'Static',150,34,{w:600,c:P.blu});T(c,'Dynamic',380,34,{w:600,c:P.red});L(c,10,44,590,44,P.ink,1.5);
+  rows.forEach(([a,b,d],i)=>{const y=74+i*38,g=cl(p*1.6-i*.12);c.globalAlpha=g;T(c,a,14,y,{s:18,c:P.mut});T(c,b,150,y,{s:18});T(c,d,380,y,{s:18});L(c,10,y+12,590,y+12,P.line,1);c.globalAlpha=1});
+  return}
+ if(s===1){this.grid(c,0,0,0,t);TM(c,'約 10^{15} atoms/cm^{2}',30,290,{w:600,c:P.blu});TM(c,'t_{m} = 10^{15} / (I_{p} y)',30,326,{w:600,c:P.red});this.side(c,0,t,0,'',P.ink);return}
+ if(s===2){const tt=p*1500,fr=tt/1.6e5;this.grid(c,fr,0,1.5,t);T(c,`分析 ${Math.round(tt)} s → 移除 ${(fr*100).toFixed(2)}%`,30,290,{s:20,w:600,c:P.blu});TM(c,'I_{p} = 10^{−9} A/cm^{2}（< 1 nA/cm^{2}）',30,326,{s:20});this.side(c,0,t,1,'表面幾乎沒變',P.blu);return}
+ if(s===4){const tt=p*52,ly=Math.floor(tt/16);this.grid(c,(tt%16)/16,ly,40,t);T(c,`分析 ${tt.toFixed(0)} s → 已挖掉 ${ly} 層`,30,290,{s:20,w:600,c:P.red});TM(c,'I_{p} = 10^{−5} A/cm^{2}',30,326,{s:20});this.side(c,(tt/16)*12,t,5,'坑越挖越深',P.red);return}
+ if(s===3||s===5){
+  R(c,20,250,320,110,P.blu2);for(let i=0;i<16;i++)C(c,30+i*20,262,8,P.blu);
+  const st=s===3,hit=st?cl(p/.3):cl(p/.2),fl=st?cl((p-.3)/.6):cl((p-.2)/.7);
+  const ix=lerp(40,150,ease(hit)),iy=lerp(30,234,ease(hit));if(hit<1){L(c,40,30,ix,iy,P.red,st?2:4,[5,4]);C(c,ix,iy,st?6:9,P.red)}
+  T(c,st?'低能量、低電流':'高能量、高電流',30,30,{s:20,c:P.red,w:600});
+  if(st){this.chain(c,60,236,11,0,i=>i>=3&&i<=7&&fl>0);
+   if(fl>0){c.save();c.translate(lerp(0,60,fl),lerp(0,-120,ease(fl)));c.rotate(-.15*fl);this.chain(c,120,236,5);c.restore()}
+   if(fl>.4)T(c,'整塊大碎片脫附',30,200,{s:20,c:P.blu,w:600});T(c,'electronic sputtering',170,350-14+0,{s:18,c:P.blu});
+   if(p>.55)this.spec(c,[[15,.45],[29,.38],[43,.3],[57,.22],[91,.85],[105,.6],[149,.3],[193,.32],[208,.55]],'高 m/z 分子碎片、parent ion',P.blu)}
+  else{if(fl<=0)this.chain(c,60,236,11);else{this.fly.forEach(([vx,vy],i)=>{if(i>=11)return;const x=60+i*20+vx*fl,y=236-(i%2)*10+vy*fl;c.globalAlpha=1-fl*.5;C(c,x,y,6,P.mut,P.ink,1.5);c.globalAlpha=1});
+    for(let i=0;i<16;i++)C(c,30+i*20+Math.sin(t*25+i)*3*(1-fl),262,8,P.blu)}
+   if(fl>.4)T(c,'碎成原子、小叢集',170,60,{s:20,c:P.red,w:600});T(c,'knock-on cascade',170,350-14,{s:18,c:P.red});
+   if(p>.55)this.spec(c,[[1,.55],[12,1],[13,.7],[14,.5],[15,.35],[16,.42],[24,.22],[26,.18],[28,.12]],'以低 m/z 元素離子為主',P.red)}
+  return}
+ if(s===6){
+  const D=ease(p)*170,sx=30,sy=80;R(c,sx,sy,290,240,P.blu2);for(let j=1;j<20;j++)L(c,sx,sy+j*12,sx+290,sy+j*12,P.line,1);
+  R(c,sx,sy+100,290,10,P.red2);T(c,'摻雜層',sx+4,sy+96,{s:18,c:P.red});
+  POLY(c,[[sx+40,sy],[sx+70,sy+D],[sx+220,sy+D],[sx+250,sy]],P.bg);
+  for(let k=0;k<5;k++){const f=(t*2+k/5)%1;C(c,lerp(sx+100+k*20,sx+110+k*18,f),lerp(10,sy+D,f),5,P.red)}
+  const ex=Math.round(2+ease(p)*5);TM(c,`累積二次離子 ~10^{${ex}} 個`,sx,362,{s:18,c:P.red});
+  const x0=360,y0=330,w=225,h=230;L(c,x0,y0,x0+w,y0,P.ink,1.5);L(c,x0,y0,x0,y0-h,P.ink,1.5);T(c,'深度 →',x0+w-58,y0+22,{s:18,c:P.mut});T(c,'濃度（log）',x0+4,y0-h-8,{s:18,c:P.mut});
+  const pts=[];for(let i=0;i<=100;i++){const dd=i/100*170;if(dd>D)break;const pk=Math.exp(-(((dd-104)/9)**2));const v=Math.max(.06,pk)+(dd<10?.5*(1-dd/10):0);pts.push([x0+dd/170*w,y0-(.15+Math.log10(v*100+1)/2.1*.85)*h])}PL(c,pts,P.blu,2.5);
+  if(p>.7)T(c,'背景低 → sub-ppm',x0+60,y0-30,{s:18,c:P.blu,w:600});
+  if(p<.2)T(c,'surface peak',x0+10,y0-h+20,{s:16,c:P.mut});
+  return}
+}};
+
+const dres={name:'深度解析度',steps:[
+[4,'理想：界面很陡','樣品中有一層很薄的標記層（marker layer）。理想情況下每次只分析坑底那一層，depth profile 是一個陡峭的峰。深度解析度 Δz（或 Δt）越小越好。'],
+[6,'Ion mixing（recoil mixing）','一次離子在坑底下方引發 collision cascade，把標記層的原子往更深處（以及較淺處）推散，原本很薄的層被「攪開」→ profile 變寬、出現拖尾。這是輻射造成的效應，越往深處挖，累積的 mixing 越多。'],
+[5,'能量越高，mixing 越深','講義例子：Sb 的 profile 用 12 keV O₂⁺ 時尾巴明顯拉長；用 1.5 keV 時接近外插得到的「零能量」真實分佈。降低一次離子能量 → cascade 範圍變淺 → mixing 變小。'],
+[6,'粗糙度與結晶性','結晶材料中特定晶面被優先濺射，坑底逐漸變粗糙，同一時間收集到不同深度的訊號 → 深度解析度變差（非晶 Ta₂O₅ 比結晶膜好）。分析時旋轉樣品，可讓濺射方向平均、降低粗糙度。'],
+[5,'改善深度解析度','講義列的方法：① 一次離子用低能量、低電流；② 低入射角；③ 最佳化 d/Δ 比以減少微粗糙度；④ 旋轉樣品。儀器因素（離子束品質、crater edge）則靠 dual beam 或 gate 解決。']],
+init(){const r=rng(9);this.mk=[];for(let i=0;i<60;i++){const e=-Math.log(1-r()*.98);this.mk.push([50+r()*260,r()<.75?e:-e*.4,r()])}this.rough=[];for(let i=0;i<=40;i++)this.rough.push(r()*2-1)},
+prof(c,x0,y0,w,h,wid,tail,col,dash){const pts=[];for(let i=0;i<=100;i++){const u=i/100,d=u-.35;let v=Math.exp(-((d/wid)**2));if(d>0)v=Math.max(v,Math.exp(-d/tail)*.9*(tail>.02?1:0));const lv=Math.max(0,1+Math.log10(Math.max(v,1e-3))/3);pts.push([x0+u*w,y0+h-lv*h])}PL(c,pts,col,2.5,dash)},
+draw(c,s,p,t){
+ const px=360,py=120,pw=225,ph=200;
+ const axes=()=>{R(c,px,py,pw,ph,null,P.line,1.5);T(c,'depth profile（log）',px,py-10,{s:18,c:P.mut});T(c,'深度 →',px+pw-60,py+ph+22,{s:18,c:P.mut})};
+ if(s<=1){
+  R(c,20,110,320,250,P.blu2);L(c,20,150,340,150,P.ink,2);POLY(c,[[20,110],[340,110],[340,150],[20,150]],P.bg);T(c,'坑底',24,142,{s:18,c:P.mut});
+  const m=s===1?ease(p):0;
+  this.mk.forEach(([x,dz,ph])=>C(c,x,Math.max(162,Math.min(348,236+dz*m*30+(ph-.5)*4)),4.5,P.blu));
+  T(c,'標記層',250,226,{s:18,c:P.blu});
+  if(s===1){for(let k=0;k<4;k++){const f=(t*.9+k/4)%1;const x=80+k*65;L(c,x,60,x,lerp(60,150,cl(f*2)),P.red,2.5);if(f>.5){const g=(f-.5)*2;for(const a of [-.8,.3,1.2])A(c,x,150+10*g,x+Math.cos(a+1.2)*40*g,150+10*g+Math.sin(a+1.2)*50*g,P.red,1.5)}}T(c,'一次離子',30,52,{s:18,c:P.red})}
+  axes();this.prof(c,px,py,pw,ph,.04,s===1?lerp(.001,.18,ease(p)):.001,s===1?P.red:P.blu);
+  if(s===1&&p>.5)T(c,'拖尾',px+150,py+80,{s:18,c:P.red});
+  return}
+ if(s===2){
+  [[30,'1.5 keV',30],[190,'12 keV',90]].forEach(([x,l,d],i)=>{R(c,x,130,140,220,P.blu2);L(c,x,150,x+140,150,P.ink,2);POLY(c,[[x,130],[x+140,130],[x+140,150],[x,150]],P.bg);
+   c.globalAlpha=.25;c.fillStyle=P.red;c.beginPath();c.ellipse(x+70,150+d*.5*ease(p),50,d*.55*ease(p)+1,0,0,7);c.fill();c.globalAlpha=1;A(c,x+70,70,x+70,150,P.red,2.5);T(c,l,x+40,60,{w:600,c:i?P.red:P.blu});T(c,'mixing 範圍',x+20,370,{s:18,c:P.mut})});
+  axes();this.prof(c,px,py,pw,ph,.035,.001,P.ink,[3,4]);this.prof(c,px,py,pw,ph,.04,.07*ease(p)+.001,P.blu);this.prof(c,px,py,pw,ph,.05,.25*ease(p)+.001,P.red,[8,5]);
+  T(c,'零能量（外插）',px+4,py+ph+44,{s:16,c:P.ink});T(c,'1.5 keV',px+96,py+150,{s:16,c:P.blu});T(c,'12 keV',px+150,py+70,{s:18,c:P.red});
+  return}
+ if(s===3){
+  const rot=p>.5,amp=rot?lerp(18,4,ease((p-.5)*2)):lerp(2,18,ease(p*2));
+  R(c,20,110,320,250,P.blu2);const pts=[[20,110]];for(let i=0;i<=40;i++){const x=20+i*8;pts.push([x,170+this.rough[i]*amp+Math.sin(i*1.7)*amp*.4])}pts.push([340,110]);POLY(c,pts,P.bg);PL(c,pts.slice(1,-1),P.ink,2);
+  L(c,20,236,340,236,P.blu,4);T(c,'標記層',250,226,{s:18,c:P.blu});
+  T(c,rot?'旋轉樣品 → 坑底變平':'晶面優先濺射 → 坑底變粗糙',24,92,{s:20,c:rot?P.blu:P.red,w:600});
+  if(rot){c.strokeStyle=P.blu;c.lineWidth=3;c.beginPath();c.arc(180,300,30,t*3,t*3+4.5);c.stroke()}
+  axes();this.prof(c,px,py,pw,ph,.03+amp/300,.001,rot?P.blu:P.red);
+  return}
+ const it=[['低能量、低電流的一次離子','減少 ion mixing'],['低入射角','能量沉積較淺'],['最佳化 d/Δ 比','減少微粗糙度'],['旋轉樣品','避免晶面優先濺射造成粗糙'],['Dual beam／gate','解決 crater edge（儀器因素）']];
+ it.forEach(([a,b],i)=>{const y=60+i*64,g=cl(p*1.5-i*.15);c.globalAlpha=g;C(c,40,y,14,P.blu);T(c,'✓',40,y+1,{s:18,a:'center',b:'middle',c:P.bg,w:600});T(c,a,70,y+8,{w:600});T(c,b,70,y+34,{s:18,c:P.mut});c.globalAlpha=1});
+}};
+
+const quad={name:'四極桿 mass filter',steps:[
+[3.5,'RF＋DC 加在四根電極','對角兩根一組。一組加 +(U + V cos ωt)，另一組加 −(U + V cos ωt)。離子沿中心軸飛行時被振盪電場推來推去。'],
+[4,'目標 m/z：穩定通過','在某一組 U、V 下，只有特定 m/z 的軌跡是穩定的（落在 stability diagram 三角形內），振幅有限，能一路飛到偵測器。'],
+[4,'太輕的離子：被 RF 甩出','輕離子對 RF 反應大，在正 DC 那組電極的平面上振幅越來越大，最後撞上電極被移除（這個平面像 high-pass filter）。'],
+[4,'太重的離子：被 DC 拉走','重離子對 RF 反應慢，RF 來不及修正，在負 DC 那組電極的平面上被慢慢拉向電極（這個平面像 low-pass filter）。'],
+[5,'掃描 U、V → 質譜','固定 U/V 比例（scan line）同時增大 U 與 V，可通過的 m/z 依序變大，得到質譜。一次只讓一個 m/z 通過，所以必須掃描。Scan line 越靠近穩定區頂點 → 窗口越窄 → 解析度↑、靈敏度↓；offset 影響低質量區、slope 影響高質量區。']],
+traj(k,q){const y0=190;if(k===0)return [70+q*470,y0+22*Math.sin(q*28)];if(k===1){const a=8*Math.exp(q*4.6);return [70+q*470,y0+a*Math.sin(q*40)]}return [70+q*470,y0+6*Math.sin(q*14)+130*q*q]},
+run(c,k,q,col,lab){const pts=[];let hit=null;for(let i=0;i<=120;i++){const qq=q*i/120,pt=this.traj(k,qq);if(Math.abs(pt[1]-190)>66){hit=pt;break}pts.push(pt)}PL(c,pts,col,2.5);const e=hit||pts[pts.length-1];if(hit){L(c,e[0]-8,e[1]-8,e[0]+8,e[1]+8,col,3);L(c,e[0]-8,e[1]+8,e[0]+8,e[1]-8,col,3)}else C(c,e[0],e[1],8,col);if(lab)T(c,lab,Math.min(e[0]+10,440),e[1]-14,{c:col,s:20})},
+draw(c,s,p,t){
+ const ph=Math.sin(t*9);c.globalAlpha=.75;R(c,110,100,400,24,ph>0?P.red:P.blu);R(c,110,256,400,24,ph>0?P.blu:P.red);c.globalAlpha=1;
+ T(c,'+(U + V cos ωt)',115,93,{s:20});T(c,'−(U + V cos ωt)',115,304,{s:20});
+ R(c,40,176,30,28,P.mut);T(c,'離子源',30,168,{s:20});R(c,548,165,16,50,P.ink);T(c,'偵測器',512,240,{s:20});
+ L(c,70,190,548,190,P.line,1.5,[5,5]);
+ if(s===0){for(let x=150;x<500;x+=70){A(c,x,ph>0?130:250,x,ph>0?160:220,P.mut,2)}T(c,'RF 頻率約 MHz',380,175,{c:P.mut,s:20})}
+ if(s===1)this.run(c,0,p,P.blu,'目標 m/z');
+ if(s===2){this.run(c,0,1,P.blu);this.run(c,1,p,P.red,'較輕')}
+ if(s===3){this.run(c,0,1,P.blu);this.run(c,1,1,P.red);this.run(c,2,p,P.ink,'較重')}
+ if(s===4){const q=(t*.35)%1;this.run(c,0,q,P.blu);this.run(c,1,q,P.red);this.run(c,2,q,P.ink);
+  L(c,70,368,560,368,P.mut,1.5);T(c,'m/z →',520,358,{s:20,c:P.mut});const cx=70+p*490;L(c,cx,318,cx,368,P.red,2);
+  [[28,40],[69,30],[219,22]].forEach(([m,h])=>{const x=70+(m-10)/240*490;if(cx>=x){R(c,x-4,368-h,8,h,P.blu);T(c,String(m),x-10,368-h-6,{s:18,c:P.blu})}});
+  T(c,`目前通過 m/z ≈ ${Math.round(10+(cx-70)/490*240)}`,250,318,{s:20,c:P.red})}
+}};
+
+const tof={name:'ToF 與 ion mirror',steps:[
+[3,'脈衝定起點 t₀','ToF 必須用脈衝：一次離子（或萃取電壓）以 ns 級脈衝打一次，所有二次離子有共同的起跑時間 t₀。連續束無法知道每個離子何時出發。'],
+[2.5,'等動能加速','所有離子經同一個電壓 V 加速，動能相同：$\\tfrac{1}{2}mv^2=qV$，所以 $v=\\sqrt{2qV/m}$，越輕越快。'],
+[5,'飛行：輕的先到','飛行時間 $t=L\\sqrt{\\dfrac{m}{2qV}}$。所有質量依序抵達同一個偵測器，一次脈衝就得到整張質譜（平行偵測，不需掃描）。'],
+[5,'動能分散 → 峰變寬','同質量離子離開表面時動能略有不同 → 速度不同 → 抵達時間分散 Δt → 峰變寬，解析度 $R=\\dfrac{t}{2\\Delta t}$ 下降。'],
+[6.5,'Ion mirror：能量聚焦','反射場逐漸減速離子。動能高的跑得快，但鑽得較深、路徑較長；動能低的較早折返。調整後同質量離子幾乎同時抵達 → Δt 變小、解析度提高；路徑加長也讓 t 變大。']],
+init(){this.M=[[28,P.blu],[52,P.red],[100,P.ink]]},
+v(m){return 330*Math.sqrt(28/m)},
+draw(c,s,p,t){
+ const M=[[28,P.blu],[52,P.red],[100,P.ink]];
+ L(c,60,362,580,362,P.mut,1.5);T(c,'到達時間 t →',440,379,{s:18,c:P.mut});
+ M.forEach(([m,col],i)=>T(c,`m/z ${m}`,20+i*90,40,{s:20,c:col,w:600}));
+ if(s<4){R(c,40,110,12,80,P.mut);L(c,90,110,90,190,P.mut,2,[4,4]);R(c,90,112,470,76,null,P.line,1.5);R(c,560,115,14,70,P.ink);T(c,'偵測器',520,215,{s:20});T(c,'無場飛行區 L',250,102,{s:20,c:P.mut})}
+ if(s===0){const r=10+p*30;c.globalAlpha=1-p;C(c,46,150,r,null,P.red,3);c.globalAlpha=1;M.forEach(([m,col],i)=>C(c,62,132+i*18,7,col));TM(c,'t_{0}',40,90,{c:P.red,w:600})}
+ if(s===1)M.forEach(([m,col],i)=>C(c,lerp(62,90,ease(p)),132+i*18,7,col));
+ if(s===2||s===3){const Tm=2.85,tau=p*Tm;const sp=s===3?[.94,1,1.06]:[1];
+  M.forEach(([m,col],i)=>{sp.forEach((f,j)=>{const v=this.v(m)*f,x=Math.min(560,90+v*tau),y=132+i*18+(j-((sp.length-1)/2))*5;C(c,x,y,s===3?5:7,col);const ta=470/v;if(tau>=ta){const X=60+ta/Tm*500;R(c,X-1.5,362-(s===3?28:46),3,s===3?28:46,col)}})});
+  if(s===2)T(c,'t ∝ √m',260,250,{c:P.blu,w:600});else T(c,'同質量、不同動能 → 峰變寬',190,250,{c:P.red})}
+ if(s===4){R(c,40,120,12,40,P.mut);for(let i=0;i<7;i++)L(c,470+i*16,105,470+i*16,250,P.mut,1+i*.25);T(c,'反射場',490,272,{s:20,c:P.mut});R(c,70,214,14,34,P.ink);T(c,'偵測器',20,272,{s:20});
+  L(c,90,140,470,140,P.line,1.5,[5,5]);L(c,90,230,470,230,P.line,1.5,[5,5]);
+  const Tm=5.4,tau=p*Tm,D=760;
+  M.forEach(([m,col],i)=>{const v0=this.v(m)*1.8,a=2*v0*v0/D;[.94,1,1.06].forEach((f,j)=>{const v=v0*f,t1=380/v,tm=2*v/a;let x,y;
+   if(tau<t1){x=90+v*tau;y=140}else if(tau<t1+tm){const u=tau-t1;x=470+v*u-.5*a*u*u;y=140+u/tm*90}else{const u=tau-t1-tm;x=Math.max(84,470-v*u);y=230}
+   const off=(i-1)*6+(j-1)*2;C(c,x,y+off,5,col);const ta=t1+tm+380/v;if(tau>=ta){const X=60+ta/Tm*500;R(c,X-1.5,334,3,28,col)}})});
+  T(c,'快的鑽得深、走得遠 → 一起到',150,195,{c:P.blu,s:20})}
+}};
+
+const dual={name:'Dual beam 與 crater edge',steps:[
+[4,'Sputter beam 挖坑','O₂⁺ 或 Cs⁺ sputter beam 在大面積來回 raster，均勻挖出濺射坑；它同時負責增強離子化。'],
+[4.5,'Crater edge effect','坑壁屬於較淺的深度。若坑壁濺出的離子也被收集，較淺層的訊號混進來 → depth profile 出現拖尾、背景升高 → 深度解析度變差、偵測極限變高。'],
+[4,'Analysis beam 只打中央','細而脈衝化的 analysis beam（Ga⁺、Bi⁺）只打坑底中央，或用 electronic gate 只收中央區域的訊號，坑壁的離子不進入分析。'],
+[5,'兩支束交替運作','Sputter 一段時間挖坑 → 停下 → analysis 脈衝分析坑底 → 再 sputter……兩支束的離子種類、能量、束徑可以分開最佳化。'],
+[4,'結果：dynamic range 變大','背景下降，峰形變銳利，可量到的最高與最低濃度之間差距（dynamic range）變大，摻雜元素的定量更準。']],
+D(s,p){return [lerp(18,55,p),lerp(55,66,p),lerp(66,72,p),lerp(72,90,p),lerp(90,96,p)][s]},
+prof(edge){const pts=[];for(let i=0;i<=100;i++){const u=i/100,pk=Math.exp(-(((u-.45)/(edge?.11:.06))**2));let v=pk*(edge?.82:1)+(edge?(u>.4?.18*(1-Math.exp(-(u-.4)*8)):0.03)+.05:.02);pts.push([70+u*480,368-v*66])}return pts},
+draw(c,s,p,t){
+ const D=this.D(s,p),y0=170;
+ R(c,0,y0,W,120,P.blu2);R(c,0,226,W,10,P.red2);T(c,'摻雜層',8,222,{s:20,c:P.red});
+ POLY(c,[[120,y0],[175,y0+D],[425,y0+D],[480,y0]],P.bg);
+ R(c,250,8,100,40,P.pan,P.ink);T(c,'分析器',300,35,{a:'center',s:20});
+ const sweep=300+130*Math.sin(t*3.2);
+ const spOn=s===3?(t%2.4)<1.8:s<=1||s===4;
+ const anOn=s===2||s===4||(s===3&&!spOn);
+ if(spOn&&s!==4){L(c,40,20,sweep,y0+D,P.red,4);T(c,'sputter beam',20,70,{c:P.red,s:20})}
+ if(anOn&&s!==4&&(t*2%1)<.55){L(c,560,20,300,y0+D,P.blu,2.5);T(c,'analysis beam',440,70,{c:P.blu,s:20})}
+ if(s===1){[[150,y0+D*.5],[450,y0+D*.5]].forEach(([x,y])=>A(c,x,y,x<300?270:330,52,P.red,2));A(c,300,y0+D,300,52,P.mut,2);T(c,'坑壁訊號混入',130,y0-12,{c:P.red,s:20})}
+ if(s>=2){L(c,230,y0+D-6,370,y0+D-6,P.blu,2,[6,4]);R(c,240,y0+D-14,120,14,null,P.blu,1.5);A(c,300,y0+D-16,300,52,P.blu,2.5);if(s===2)T(c,'只收中央',380,y0+D-20,{c:P.blu,s:20})}
+ if(s===3)T(c,spOn?'Sputter 中':'Analysis 脈衝',20,y0-14,{c:spOn?P.red:P.blu,w:600});
+ L(c,70,368,550,368,P.mut,1.5);T(c,'深度 →',490,358,{s:20,c:P.mut});T(c,'濃度（log）',70,302,{s:20,c:P.mut});
+ if(s===1||s===4)PL(c,this.prof(true),P.red,2.5,s===4?[6,4]:null);
+ if(s===4)PL(c,this.prof(false),P.blu,3);
+}};
+
+/* ================= SEM ================= */
+const semimg={name:'SEM 成像過程',steps:[
+[3,'電子槍發射','電子槍（熱游離 W／LaB₆、Schottky 或 cold FE）發射電子，經 1–30 kV 加速。'],
+[3.5,'電磁透鏡聚焦','聚光鏡縮小光源像，物鏡把電子束聚焦成樣品表面的細小探針（FE 槍可到約 1 nm）。'],
+[4.5,'掃描線圈逐點掃描','掃描線圈偏轉電子束，讓探針在樣品上一行一行 raster 掃描。'],
+[4.5,'收集二次電子','探針打到的點放出 SE（< 50 eV），被加正偏壓的 Everhart–Thornley 偵測器吸過去。斜面與邊緣 SE 產率高（edge effect），看起來比較亮。'],
+[8,'與掃描同步成像','每一點的訊號強度對應螢幕上同位置的亮度，逐點拼成影像。倍率 = 螢幕寬度 / 掃描寬度，改倍率只是改掃描範圍。']],
+init(){const N=20,b=[];const bumps=[[.3,.35,.2],[.7,.62,.22],[.42,.8,.13]];const h=(u,v)=>{let z=0;for(const [x,y,r] of bumps){const d2=(u-x)**2+(v-y)**2;if(d2<r*r)z=Math.max(z,Math.sqrt(r*r-d2))}return z};
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/(N-1),v=j/(N-1),e=.012,gx=(h(u+e,v)-h(u-e,v))/(2*e),gy=(h(u,v+e)-h(u,v-e))/(2*e),sec=Math.sqrt(1+gx*gx+gy*gy);b.push(Math.min(1,.22+.3*(Math.min(sec,4)-1)+(h(u,v)>0?.08:0)))}this.b=b;this.N=N},
+draw(c,s,p,t){
+ const cx=140,N=this.N;
+ R(c,110,8,60,24,P.ink);T(c,'電子槍',178,28,{s:20});
+ c.strokeStyle=P.ink;c.lineWidth=2;c.beginPath();c.ellipse(cx,88,46,8,0,0,7);c.stroke();T(c,'聚光鏡',192,82,{s:20});
+ R(c,92,136,12,22,P.red);R(c,176,136,12,22,P.red);T(c,'掃描線圈',192,150,{s:20,c:P.red});
+ c.beginPath();c.ellipse(cx,196,46,8,0,0,7);c.stroke();T(c,'物鏡',192,200,{s:20});
+ R(c,30,290,220,26,P.pan,P.ink,1.5);T(c,'樣品',36,340,{s:20});
+ [[85,288,16],[170,288,20],[120,288,10]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,Math.PI,0);c.fillStyle=P.mut;c.fill()});
+ R(c,232,206,44,30,P.blu2,P.blu);T(c,'SE 偵測器',204,256,{s:20,c:P.blu});
+ const ip=s===4?p:(t*.12)%1,k=Math.min(N*N-1,Math.floor(ip*N*N)),col=k%N,row=Math.floor(k/N),sx=48+col/(N-1)*184;
+ c.globalAlpha=.4;c.fillStyle=P.blu;
+ if(s===0){c.beginPath();c.moveTo(cx-6,32);c.lineTo(cx+6,32);c.lineTo(cx+34,88);c.lineTo(cx-34,88);c.fill();c.globalAlpha=1;for(let i=0;i<6;i++){const y=32+((t*80+i*10)%56);C(c,cx+((i*13)%20-10)*(y-32)/56*2.5,y,3,P.blu)}}
+ else if(s===1){const f=ease(p);c.beginPath();c.moveTo(cx-6,32);c.lineTo(cx+6,32);c.lineTo(cx+lerp(34,22,f),88);c.lineTo(cx+lerp(22,10,f),196);c.lineTo(cx+lerp(14,1.5,f),288);c.lineTo(cx-lerp(14,1.5,f),288);c.lineTo(cx-lerp(22,10,f),196);c.lineTo(cx-lerp(34,22,f),88);c.fill();c.globalAlpha=1}
+ else{c.beginPath();c.moveTo(cx-6,32);c.lineTo(cx+6,32);c.lineTo(cx+5,147);c.lineTo(sx+1.5,288);c.lineTo(sx-1.5,288);c.lineTo(cx-5,147);c.fill();c.globalAlpha=1;C(c,sx,288,4,P.red)}
+ if(s>=3){for(let i=0;i<3;i++){const f=((t*1.6+i/3)%1);const x=lerp(sx,240,f),y=lerp(286,224,f)-Math.sin(f*Math.PI)*24;C(c,x,y,3.5,P.red)}}
+ const ix=330,iy=34,cs=12.5;R(c,ix-2,iy-2,N*cs+4,N*cs+4,null,P.line,1.5);T(c,'螢幕影像',ix,iy-10,{s:20});
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const id=j*N+i;let f=P.pan;if(s===4&&id<=k){const g=Math.round(25+this.b[id]*225);f=`rgb(${g},${g},${g})`}c.fillStyle=f;c.fillRect(ix+i*cs,iy+j*cs,cs-.5,cs-.5)}
+ if(s>=2){R(c,ix+col*cs,iy+row*cs,cs,cs,null,P.red,2.5);if(s===2)T(c,'同步位置',ix+170,iy+N*cs+26,{s:20,c:P.red})}
+ if(s===4)T(c,'邊緣較亮：edge effect',ix,iy+N*cs+28,{s:20,c:P.blu});
+}};
+
+const mc={name:'電子與樣品的作用',steps:[
+[2.5,'入射電子','一次電子以數 kV 至 30 kV 打進樣品表面。'],
+[5,'散射形成作用體積','電子在樣品內不斷被彈性散射（改方向）與非彈性散射（失去能量），軌跡疊起來成梨形的作用體積（interaction volume），深度可達 µm。'],
+[4.5,'SE：只來自表面幾 nm','SE 能量 < 50 eV，在樣品內很快被吸收，只有表面約 50–500 Å（講義）內產生的能逃出 → 位置精準、對形貌敏感，是形貌影像的主角。'],
+[4.5,'BSE：從較深處彈回','部分一次電子經大角度彈性散射反彈出表面，能量接近入射能量，來自較深、較大的區域。產率隨原子序 Z 增加 → 成分（Z）對比。'],
+[5.5,'特徵 X-ray（EDS）','一次電子打出內層 K 殼層電子，外層 L 電子填補空位，多餘能量放出特徵 X-ray：$E_{K\\alpha}=E_K-E_L$，能量由元素決定。X-ray 不易被吸收，整個作用體積產生的都出得來 → 取樣深度約 1 µm。'],
+[5,'電壓與原子序的影響','加速電壓越高 → 作用體積越大越深，表面細節變模糊；原子序越大 → 作用體積越小、越接近半球形，BSE 產率越高。']],
+init(){const r=rng(7),tr=[];for(let k=0;k<46;k++){let x=300,y=70,a=Math.PI/2+(r()-.5)*.2;const pts=[[x,y]];let bse=false;const n=40+Math.floor(r()*55);for(let i=0;i<n;i++){a+=(r()-.5)*1.5;x+=Math.cos(a)*5.5;y+=Math.sin(a)*5.5;pts.push([x,y]);if(y<70){bse=true;pts.push([x+Math.cos(a)*14,y+Math.sin(a)*14]);break}}tr.push({pts,bse})}this.tr=tr;this.xr=[];for(let k=0;k<40;k++){const q=tr[k%tr.length].pts;this.xr.push(q[Math.floor(r()*q.length)])}},
+draw(c,s,p,t){
+ const y0=70;
+ if(s<5){R(c,0,y0,W,H-y0,P.blu2);L(c,0,y0,W,y0,P.ink,2);T(c,'樣品表面',10,y0-8,{s:20})}
+ if(s<5){c.globalAlpha=.45;POLY(c,[[296,0],[304,0],[301,y0],[299,y0]],P.blu,.5);c.globalAlpha=1;if(s===0)for(let i=0;i<4;i++)C(c,300,((t*90+i*18)%y0),3.5,P.blu);T(c,'一次電子',312,30,{s:20,c:P.blu})}
+ if(s>=1&&s<5){const f=s===1?p:1;for(const tr of this.tr){const n=Math.max(2,Math.floor(tr.pts.length*f));const pts=tr.pts.slice(0,n);c.globalAlpha=s===3&&!tr.bse?.15:s>=2&&!tr.bse?.3:.6;PL(c,pts,tr.bse&&s>=3?P.blu:P.ink,tr.bse&&s>=3?2.2:1.2)}c.globalAlpha=1}
+ if(s===2){R(c,0,y0,W,8,P.red,null);c.globalAlpha=1;T(c,'SE 逃逸深度 50–500 Å（放大示意）',20,368,{s:20,c:P.red});
+  const src=[[300,y0],...this.tr.filter(q=>q.bse).slice(0,4).map(q=>q.pts[q.pts.length-2])];src.forEach(([x],i)=>{const f=(t*.9+i*.23)%1;WAVE(c,x,y0,x+(i%2?1:-1)*20*f,y0-40*f,P.red,3,2,2)})}
+ if(s===3){this.tr.filter(q=>q.bse).forEach(q=>{const n=q.pts.length;A(c,q.pts[n-2][0],q.pts[n-2][1],q.pts[n-1][0],q.pts[n-1][1],P.blu,2.5)});T(c,'BSE：能量接近入射，產率隨 Z↑',20,368,{s:20,c:P.blu})}
+ if(s===4){this.xr.forEach(([x,y],i)=>{if(Math.sin(t*6+i*1.7)>.2){C(c,x,y,4,P.red)}});T(c,'X-ray 來自整個體積',20,y0+34,{s:20,c:P.red});
+  const ax=500,ay=250;C(c,ax,ay,8,P.ink);C(c,ax,ay,30,null,P.mut,1.5);C(c,ax,ay,52,null,P.mut,1.5);T(c,'K',ax+10,ay-24,{s:18,c:P.mut});T(c,'L',ax+20,ay-46,{s:18,c:P.mut});
+  if(p<.33){const f=p/.33;C(c,lerp(ax-90,ax-30,f),lerp(ay-60,ay,f),5,P.blu);C(c,ax-30,ay,5,P.ink)}
+  else if(p<.66){const f=(p-.33)/.33;C(c,lerp(ax-30,ax-110,f),lerp(ay,ay+40,f),5,P.ink);C(c,lerp(ax+52,ax+30,f),ay,5,P.ink);A(c,ax+50,ay-10,ax+34,ay-10,P.red,1.5)}
+  else{const f=(p-.66)/.34;C(c,ax+30,ay,5,P.ink);WAVE(c,ax+30,ay,ax+30+60*f,ay+40*f,P.red,4,3,2.5);TM(c,'E_{Kα} = E_{K} − E_{L}',ax-80,ay+80,{s:20,c:P.red})}}
+ if(s===5){L(c,0,120,W,120,P.ink,2);R(c,0,120,W,H-120,P.blu2);
+  const drop=(x,d,w,lab)=>{POLY(c,[[x,120],[x-w*.25,120+d*.18],[x-w/2,120+d*.5],[x-w*.4,120+d*.85],[x,120+d],[x+w*.4,120+d*.85],[x+w/2,120+d*.5],[x+w*.25,120+d*.18]],P.red,.3);T(c,lab,x,110,{a:'center',s:20})};
+  const g=ease(Math.min(1,p*1.5));drop(110,lerp(30,60,g),lerp(30,60,g),'低 kV');drop(300,lerp(60,210,g),lerp(60,170,g),'高 kV');drop(490,lerp(50,110,g),lerp(60,140,g),'高 kV＋高 Z');
+  T(c,'作用體積示意',20,360,{s:20,c:P.mut})}
+}};
+
+const gun={name:'電子槍能障圖',steps:[
+[3.5,'功函數 φ','金屬中電子填到 Fermi level E_F；要離開金屬，必須越過真空能階，所需能量就是功函數 φ。'],
+[5,'熱游離：加熱越過能障','把燈絲加熱，高能尾端的電子越過 φ 射出。W 的 φ 約 4.5 eV，要加熱到約 2700 K；LaB₆ 的 φ 約 2.7 eV，約 1800 K 即可，亮度也較高。'],
+[5,'Schottky：電場降低能障','ZrO/W 針尖：ZrO 塗層先降低功函數，外加電場讓能障向下傾斜並被削低（Schottky effect, Δφ）。電子仍是靠加熱（約 1800 K）越過能障 → 本質是熱電子（field-assisted thermionic），不是穿隧。'],
+[5,'Cold FE：能障變薄 → 穿隧','室溫的 W 單晶尖端加上極強電場（約 10⁹ V/m），能障在 E_F 高度變得很薄（約 nm），電子直接量子穿隧出去。光源最小、亮度最高、能量分散最小，但需要超高真空，電流較不穩。'],
+[4.5,'四種電子槍比較','亮度與解析度：W < LaB₆ < Schottky < cold FE；能量分散相反。真空需求也依序提高。（數值為一般教科書的約略值）']],
+bar(x,s,c,vac,col){L(c,200,vac,580,vac,col||P.ink,2.5)},
+draw(c,s,p,t){
+ const EF=230;R(c,40,EF,160,110,P.blu2);R(c,40,90,160,250,null,P.ink,2);L(c,40,EF,200,EF,P.blu,2.5);TM(c,'E_{F}',48,EF-8,{s:20,c:P.blu});T(c,'金屬',90,320,{s:20});
+ if(s===4){
+  const rows=[['W 熱游離','~2700 K',6,'~2 eV','~10⁻³ Pa'],['LaB₆','~1800 K',7,'~1.5 eV','~10⁻⁵ Pa'],['Schottky','~1800 K',8,'~0.7 eV','~10⁻⁷ Pa'],['Cold FE','室溫',9,'~0.3 eV','~10⁻⁸ Pa']];
+  R(c,0,0,W,H,P.bg);T(c,'亮度（A/cm²·sr，約）',190,40,{s:20,c:P.mut});T(c,'能量分散',450,40,{s:20,c:P.mut});
+  rows.forEach((r,i)=>{const y=80+i*70,g=ease(cl(p*1.4-i*.12));T(c,r[0],20,y+8,{w:600});T(c,r[1]+' · '+r[4],20,y+34,{s:18,c:P.mut});R(c,190,y-8,(r[2]-5)*55*g,22,P.blu);T(c,'10'+['⁶','⁷','⁸','⁹'][i],190+(r[2]-5)*55*g+6,y+10,{s:20,c:P.blu});R(c,450,y-8,[60,45,22,10][i]*g*1.5,22,P.red);T(c,r[3],455+[60,45,22,10][i]*g*1.5,y+10,{s:20,c:P.red})});return}
+ const mode=s<=1?'th':s===2?'sk':'fe';
+ const vac=mode==='sk'?168:130,sl=mode==='sk'?.28:mode==='fe'?2.2:0,cc=mode==='th'?0:400;
+ const dm=sl?Math.sqrt(cc/sl):0;const V=x=>{const d=x-200;if(!sl)return vac;const y=vac+sl*d+cc/(d+1.5);return d<dm?Math.min(EF+30,y):y};
+ const pts=[];for(let x=200;x<=580;x+=3)pts.push([x,V(x)]);
+ if(mode!=='th')L(c,200,vac,580,vac,P.mut,1.5,[5,5]);
+ PL(c,pts,P.ink,3);
+ A(c,120,EF,120,vac+2,P.red,2);T(c,'φ',128,(EF+vac)/2,{c:P.red,w:600});L(c,200,vac,40,vac,P.mut,1.5,[4,4]);T(c,'真空能階',210,vac-10,{s:20,c:P.mut});
+ if(s===1){L(c,200,170,40,170,P.blu,1.5,[3,4]);T(c,'LaB₆ 的真空能階（φ 較小）',210,170+22,{s:18,c:P.blu})}
+ if(mode==='sk'){let ym=1e9,xm=0;for(const q of pts)if(q[1]<ym){ym=q[1];xm=q[0]}A(c,xm+30,vac,xm+30,ym,P.red,2);T(c,'Δφ（Schottky 降低）',xm+40,ym-6,{s:20,c:P.red});T(c,'外加電場 → 能障傾斜',330,300,{s:20})}
+ if(mode==='fe'){let xa=null,xb=null;for(const q of pts){if(q[1]<EF-2){if(xa===null)xa=q[0];xb=q[0]}}if(xa){L(c,xa,EF+8,xb,EF+8,P.red,2);T(c,'很薄',xa,EF+30,{s:20,c:P.red})}T(c,'強電場（~10⁹ V/m）',330,300,{s:20})}
+ if(s>0)for(let i=0;i<7;i++){const u=(t*.45+i/7)%1;let x,y,dash=false;
+  if(mode==='th'){const x0=60+i*20;if(u<.35){x=x0;y=lerp(EF+20,vac-14,u/.35)}else{x=lerp(x0,580,(u-.35)/.65);y=vac-14}}
+  else if(mode==='sk'){if(u<.3){x=lerp(70+i*18,190,u/.3);y=lerp(EF+15,190,u/.3)}else{const f=(u-.3)/.7;x=lerp(200,580,f);y=V(x)-12}}
+  else{if(u<.25){x=lerp(80+i*12,200,u/.25);y=EF-4}else{const f=(u-.25)/.75;x=lerp(200,580,f);const b=V(x);if(b<EF-4&&x<300){y=EF-4;dash=true}else y=Math.max(EF-4,b-10)}}
+  C(c,x,y,5,dash?P.red:P.blu)}
+ if(s===1)T(c,'加熱：高能電子越過 φ',230,300,{s:20});
+ if(mode==='fe')T(c,'穿隧（紅點）',230,EF-20,{s:20,c:P.red});
+}};
+
+const sebse={name:'SE 與 BSE',steps:[
+[6,'SE 怎麼產生','一次電子在樣品內前進時，與原子外層（價帶、導帶）電子發生<b>非彈性散射</b>，把它們打出來，這些就是二次電子（SE）。SE 能量很低（<b>< 50 eV</b>），在固體中走不遠：只有在表面約 <b>50–500 Å</b>（講義）內產生的 SE 逃得出來，深處產生的都被吸收。'],
+[6,'SE1 與 SE2','<b>SE1</b>：一次電子在入射點附近直接產生，位置與探針一致 → 高解析度。<br><b>SE2</b>：BSE 從較遠處離開表面時沿途產生，散在比探針大得多的範圍 → 降低解析度，也帶有一點成分資訊。電壓越高、作用體積越大，SE2 越多，表面細節越模糊。'],
+[6,'Edge effect：傾斜與邊緣較亮','SE 產率隨表面傾斜角增加：$$\\delta\\propto\\frac{1}{\\cos\\theta}$$傾斜面上，作用體積有更大一部分落在「逃逸深度」以內；在邊緣或尖角，SE 還能從側面逃出 → 特別亮。這就是 SE 影像有立體感、適合看<b>形貌</b>的原因。'],
+[6,'偵測器怎麼收集','<b>Everhart–Thornley（E-T）偵測器</b>前方有約 +300 V 的柵極，能把低能量的 SE 從各方向吸過來，連背向偵測器的面也收得到。<br><b>BSE</b> 能量高、直線飛行，不受柵極影響，用裝在物鏡下方的<b>環形 BSE 偵測器</b>（固態偵測器）接收。'],
+[6,'BSE 怎麼產生','一次電子靠近原子核時被庫侖力大角度<b>彈性散射</b>，能量損失很少，經一次或多次散射後從表面反彈出去，能量接近入射能量 $E_0$。原子核電荷越大（Z 越大），偏轉越強 → BSE 產率 $\\eta$ 隨 Z 增加；SE 產率 $\\delta$ 約 0.1，幾乎不隨 Z 變。BSE 來源較深，講義約 <b>5000 Å</b>。'],
+[6,'成分對比：SE 影像 vs BSE 影像','同一個樣品：基質（低 Z）上有一個凸起和兩顆高 Z 顆粒。<br>• <b>SE 影像</b>：凸起與顆粒的邊緣都亮 → 反映<b>形貌</b>。<br>• <b>BSE 影像</b>：高 Z 顆粒整顆亮，同成分的凸起幾乎看不出 → 反映<b>成分（Z）</b>。多相樣品要分辨不同成分，就用 BSE。'],
+[5,'能量分佈','偵測到的電子能量分佈 N(E)：<b>SE</b> 是 < 50 eV 的尖峰；<b>BSE</b> 是 50 eV 到 $E_0$ 的寬分佈，在接近 $E_0$（彈性散射）處最高；中間還有微弱的 Auger 電子峰。習慣上以 50 eV 為 SE 與 BSE 的分界。'],
+[7,'總整理','<b>SE</b>：< 50 eV；非彈性散射打出的樣品電子；來自表面 50–500 Å；解析度高；形貌對比（edge effect）；產率幾乎不隨 Z；E-T 偵測器。<br><b>BSE</b>：接近 $E_0$；一次電子被原子核彈性散射；來自約 5000 Å；解析度較低；成分（Z）對比；產率隨 Z 增加；環形 BSE 偵測器。']],
+init(){const r=rng(21);const walk=(x,y,a,n)=>{const pts=[[x,y]];for(let i=0;i<n;i++){a+=(r()-.5)*1.1;x+=Math.cos(a)*7;y+=Math.sin(a)*7;if(y<110){pts.push([x,108]);break}pts.push([x,y])}return pts};
+ this.pp=walk(300,110,Math.PI/2,46);this.se=this.pp.filter((q,i)=>i%3===1);
+ this.b1=[[300,110],[296,140],[280,175],[250,190],[225,170],[215,140],[208,110],[200,90]];this.b2=[[300,110],[306,150],[330,185],[365,200],[392,175],[400,140],[404,110],[412,88]]},
+surf(c,y=110){R(c,0,y,W,H-y,P.blu2);L(c,0,y,W,y,P.ink,2)},
+beam(c,x=300,y=110){POLY(c,[[x-4,0],[x+4,0],[x+1,y],[x-1,y]],P.blu,.5)},
+sq(c,x,y,dx,dy,f){WAVE(c,x,y,x+dx*f,y+dy*f,P.red,3,2,2)},
+draw(c,s,p,t){
+ if(s===0){this.surf(c);R(c,0,110,W,22,P.red2);T(c,'SE 逃得出來的深度：50–500 Å（示意放大）',20,100,{s:18,c:P.red});this.beam(c);T(c,'一次電子',312,30,{s:18,c:P.blu});
+  const n=Math.max(2,Math.floor(this.pp.length*cl(p*1.2)));PL(c,this.pp.slice(0,n),P.ink,2);
+  this.se.forEach(([x,y],i)=>{const idx=this.pp.findIndex(q=>q[0]===x&&q[1]===y);if(idx>=n)return;const ok=y<132;const f=cl((p*1.2*this.pp.length-idx)/10);if(ok){this.sq(c,x,y,(i%2?1:-1)*22,-60,f)}else{c.globalAlpha=1-f*.8;C(c,x+(i%2?6:-6)*f,y,4,P.red);c.globalAlpha=1}});
+  T(c,'深處的 SE：被吸收',40,330,{s:18,c:P.mut});T(c,'非彈性散射打出外層電子',40,360,{s:18,c:P.ink});
+  return}
+ if(s===1){this.surf(c);this.beam(c);const f=cl(p*1.4);PL(c,ptOn(this.b1,f),P.blu,2.5);PL(c,ptOn(this.b2,f),P.blu,2.5);
+  for(let k=0;k<3;k++)this.sq(c,300,110,(k-1)*25,-70,cl((t*.9+k/3)%1));T(c,'SE1：入射點',322,40,{s:20,c:P.red,w:600});
+  if(f>=1){[[208,110],[404,110]].forEach(([x,y],i)=>{for(let k=0;k<2;k++)this.sq(c,x,y,(k?1:-1)*20,-60,cl((t*.9+k/2+i/4)%1))});T(c,'SE2',150,80,{s:20,c:P.red,w:600});T(c,'SE2',430,80,{s:20,c:P.red,w:600})}
+  T(c,'BSE',250,230,{s:20,c:P.blu,w:600});L(c,208,350,404,350,P.red,2);L(c,208,342,208,358,P.red,2);L(c,404,342,404,358,P.red,2);T(c,'SE2 散布範圍 ≫ 探針',230,340,{s:18,c:P.red});
+  return}
+ if(s===2){
+  const panes=[[20,'平面',1],[215,'傾斜面',1.7],[410,'邊緣',2.6]];
+  panes.forEach(([x0,lab,yl],k)=>{const bx=x0+85;
+   if(k===0){R(c,x0,150,170,150,P.blu2);L(c,x0,150,x0+170,150,P.ink,2);c.globalAlpha=.25;c.fillStyle=P.red;c.beginPath();c.ellipse(bx,180,30,30,0,0,7);c.fill();c.globalAlpha=1;R(c,bx-30,150,60,9,P.red)}
+   if(k===1){POLY(c,[[x0,250],[x0+170,130],[x0+170,300],[x0,300]],P.blu2);L(c,x0,250,x0+170,130,P.ink,2);const sy=250-(bx-x0)*120/170;c.globalAlpha=.25;c.fillStyle=P.red;c.beginPath();c.ellipse(bx,sy+30,30,30,0,0,7);c.fill();c.globalAlpha=1;POLY(c,[[bx-45,sy+32],[bx+20,sy-14],[bx+26,sy-6],[bx-39,sy+40]],P.red,1)}
+   if(k===2){POLY(c,[[x0,150],[x0+95,150],[x0+95,300],[x0,300]],P.blu2);L(c,x0,150,x0+95,150,P.ink,2);L(c,x0+95,150,x0+95,300,P.ink,2);c.globalAlpha=.25;c.fillStyle=P.red;c.beginPath();c.ellipse(x0+80,180,30,30,0,0,7);c.fill();c.globalAlpha=1;R(c,x0+50,150,45,9,P.red);R(c,x0+86,150,9,60,P.red)}
+   const by=k===1?250-(bx-x0)*120/170:150;L(c,k===2?x0+80:bx,60,k===2?x0+80:bx,by,P.blu,3);
+   T(c,lab,x0+10,90,{w:600});const g=ease(cl(p*1.3-k*.15));R(c,x0+10,330,yl*55*g,18,P.red);T(c,`SE 產率 ×${yl}`,x0+10,322,{s:16,c:P.mut});
+   for(let j=0;j<Math.round(yl*2);j++){const f=(t*.8+j/(yl*2))%1;const ox=k===2&&j%2?x0+95:k===2?x0+70:bx,oy=k===2&&j%2?175:by;this.sq(c,ox,oy,(k===2&&j%2?28:(j%2?16:-16)),(k===2&&j%2?-10:-50),f)}});
+  TM(c,'δ ∝ 1/cos θ',230,40,{w:600,c:P.red});
+  return}
+ if(s===3){
+  R(c,0,260,W,120,P.blu2);POLY(c,[[150,260],[200,190],[250,260]],P.blu2);PL(c,[[0,260],[150,260],[200,190],[250,260],[600,260]],P.ink,2);
+  R(c,520,170,50,50,P.pan,P.ink,2);for(let i=0;i<5;i++)L(c,514,174+i*10,514,180+i*10,P.red,3);T(c,'E-T 偵測器',480,160,{s:18});T(c,'+300 V 柵極',480,244,{s:18,c:P.red});
+  c.strokeStyle=P.blu;c.lineWidth=5;c.beginPath();c.ellipse(210,40,70,12,0,0,7);c.stroke();T(c,'環形 BSE 偵測器',290,46,{s:18,c:P.blu});
+  POLY(c,[[206,0],[214,0],[211,214],[209,214]],P.blu,.45);
+  const src=[[211,215],[180,225],[235,232],[160,250]];
+  for(let k=0;k<6;k++){const f=(t*.5+k/6)%1,[x0,y0]=src[k%4];const cx=lerp(x0,300,.5),cy=y0+40;const x=(1-f)**2*x0+2*(1-f)*f*cx+f*f*545,y=(1-f)**2*y0+2*(1-f)*f*cy+f*f*195;C(c,x,y,4,P.red)}
+  T(c,'SE（低能量）被柵極吸過去',300,320,{s:18,c:P.red});T(c,'連背面的 SE 也收得到',300,348,{s:18,c:P.red});
+  for(let k=0;k<3;k++){const f=(t*.7+k/3)%1,ang=-Math.PI/2+(k-1)*.35;C(c,211+Math.cos(ang)*180*f,214+Math.sin(ang)*180*f,4.5,P.blu)}
+  T(c,'BSE 直線飛行',40,120,{s:18,c:P.blu});
+  return}
+ if(s===4){
+  const nuc=(x,lab,big)=>{C(c,x,170,big?20:9,P.red);T(c,lab,x-120,250,{s:18});const by=170-(big?14:22);const all=big?[[x-150,by],[x-10,by],[x-130,by-100]]:[[x-150,by],[x-6,by],[x+140,by-40]];const q=ptOn(all,(t*.45)%1);PL(c,q,P.blu,2.5);const e=q[q.length-1];C(c,e[0],e[1],5,P.blu)};
+  nuc(160,'輕原子（C）：偏轉小',false);nuc(460,'重原子（Au）：大角度反彈',true);T(c,'原子核',438,212,{s:16,c:P.red});
+  const x0=60,y0=365,w=480,h=90;L(c,x0,y0,x0+w,y0,P.ink,1.5);L(c,x0,y0,x0,y0-h,P.ink,1.5);T(c,'Z →',x0+w-24,y0-6,{s:16,c:P.mut});
+  const eta=z=>-.0254+.016*z-1.86e-4*z*z+8.3e-7*z*z*z;const pts=[];for(let z=6;z<=90;z+=2)pts.push([x0+z/90*w,y0-eta(z)/.6*h]);PL(c,pts,P.blu,2.5);TM(c,'η（BSE）',x0+w-100,y0-h+4,{s:16,c:P.blu});
+  L(c,x0,y0-.1/.6*h,x0+w,y0-.1/.6*h,P.red,2,[5,4]);TM(c,'δ（SE）≈ 0.1',x0+260,y0-.1/.6*h+20,{s:16,c:P.red});
+  return}
+ if(s===5){
+  R(c,20,120,560,70,P.blu2);L(c,20,120,580,120,P.ink,2);POLY(c,[[200,120],[240,80],[280,120]],P.blu2);PL(c,[[200,120],[240,80],[280,120]],P.ink,2);
+  c.beginPath();c.arc(390,120,22,Math.PI,0);c.fillStyle=P.ink;c.fill();c.beginPath();c.arc(480,120,16,Math.PI,0);c.fill();
+  T(c,'凸起（同成分）',190,68,{s:18});T(c,'高 Z 顆粒',420,80,{s:18});T(c,'低 Z 基質',30,170,{s:18,c:P.blu});
+  const img=(x0,lab,mode)=>{R(c,x0,220,260,110,'rgb(70,70,70)');const g=v=>`rgb(${v},${v},${v})`;
+   if(mode==='se'){c.fillStyle=g(120);c.beginPath();c.moveTo(x0+75,330);c.lineTo(x0+105,240);c.lineTo(x0+135,330);c.fill();c.strokeStyle=g(235);c.lineWidth=4;c.beginPath();c.moveTo(x0+75,330);c.lineTo(x0+105,240);c.lineTo(x0+135,330);c.stroke();[[x0+175,22],[x0+225,16]].forEach(([x,r])=>{C(c,x,280,r,g(110),g(240),4)})}
+   else{c.fillStyle=g(95);c.beginPath();c.moveTo(x0+75,330);c.lineTo(x0+105,240);c.lineTo(x0+135,330);c.fill();[[x0+175,22],[x0+225,16]].forEach(([x,r])=>C(c,x,280,r,g(235)))}
+   T(c,lab,x0,212,{s:18,w:600,c:mode==='se'?P.red:P.blu})};
+  img(20,'SE 影像：形貌（邊緣亮）','se');img(320,'BSE 影像：成分（高 Z 亮）','bse');
+  return}
+ if(s===6){
+  const x0=50,y0=330,w=520,h=260;L(c,x0,y0,x0+w,y0,P.ink,1.5);L(c,x0,y0,x0,y0-h,P.ink,1.5);T(c,'N(E)',x0+6,y0-h+18,{s:18,c:P.mut});T(c,'0',x0-4,y0+22,{s:16,c:P.mut});TM(c,'E_{0}',x0+w-14,y0+24,{s:18,c:P.mut});T(c,'電子能量 →',x0+w/2-40,y0+24,{s:18,c:P.mut});
+  const f=E=>{const se=1.0*E/0.02*Math.exp(1-E/0.02);const bse=.12+.5*E**3+(E>.97?1.2*Math.exp(-(((E-1)/.012)**2)):0);const au=.04*Math.exp(-(((E-.25)/.006)**2))+.03*Math.exp(-(((E-.4)/.006)**2));return se*.85+bse*.55+au};
+  const n=Math.floor(cl(p*1.2)*200);const pts=[];for(let i=1;i<=n;i++){const E=i/200;pts.push([x0+E*w,y0-Math.min(1.05,f(E))*h*.85])}PL(c,pts,P.ink,2.5);
+  if(p>.3){L(c,x0+.05*w,y0,x0+.05*w,y0-h,P.red,1.5,[5,4]);T(c,'SE < 50 eV',x0+.05*w+6,y0-h+40,{s:18,c:P.red,w:600})}
+  if(p>.6)T(c,'Auger',x0+.25*w-10,y0-70,{s:16,c:P.mut});
+  if(p>.85){T(c,'BSE',x0+.72*w,y0-150,{s:20,c:P.blu,w:600});T(c,'彈性峰 ≈ E₀',x0+w-150,y0-h+20,{s:16,c:P.blu})}
+  return}
+ const rows=[['能量','< 50 eV','接近 E₀（> 50 eV）'],['產生方式','非彈性散射（外層電子）','原子核彈性散射'],['來源深度','50–500 Å','約 5000 Å'],['解析度','高（SE1）','較低'],['對比','形貌（edge effect）','成分（Z）'],['產率與 Z','δ≈0.1，幾乎不變','η 隨 Z 增加'],['偵測器','E-T（+柵極吸引）','環形 BSE 偵測器']];
+ T(c,'SE',170,34,{w:600,c:P.red});T(c,'BSE',400,34,{w:600,c:P.blu});L(c,10,44,590,44,P.ink,1.5);
+ rows.forEach(([a,b,d],i)=>{const y=80+i*42,g=cl(p*1.6-i*.12);c.globalAlpha=g;T(c,a,14,y,{s:18,c:P.mut});T(c,b,170,y,{s:18});T(c,d,400,y,{s:18});L(c,10,y+14,590,y+14,P.line,1);c.globalAlpha=1});
+}};
+
+const eds={name:'EDS 元素分析',steps:[
+[4.5,'打出內層電子','高能一次電子撞擊原子，把 K 層（最內層）電子打出去，留下空位，原子處於不穩定的激發態。加速電壓必須高於該殼層的臨界激發能 $E_c$，一般要求過電壓比 $U=E_0/E_c\\gtrsim 1.5$–2。'],
+[5.5,'外層填補 → 特徵 X-ray','外層電子掉進 K 層空位，多出的能量以特徵 X-ray 放出：L→K 為 Kα，M→K 為 Kβ（能量較高、強度較弱），M→L 為 Lα。$$E_{K\\alpha}=E_K-E_L$$兩個能階都由元素決定，所以 X-ray 能量就是元素的「指紋」。'],
+[5,'Moseley 定律','特徵 X-ray 能量隨原子序規律增加：$$\\sqrt{\\nu}\\propto Z-\\sigma,\\qquad E_{K\\alpha}\\approx 10.2\\ \\text{eV}\\,(Z-1)^2$$看峰的位置就知道是哪個元素；峰的強度經 ZAF 校正（原子序、吸收、螢光）後給出含量。'],
+[5.5,'偵測器：X-ray → 電子-電洞對','X-ray 穿過薄窗進入冷卻的半導體偵測器（Si(Li) 或 SDD），在 Si 中平均每 3.8 eV 產生一對電子-電洞：$$N=\\frac{E}{3.8\\ \\text{eV}}$$電場把電荷收集成一個脈衝，脈衝高度與 X-ray 能量成正比。例如 Fe Kα（6.40 keV）約產生 1700 對。'],
+[6,'多頻道分析 → 能譜','多頻道分析器依脈衝高度把每個 X-ray 計入對應的能量頻道，累積成「能量 vs 計數」能譜：特徵峰疊在 bremsstrahlung（制動輻射）連續背景上。能量解析度約 125–130 eV（以 Mn Kα 計），能量相近的峰會重疊，例如 S Kα（2.31 keV）、Mo Lα（2.29 keV）、Pb Mα（2.34 keV）。'],
+[5,'取樣深度與限制','X-ray 不易被吸收，整個作用體積產生的都逃得出來 → 資訊深度與橫向解析度約 1 µm，是微區塊材分析，<b>不是表面分析</b>（XPS、AES 偵測電子，< 10 nm）。另外：解析度 ~130 eV 遠大於化學位移 → <b>不能判斷化學態</b>；H、He 測不到，B 以下輕元素靈敏度差。']],
+init(){const r=rng(11),ch=[],N=200;const pk=[[.277,.12],[.525,.55],[.705,.18],[1.74,1],[6.40,.62],[7.06,.1]];
+ for(let i=0;i<N;i++){const E=(i+.5)*10/N;let v=.02*(15-E)/E*(1-Math.exp(-E*1.2))**2;for(const [e,h] of pk)v+=h*Math.exp(-(((E-e)/.055)**2)/2);ch.push(v*(.93+.14*r()))}
+ this.ch=ch;this.mx=Math.max(...ch);this.xs=[];for(let k=0;k<40;k++){const d=r(),w=(1-Math.abs(d-.55)*1.3)*105;this.xs.push([300+(r()*2-1)*w,96+d*200])}},
+draw(c,s,p,t){
+ const ax=190,ay=200,rK=42,rL=80,rM=118;
+ if(s<=1){
+  C(c,ax,ay,14,P.ink);[rK,rL,rM].forEach(r=>C(c,ax,ay,r,null,P.mut,1.5));
+  T(c,'K',ax-8,ay-rK+18,{s:18,c:P.mut});T(c,'L',ax-8,ay-rL+18,{s:18,c:P.mut});T(c,'M',ax-8,ay-rM+18,{s:18,c:P.mut});
+  const on=(r,d)=>[ax+r*Math.cos(d*Math.PI/180),ay+r*Math.sin(d*Math.PI/180)];
+  [45,135,225,315,90,270].forEach(d=>{const q=on(rL,d);C(c,q[0],q[1],6,P.ink)});
+  [30,150,210,330].forEach(d=>{const q=on(rM,d);C(c,q[0],q[1],6,P.ink)});
+  C(c,ax-rK,ay,6,P.ink);
+  const vx=ax+rK,vy=ay;
+  if(s===0){
+   const Lx=ax+rL;C(c,Lx,ay,6,P.ink);C(c,ax+rL*Math.cos(Math.PI),ay,6,P.ink);
+   if(p<.5){const f=ease(p/.5);PL(c,[[560,40],[lerp(560,vx,f),lerp(40,vy,f)]],P.blu,1.5,[5,4]);C(c,lerp(560,vx,f),lerp(40,vy,f),7,P.blu);C(c,vx,vy,6,P.ink);T(c,'一次電子',470,34,{s:20,c:P.blu})}
+   else{const f=ease((p-.5)/.5);C(c,lerp(vx,580,f),lerp(vy,340,f),7,P.blu);C(c,lerp(vx,560,f),lerp(vy,110,f),6,P.ink);C(c,vx,vy,9,null,P.red,2.5);T(c,'空位',vx+12,vy+30,{s:20,c:P.red});if(f>.6)T(c,'被打出的 K 電子',410,100,{s:20})}
+  }else{
+   C(c,ax-rL,ay,6,P.ink);
+   const f1=cl(p/.35);C(c,lerp(ax+rL,vx,ease(f1)),ay,6,P.ink);if(f1<1){C(c,vx,vy,9,null,P.red,2.5)}
+   if(p>.35){const f=cl((p-.35)/.55);WAVE(c,vx,vy,vx+f*140,vy-f*120,P.red,5,4,2.5);if(f>.5)T(c,'Kα',vx+110,vy-130,{w:600,c:P.red})}
+   TM(c,'E_{Kα} = E_{K} − E_{L}',20,40,{c:P.red,w:600});
+   const lx=420,lv={M:150,L:200,K:330};L(c,lx,lv.M,590,lv.M,P.ink,2);L(c,lx,lv.L,590,lv.L,P.ink,2);L(c,lx,lv.K,590,lv.K,P.ink,2.5);
+   T(c,'M',lx-22,lv.M+6,{s:20});T(c,'L',lx-20,lv.L+6,{s:20});T(c,'K',lx-20,lv.K+6,{s:20});T(c,'能階',470,120,{s:20,c:P.mut});
+   A(c,450,lv.L,450,lv.K-2,P.red,p>.35?3.5:2);TM(c,'K_{α}',458,280,{s:20,c:P.red});
+   A(c,510,lv.M,510,lv.K-2,P.blu,2);TM(c,'K_{β}',518,280,{s:20,c:P.blu});
+   A(c,565,lv.M,565,lv.L-2,P.mut,2);TM(c,'L_{α}',540,186,{s:18,c:P.mut});
+  }
+  return}
+ if(s===2){
+  const X=z=>70+z/32*500,Y=e=>330-e/9*280;
+  L(c,70,330,575,330,P.ink,1.5);L(c,70,330,70,40,P.ink,1.5);T(c,'原子序 Z',480,377,{s:20,c:P.mut});TM(c,'E_{Kα}（keV）',78,48,{s:20,c:P.mut});
+  [0,10,20,30].forEach(z=>T(c,String(z),X(z)-6,352,{s:18,c:P.mut}));[0,3,6,9].forEach(e=>T(c,String(e),48,Y(e)+6,{s:18,c:P.mut}));
+  const cur=[];for(let z=1;z<=31;z+=.5)cur.push([X(z),Y(.0102*(z-1)**2)]);PL(c,cur,P.blu,2,[6,4]);
+  const pts=[['C',6,.277],['O',8,.525],['Al',13,1.487],['Si',14,1.74],['Ti',22,4.51],['Fe',26,6.40],['Cu',29,8.04]];
+  const off=[[-10,20,'right'],[-10,-12,'right'],[-10,-12,'right'],[10,4,'left'],[-10,-12,'right'],[-12,-8,'right'],[-12,-10,'right']];pts.forEach(([el,z,e],i)=>{if(i/pts.length<p*1.15){C(c,X(z),Y(e),7,P.red);const [dx,dy,al]=off[i];T(c,`${el} ${e}`,X(z)+dx,Y(e)+dy,{s:18,c:P.ink,a:al})}});
+  TM(c,'√ν ∝ (Z − σ)',110,96,{w:600,c:P.red});TM(c,'E_{Kα} ≈ 10.2 eV·(Z − 1)^{2}',110,130,{s:20,c:P.blu});
+  return}
+ if(s===3){
+  R(c,230,110,230,170,P.blu2,P.blu);R(c,222,110,8,170,P.mut);T(c,'薄窗',196,102,{s:18,c:P.mut});
+  R(c,230,100,230,8,P.red);R(c,230,282,230,8,P.ink);T(c,'+',466,112,{w:600,c:P.red});T(c,'−',466,294,{w:600});
+  T(c,'Si(Li) / SDD（冷卻）',250,314,{s:20,c:P.blu});
+  const f0=cl(p/.3);WAVE(c,30,195,lerp(30,300,f0),195,P.red,5,Math.max(1,f0*6),2.5);if(p<.3)T(c,'X-ray',40,170,{s:20,c:P.red});
+  if(p>=.3){const f=ease(cl((p-.3)/.55));for(let i=0;i<14;i++){const jx=300+((i*37)%60-30)*(.4+f);C(c,jx,lerp(195,116,f),4,P.blu);C(c,jx+4,lerp(195,274,f),4.5,null,P.red,1.8)}
+   T(c,'e⁻ →＋',240,140,{s:18,c:P.blu});T(c,'電洞 →−',240,262,{s:18,c:P.red})}
+  TM(c,'N = E / 3.8 eV',250,350,{w:600,c:P.red});
+  const px=488,base=250;L(c,px,base,592,base,P.mut,1);T(c,'脈衝',px,110,{s:20,c:P.mut});
+  const g=cl((p-.6)/.25);PL(c,[[px,base],[px+40,base],[px+40+12*g,base-110*g],[592,base-110*g]],P.ink,2.5);if(g>.9){T(c,'高度 ∝ E',px,base+28,{s:18})}
+  return}
+ if(s===4){
+  const X=e=>60+e*52,B=330,Hh=250;L(c,60,B,580,B,P.ink,1.5);[0,2,4,6,8,10].forEach(e=>T(c,String(e),X(e)-6,B+22,{s:18,c:P.mut}));T(c,'能量（keV）',470,B+44>380?376:B+44,{s:18,c:P.mut});T(c,'計數',64,40,{s:20,c:P.mut});
+  const g=Math.min(1,p*1.3),w=520/this.ch.length;c.fillStyle=P.blu;
+  this.ch.forEach((v,i)=>{const h=v/this.mx*Hh*g;c.fillRect(60+i*w,B-h,w+.4,h)});
+  if(p>.6){T(c,'Si Kα',X(1.74)+8,B-Hh+8,{s:18,c:P.red});T(c,'O Kα',X(.525)-14,B-.55/this.mx*Hh-10,{s:18,c:P.red,a:'right'});T(c,'C',X(.277)-6,B-.25/this.mx*Hh,{s:18,c:P.red,a:'right'});T(c,'Fe Lα',X(.705)+6,B-.34/this.mx*Hh-6,{s:18,c:P.red});
+   T(c,'Fe Kα',X(6.40)+6,B-.66/this.mx*Hh,{s:18,c:P.red});T(c,'Fe Kβ',X(7.06)+6,B-.16/this.mx*Hh-6,{s:18,c:P.red});
+   T(c,'bremsstrahlung 連續背景',190,B-60,{s:18,c:P.mut});T(c,'FWHM ≈ 130 eV',X(1.74)+8,B-Hh+34,{s:18,c:P.blu})}
+  return}
+ R(c,0,90,W,H-90,P.blu2);L(c,0,90,W,90,P.ink,2);POLY(c,[[296,0],[304,0],[301,90],[299,90]],P.blu,.5);T(c,'一次電子',312,30,{s:20,c:P.blu});
+ const d=210,w=220,x=300;POLY(c,[[x,90],[x-w*.25,90+d*.18],[x-w/2,90+d*.5],[x-w*.4,90+d*.85],[x,90+d],[x+w*.4,90+d*.85],[x+w/2,90+d*.5],[x+w*.25,90+d*.18]],P.red,.14);
+ this.xs.forEach(([a,b],i)=>{if(Math.sin(t*5+i*2.1)>0)C(c,a,b,3.5,P.red)});
+ [[250,250],[330,200],[290,150]].forEach(([a,b],i)=>{const f=(t*.6+i/3)%1;WAVE(c,a,b,lerp(a,a+(i-1)*40+90,f),lerp(b,40,f),P.red,3,3,2)});
+ R(c,0,90,W,5,P.red);T(c,'XPS／AES：< 10 nm',20,82,{s:20,c:P.red});
+ A(c,440,92,440,298,P.ink,1.5);A(c,440,298,440,92,P.ink,1.5);T(c,'EDS：~1 µm',450,200,{w:600});
+ T(c,'✗ 化學態',20,330,{s:20,c:P.red});T(c,'✗ H、He',20,360,{s:20,c:P.red});T(c,'△ 輕元素靈敏度低',150,360,{s:20,c:P.mut});
+}};
+
+/* ================= SPM ================= */
+const stm={name:'STM 掃描',steps:[
+[4,'穿隧電流','導電針尖與導電樣品相距約 5–10 Å，加偏壓 V。電子能量低於真空能障，卻能量子穿隧過去：$I\\propto V e^{-2\\kappa d}$，$\\kappa=\\sqrt{2m\\phi}/\\hbar\\approx1\\ \\text{Å}^{-1}$。'],
+[7,'Constant current 模式','回饋迴路調整壓電掃描器的 z，讓穿隧電流維持定值，針尖就跟著表面起伏；記錄 z 即形貌（可量化台階高度）。最常用，可掃粗糙表面。'],
+[6,'Constant height 模式','針尖高度固定，直接記錄電流變化成像。速度快，但只適合非常平坦的表面；遇到台階或凸起，針尖可能撞上樣品。'],
+[4.5,'為什麼看得到原子','距離每增加 1 Å，電流約降為 1/10，所以電流幾乎全來自針尖最前端那一顆原子 → 原子級解析度。STM 影像也反映局部電子態，樣品必須導電。']],
+init(){const a=[];for(let x=12;x<=600;x+=24)a.push([x,x<330?282:258]);this.a=a},
+top(x){let y=1e9;for(const [ax,ay] of this.a){const d=x-ax;if(Math.abs(d)<15)y=Math.min(y,ay-Math.sqrt(225-d*d))}return y===1e9?(x<330?278:254):y},
+tip(c,x,y,hl){POLY(c,[[x-42,y-125],[x+42,y-125],[x+10,y-22],[x-10,y-22]],P.mut,1);C(c,x-9,y-18,7,P.mut,P.ink,1);C(c,x+9,y-18,7,P.mut,P.ink,1);C(c,x,y-6,7,hl?P.red:P.mut,P.ink,1.5)},
+draw(c,s,p,t){
+ R(c,0,258,W,70,P.blu2);for(const [x,y] of this.a){C(c,x,y,11,P.blu);C(c,x+12,y+22,9,P.blu,null)}
+ const d0=24;let tx,ty;
+ if(s===0||s===3){tx=s===3?180:180;ty=this.top(tx)-d0}
+ else if(s===1){tx=30+p*540;ty=this.top(tx)-d0}
+ else{tx=30+p*540;ty=226}
+ this.tip(c,tx,ty,s===3);
+ if(s===0||s===1){for(let i=0;i<4;i++){const f=(t*1.8+i/4)%1;C(c,tx+(i-1.5)*3,lerp(ty-2,this.top(tx),f),3,P.red)}}
+ if(s===0){A(c,tx+40,ty-2,tx+40,this.top(tx),P.ink,1.5);T(c,'d ≈ 5–10 Å',tx+48,ty+18,{s:20});TM(c,'I ∝ V·e^{−2κd}',300,60,{w:600,c:P.red});T(c,'偏壓 V',300,90,{s:20,c:P.mut})}
+ if(s===3){const sy=this.top(tx);L(c,tx,ty-6,tx,sy,P.red,5);c.globalAlpha=.35;L(c,tx-9,ty-18,tx-14,sy,P.red,1.5);L(c,tx+9,ty-18,tx+14,sy,P.red,1.5);c.globalAlpha=1;T(c,'最前端原子貢獻大部分電流',260,80,{c:P.red});T(c,'d +1 Å → I 約 ÷10',260,112,{s:20})}
+ if(s===1||s===2){L(c,30,372,570,372,P.mut,1.5);T(c,s===1?'z 訊號（形貌）':'電流 I',34,344,{s:20,c:P.mut});const pts=[];for(let x=30;x<=tx;x+=3){const v=s===1?(300-this.top(x))*1.1-30:Math.min(70,70*Math.exp(-((this.top(x)-226)-d0)/9));pts.push([x,372-Math.max(0,v)])}PL(c,pts,s===1?P.blu:P.red,2.5);
+  if(s===2&&tx>330&&tx<420)T(c,'太近：撞針風險',340,200,{c:P.red,s:20});if(s===1)T(c,'回饋調 z，I 固定',360,60,{s:20,c:P.blu})}
+}};
+
+const afm={name:'AFM 光槓桿與模式',steps:[
+[4.5,'光槓桿（optical lever）','雷射打在懸臂背面，反射到四象限光二極體（PSPD）。懸臂偏折一點點，光點在 PSPD 上移動很多 → 偵測 sub-Å 的變化。上下兩半差值給垂直偏折，左右差值給扭轉（摩擦力）。'],
+[7,'Contact：偏折 + 回饋','針尖在排斥力區接觸表面，使用軟懸臂（低 k）。表面起伏改變偏折，回饋迴路驅動壓電掃描器上下移動樣品，讓偏折維持定值；記錄 z 即形貌。解析度高，但側向剪力會刮傷軟樣品。'],
+[6.5,'Tapping：振幅變化','懸臂在共振頻率附近大振幅振盪，每個週期在最低點輕敲表面，受吸引與排斥力。靠近表面時振幅變小，回饋讓振幅維持 setpoint。沒有側向拖曳，適合軟、生物、有機樣品。'],
+[6.5,'Non-contact：頻率偏移','用硬懸臂（高 k）小振幅（1–10 nm）振盪，針尖距表面 50–150 Å 只受微弱吸引力（~10⁻¹³ N）。力梯度使共振頻率偏移 Δf，回饋維持 Δf 定值記錄 z。不破壞樣品，但解析度較低、易受水層干擾。']],
+Hf(X){X=((X%600)+600)%600;return 290-34*Math.exp(-(((X-200)/38)**2))-20*Math.exp(-(((X-430)/24)**2))-(X>300&&X<360?10:0)},
+draw(c,s,p,t){
+ const tx=330;let o=s===0?0:p*600;const under=this.Hf(tx+o),zs=s===0?0:290-under;
+ const sp=[];for(let x=0;x<=W;x+=4)sp.push([x,this.Hf(x+o)+zs]);POLY(c,[...sp,[W,H],[0,H]],P.blu2,1);PL(c,sp,P.blu,2.5);
+ if(s===0||s===2)T(c,'樣品（壓電掃描器上下移動）',10,H-12,{s:20,c:P.blu});
+ let apex=288,defl=0;
+ if(s===0)defl=6*Math.sin(t*2.2);
+ if(s===1)defl=-(this.Hf(tx+o+10)-under)*.5;
+ if(s===2){const ph=Math.sin(t*10);apex=290-30+30*ph;defl=apex-288}
+ if(s===3){apex=290-26+5*Math.sin(t*14);defl=apex-288}
+ const ex=320,ey=205+defl;
+ R(c,70,190,50,40,P.ink);c.strokeStyle=P.ink;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(118,205);c.quadraticCurveTo(230,205+defl*.3,ex+12,ey);c.stroke();c.lineCap='butt';
+ POLY(c,[[tx-11,ey+4],[tx+11,ey+4],[tx,apex]],P.mut,1);
+ if(s===2&&apex>286)C(c,tx,apex+2,6,P.red);
+ R(c,24,52,40,18,P.red);T(c,'雷射',22,44,{s:20,c:P.red});
+ const hx=ex-6,hy=ey-4,py=72+defl*5;
+ L(c,64,61,hx,hy,P.red,2);L(c,hx,hy,548,cl(py,34,110),P.red,2);
+ R(c,540,30,44,84,P.pan,P.ink,1.5);L(c,540,72,584,72,P.ink,1);L(c,562,30,562,114,P.ink,1);C(c,556,cl(py,36,108),6,P.red);T(c,'PSPD',538,136,{s:20});
+ T(c,'懸臂',150,180,{s:20});
+ if(s===0)T(c,'偏折一點點 → 光點移動很多',150,150,{s:20,c:P.red});
+ if(s>=1&&s<=3){L(c,40,376,580,376,P.line,1);}
+ if(s===1){const pts=[];for(let i=0;i<=Math.floor(p*120);i++){const oo=i/120*600;pts.push([40+i/120*540,376-(290-this.Hf(tx+oo))*.9])}PL(c,pts,P.blu,2.5);T(c,'z 訊號',40,330,{s:20,c:P.blu})}
+ if(s===2){A(c,tx+40,260,tx+40,290,P.red,2);T(c,'振幅 A < A₀',tx+50,282,{s:20,c:P.red})}
+ if(s===3){TM(c,'f_{0}',40,322,{s:20,c:P.mut});TM(c,'f_{0} − Δf',40,356,{s:20,c:P.red});const a=[],b=[];for(let x=90;x<=580;x+=3){a.push([x,316+8*Math.sin((x-90)*.09-t*4)]);b.push([x,350+8*Math.sin((x-90)*.078-t*3.5)])}PL(c,a,P.mut,2);PL(c,b,P.red,2);T(c,'間距 ~50–150 Å，不接觸',350,160,{s:20,c:P.blu})}
+}};
+
+/* ================= IR ================= */
+const ftir={name:'FTIR 干涉儀',steps:[
+[4,'分光','寬頻 IR 光源打到分光鏡（beam splitter），一半反射到固定鏡、一半穿透到移動鏡。'],
+[5,'光程差 δ','移動鏡前後移動 Δx，兩道光重新合併時光程差 $\\delta=2\\Delta x$。單一波長時，偵測到的強度隨 δ 呈餘弦變化（建設性／破壞性干涉）。'],
+[6,'Interferogram','寬頻光的每個波長各自形成餘弦，疊加後在 δ = 0 處全部同相，出現很強的 centerburst，往兩側迅速衰減。光穿過樣品後被吸收的波長也記錄在其中。'],
+[5,'傅立葉轉換 → 光譜','把 interferogram（強度 vs 光程差）做傅立葉轉換，得到強度 vs 波數，再除以背景得穿透／吸收光譜。吸收峰對應會改變偶極矩的鍵振動。'],
+[4.5,'為什麼用 FTIR','Fellgett（multiplex）：所有波長同時量 → 快、S/N 高。Jacquinot（throughput）：不需狹縫 → 光通量大。Connes：用 He–Ne 雷射定位移動鏡 → 波數準確。']],
+init(){const nu=[],B=[];for(let v=400;v<=4000;v+=24){const S=Math.exp(-(((v-2300)/1500)**2));const Tr=1-.75*Math.exp(-(((v-1715)/22)**2))-.55*Math.exp(-(((v-2925)/40)**2))-.45*Math.exp(-(((v-3400)/140)**2))-.35*Math.exp(-(((v-1460)/18)**2));nu.push(v);B.push(S*Tr)}this.nu=nu;this.B=B;
+ const I=[];let mx=0;for(let i=0;i<=300;i++){const d=(i/300-.5)*.0042;let s=0;for(let k=0;k<nu.length;k++)s+=B[k]*Math.cos(2*Math.PI*nu[k]*d);I.push(s);mx=Math.max(mx,Math.abs(s))}this.I=I.map(v=>v/mx)},
+draw(c,s,p,t){
+ const bx=170,by=200;
+ const m=s===1?14*Math.sin(t*2.2):s===2?lerp(-18,18,p):0;
+ R(c,14,186,30,28,P.red);T(c,'IR 光源',8,240,{s:20});
+ L(c,bx-16,by+16,bx+16,by-16,P.ink,4);T(c,'分光鏡',bx-82,by+44,{s:20});
+ L(c,bx-22,46,bx+22,46,P.ink,5);T(c,'固定鏡',bx+28,52,{s:20});
+ const mxp=320+m;L(c,mxp,by-24,mxp,by+24,P.blu,5);T(c,'移動鏡',mxp-30,by-34,{s:20,c:P.blu});A(c,mxp-14,by+38,mxp+14,by+38,P.blu,1.5);
+ R(c,bx-26,280,52,16,P.blu2,P.blu,1.5);T(c,'樣品',bx+32,294,{s:20});R(c,bx-18,330,36,24,P.ink);T(c,'偵測器',bx+26,350,{s:20});
+ c.globalAlpha=.55;L(c,44,by,bx,by,P.red,3);L(c,bx,by,bx,50,P.red,3);L(c,bx,by,mxp,by,P.red,3);L(c,bx+3,by,bx+3,330,P.red,3);c.globalAlpha=1;
+ if(s===0){for(let i=0;i<3;i++){const f=(t*.7+i/3)%1;if(f<.4){C(c,lerp(44,bx,f/.4),by,5,P.red)}else{const g=(f-.4)/.6;C(c,bx,lerp(by,50,g),5,P.red);C(c,lerp(bx,mxp,g),by,5,P.red)}}}
+ if(s>=1)T(c,`δ = 2Δx`,230,by+70,{s:20,c:P.blu});
+ const px=370,pw=215,iy=30,ih=130;R(c,px,iy,pw,ih,null,P.line,1.5);T(c,'Interferogram',px+4,iy-8,{s:20});
+ if(s===1){const pts=[];const n=Math.floor(80+70*((t*.3)%1));for(let i=0;i<=n;i++){pts.push([px+i/150*pw,iy+ih/2-50*Math.cos(i/150*Math.PI*12)])}PL(c,pts,P.blu,2);T(c,'單一波長：餘弦',px+6,iy+ih+22,{s:20,c:P.blu})}
+ if(s>=2){const n=s===2?Math.floor(p*300):300;const pts=[];for(let i=0;i<=n;i++)pts.push([px+i/300*pw,iy+ih/2-this.I[i]*58]);PL(c,pts,P.ink,1.6);if(s===2&&p>.5)T(c,'centerburst（δ = 0）',px+20,iy+ih+22,{s:20,c:P.red})}
+ const sy=225,sh=120;R(c,px,sy,pw,sh,null,P.line,1.5);T(c,'光譜',px+4,sy-8,{s:20});T(c,'4000',px,sy+sh+20,{s:18,c:P.mut});T(c,'400 cm⁻¹',px+pw-74,sy+sh+20,{s:18,c:P.mut});
+ if(s>=3){A(c,px+pw/2,iy+ih+28,px+pw/2,sy-24,P.red,2);if(s===3)T(c,'FT',px+pw/2+8,sy-28,{s:20,c:P.red,w:600});
+  const n=s===3?Math.floor(p*this.nu.length):this.nu.length;const pts=[];for(let k=this.nu.length-1,i=0;k>=this.nu.length-n;k--,i++){const v=this.nu[k],B=this.B[k],S=Math.exp(-(((v-2300)/1500)**2));pts.push([px+(4000-v)/3600*pw,sy+12+(1-B/S)*0+ (1-B/S)*90])}PL(c,pts,P.blu,2);
+  if(s===4||p>.9){[[1715,'C=O',0],[2925,'C–H',-22],[3400,'O–H',0]].forEach(([v,l,dy])=>T(c,l,px+(4000-v)/3600*pw-14,sy+sh-6+dy,{s:18,c:P.red}))}}
+ if(s===4){T(c,'所有波長同時量',20,30,{s:20,c:P.red,w:600})}
+}};
+
+const vib={name:'分子振動模式',steps:[
+[3.5,'CO₂ 對稱伸縮（約 1340 cm⁻¹）','兩個 O 同時向外、向內。分子始終左右對稱，偶極矩一直是 0 → <b>IR inactive</b>（Raman active）。判斷原則：振動時偶極矩有沒有改變。'],
+[3.5,'CO₂ 不對稱伸縮（約 2349 cm⁻¹）','一個 O 靠近 C、另一個遠離，C 往反方向動。電荷中心偏移，偶極矩沿分子軸振盪 → <b>IR active</b>。'],
+[3.5,'CO₂ 彎曲（約 667 cm⁻¹）','C 與兩個 O 上下反向運動，鍵角改變，偶極矩垂直於分子軸振盪 → IR active。彎曲只改變鍵角、不改變鍵長，所以在較低波數。'],
+[3.5,'CH₂ 對稱伸縮（約 2850 cm⁻¹）','兩個 C–H 鍵同時伸長、縮短，鍵長改變。伸縮振動直接由力常數 k 決定，對鍵強度最敏感，出現在高波數。'],
+[3.5,'CH₂ 不對稱伸縮（約 2920 cm⁻¹）','一個 C–H 伸長時另一個縮短。同一組鍵會有對稱與不對稱兩個伸縮峰，所以一個鍵不只一個峰（一級胺的兩個 N–H 峰也是這樣來的）。'],
+[3.5,'Scissoring 剪式（約 1465 cm⁻¹）','兩個 H 在平面內互相靠近、分開，H–C–H 鍵角改變。'],
+[3.5,'Rocking 搖擺（約 720 cm⁻¹）','兩個 H 在平面內朝同一方向擺動。'],
+[3.5,'Wagging 搖擺（約 1300 cm⁻¹，平面外）','兩個 H 同時往紙面外（⊙）、再同時往紙面內（⊗）。'],
+[3.5,'Twisting 扭轉（約 1250 cm⁻¹，平面外）','一個 H 往紙面外、另一個往紙面內，交替進行。'],
+[5,'化學吸附 → red shift','NH₃ 以 N 的孤對電子配位到表面 Lewis acid（如 Zr⁴⁺），N 的電子密度被拉走，N–H 鍵變弱（k 變小）→ 振動變慢 → 往低波數移（red shift）。Red shift = 鍵變弱，blue shift = 鍵變強。']],
+spring(c,x1,y1,x2,y2,col){const n=9,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l;c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.moveTo(x1,y1);for(let i=1;i<n;i++){const f=i/n,o=(i%2?1:-1)*7;c.lineTo(x1+dx*f-uy*o,y1+dy*f+ux*o)}c.lineTo(x2,y2);c.stroke()},
+draw(c,s,p,t){
+ const a=Math.sin(t*5),cy=180;
+ if(s<=2){let Cx=300,Cy=cy,Lx=220,Ly=cy,Rx=380,Ry=cy;
+  if(s===0){Lx-=16*a;Rx+=16*a}if(s===1){Lx+=12*a;Rx+=12*a;Cx-=20*a}if(s===2){Cy-=18*a;Ly+=9*a;Ry+=9*a}
+  for(const [x,y] of [[Lx,Ly],[Rx,Ry]]){const dx=x-Cx,dy=y-Cy,l=Math.hypot(dx,dy),nx=-dy/l*5,ny=dx/l*5;L(c,Cx+nx,Cy+ny,x+nx,y+ny,P.ink,3);L(c,Cx-nx,Cy-ny,x-nx,y-ny,P.ink,3)}
+  at(c,Lx,Ly,22,P.red,'O');at(c,Rx,Ry,22,P.red,'O');at(c,Cx,Cy,19,P.mut,'C');
+  T(c,'δ−',Lx-12,Ly-30,{s:18,c:P.red});T(c,'δ+',Cx-10,Cy-28,{s:18,c:P.mut});T(c,'δ−',Rx-12,Ry-30,{s:18,c:P.red});
+  const dx=(Cx-300)*-1+((Lx-220)+(Rx-380))*.5,dy=((Ly-cy)+(Ry-cy))-(Cy-cy)*.5;const mag=s===0?0:1;
+  T(c,'偶極矩',90,322,{s:20,c:P.mut});L(c,190,316,510,316,P.line,1);
+  if(mag){const vx=s===1?a*120:0,vy=s===2?a*40:0;A(c,350,316,350+vx+(s===2?0:0),316-vy+(s===2?0:0),P.red,3);if(s===2){}T(c,'偶極矩振盪 → IR active',200,360,{c:P.blu,w:600})}
+  else{C(c,350,316,5,P.ink);T(c,'μ = 0 不變 → IR inactive',200,360,{c:P.red,w:600})}
+  return}
+ if(s<=8){const Cx=300,Cy=220;L(c,Cx,Cy,230,270,P.ink,4);L(c,Cx,Cy,370,270,P.ink,4);T(c,'R',214,292,{s:20});T(c,'R',372,292,{s:20});
+  let la=-35,ra=35,ll=80,rl=80,ls=1,rs=1,lsym='',rsym='';
+  if(s===3){ll=80+10*a;rl=80+10*a}if(s===4){ll=80+10*a;rl=80-10*a}if(s===5){la=-35+12*a;ra=35-12*a}if(s===6){la=-35+14*a;ra=35+14*a}
+  if(s===7){ls=rs=1+.22*a;lsym=rsym=a>0?'⊙':'⊗'}if(s===8){ls=1+.22*a;rs=1-.22*a;lsym=a>0?'⊙':'⊗';rsym=a>0?'⊗':'⊙'}
+  const H=(ang,len,sc,sym)=>{const r=ang*Math.PI/180,x=Cx+Math.sin(r)*len,y=Cy-Math.cos(r)*len;L(c,Cx,Cy,x,y,P.ink,3);C(c,x,y,13*sc,P.bg,P.ink,2);T(c,'H',x,y+1,{s:18,a:'center',b:'middle',w:600});if(sym)T(c,sym,x+(ang<0?-34:20),y-12,{s:22,c:P.red})};
+  H(la,ll,ls,lsym);H(ra,rl,rs,rsym);at(c,Cx,Cy,19,P.mut,'C');
+  T(c,s<=4?'伸縮：鍵長改變 → 高波數':'彎曲：鍵角改變 → 低波數',150,360,{c:s<=4?P.red:P.blu,w:600});return}
+ R(c,0,300,W,80,P.blu2);T(c,'固體表面',10,370,{s:20,c:P.blu});at(c,430,318,18,P.blu,'Zr');
+ const mol=(x,y,w,col)=>{const b=Math.sin(t*w)*8;[[-50,-40],[50,-40],[0,-62]].forEach(([dx,dy])=>{const l=Math.hypot(dx,dy),hx=x+dx*(1+b/l/1.2),hy=y+dy*(1+b/l/1.2);this.spring(c,x,y,hx,hy,col);C(c,hx,hy,11,P.bg,P.ink,2);T(c,'H',hx,hy+1,{s:16,a:'center',b:'middle',w:600})});at(c,x,y,17,P.blu,'N')};
+ mol(150,200,11,P.ink);mol(430,240,7.5,P.red);
+ T(c,'自由 NH₃：振動較快',60,282,{s:20});
+ A(c,430,258,430,298,P.red,2.5);T(c,'N 孤對電子 → Zr⁴⁺（Lewis acid）',260,60,{s:20,c:P.red});T(c,'N–H 變弱、振動變慢 → red shift',260,92,{s:20,c:P.red,w:600});
+}};
+
+const atr={name:'ATR 全反射',steps:[
+[4,'進入高折射率晶體','IR 光從斜面進入 ATR 晶體（ZnSe、Ge、鑽石、KRS-5 等，n₁ 約 2.4–4），晶體下方緊貼樣品（n₂ 約 1.5）。'],
+[4,'全內反射：θ > θc','光在晶體／樣品界面以大於臨界角的角度入射，$\\theta_c=\\sin^{-1}(n_2/n_1)$。例如 n₁ = 2.4、n₂ = 1.5 時 θc ≈ 38.7°，45° 入射就會全反射，光在晶體內來回彈跳。'],
+[5,'Evanescent wave','全反射時，界面另一側仍有一個不傳播的近場（evanescent wave）伸入樣品，強度隨深度指數衰減：$E=E_0\\,e^{-z/d_p}$，dp 約 0.5–5 µm → 只探測表層，所以 ATR 是表面敏感的。'],
+[5,'樣品吸收 → 反射光衰減','樣品在吸收頻率吸收 evanescent wave 的能量，每次反射光都被削弱一點（attenuated），多次反射累積成吸收光譜。峰位與強度和穿透光譜很接近，但不需壓錠。'],
+[5,'dp 由什麼決定','$$d_p=\\frac{\\lambda}{2\\pi n_1\\sqrt{\\sin^2\\theta-(n_2/n_1)^2}}$$。波長越長（波數越低）→ dp 越大；n₁ 越大或 θ 越大 → dp 越小。選晶體時先看 ATR range 是否涵蓋目標波數，再比 dp。']],
+pts:[[20,110],[85,185],[130,230],[220,140],[310,230],[400,140],[490,230],[522,198],[585,132]],
+draw(c,s,p,t){
+ R(c,0,230,W,110,P.red2);TM(c,'樣品 n_{2}',10,330,{s:20,c:P.red});
+ POLY(c,[[60,230],[540,230],[490,140],[110,140]],P.blu,.22);PL(c,[[60,230],[540,230],[490,140],[110,140],[60,230]],P.blu,2);TM(c,'ATR 晶體 n_{1}（高折射率）',200,128,{s:20,c:P.blu});
+ if(s===0){PL(c,ptOn(this.pts,ease(p)*.55),P.red,4)}
+ else if(s<3){PL(c,this.pts,P.red,3.5);}
+ else{for(let i=1;i<this.pts.length;i++){const k=Math.min(3,Math.floor((i-1)/2));c.globalAlpha=1-k*.2;L(c,this.pts[i-1][0],this.pts[i-1][1],this.pts[i][0],this.pts[i][1],P.red,4.5-k)}c.globalAlpha=1;A(c,522,198,585,132,P.red,2)}
+ if(s===1){L(c,310,140,310,300,P.ink,1.5,[5,4]);c.strokeStyle=P.ink;c.lineWidth=2;c.beginPath();c.arc(310,230,40,-Math.PI/2-Math.PI/4,-Math.PI/2);c.stroke();T(c,'θ',284,180,{w:600});TM(c,'θ > θ_{c} = sin^{−1}(n_{2}/n_{1})',330,272,{s:20})}
+ if(s>=2){const dp=s===4?16:24;[130,310,490].forEach(x=>{for(let z=0;z<90;z+=3){c.globalAlpha=Math.exp(-z/dp)*.55;R(c,x-40,232+z,80,3,P.red)}c.globalAlpha=1;const ph=t*4;const pts=[];for(let k=0;k<=40;k++){const xx=x-40+k*2,z=10;pts.push([xx,240+Math.sin(xx*.25-ph)*4])}PL(c,pts,P.red,1.5)});
+  const ix=420,iy=18,iw=165,ih=95;R(c,ix,iy,iw,ih,P.bg,P.line,1.5);TM(c,'E/E_{0}',ix+4,iy+20,{s:18,c:P.mut});T(c,'深度 z →',ix+80,iy+ih-6,{s:18,c:P.mut});
+  const cur=(d,col)=>{const q=[];for(let z=0;z<=1;z+=.02)q.push([ix+8+z*150,iy+28+(1-Math.exp(-z*150/d))*55]);PL(c,q,col,2.5)};
+  if(s===4){cur(40,P.red);cur(20,P.blu);T(c,'長 λ',ix+90,iy+48,{s:18,c:P.red});T(c,'短 λ',ix+20,iy+82,{s:18,c:P.blu})}else{cur(30,P.red);T(c,'dp：降到 1/e',ix+60,iy+52,{s:18,c:P.red})}}
+ if(s===3)T(c,'每次反射都被吸收一點 → 越來越弱',20,370,{s:20,c:P.red});
+}};
+
+/* ================= Player ================= */
+const SETS={sims:[casc,src,sd,quad,tof,dual,dres],sem:[semimg,mc,sebse,eds,gun],spm:[stm,afm],ir:[ftir,vib,atr]};
+const players=[];
+function Player(el,list){
+ list.forEach(sc=>{if(sc.init&&!sc._i){sc.init();sc._i=1}});
+ el.innerHTML=`<div class="chips scn">${list.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${s.name}</button>`).join('')}</div><div class="aw"><div class="stage"><canvas role="img"></canvas><div class="ctl2"><button class="pv">‹ 上一步</button><button class="pl pri"></button><button class="nx">下一步 ›</button><span class="no note"></span></div></div><div class="side"><h3 class="ct"></h3><div class="cx"></div><ol class="sl"></ol></div></div>`;
+ const cv=el.querySelector('canvas'),c=cv.getContext('2d');
+ let si=0,step=0,p=RM?1:0,t=.314,playing=!RM,vis=false,raf=0,last=0,hold=0,k=1;
+ const sc=()=>list[si];
+ function size(){const w=cv.clientWidth;if(!w)return;const d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(w*H/W*d);k=cv.width/W;draw()}
+ function draw(){c.setTransform(1,0,0,1,0,0);c.fillStyle=P.bg;c.fillRect(0,0,cv.width,cv.height);c.setTransform(k,0,0,k,0,0);c.lineJoin='round';try{sc().draw(c,step,cl(p),t)}catch(e){console.error(e)}}
+ function ui(){const s=sc();el.querySelector('.ct').textContent=s.steps[step][1];el.querySelector('.cx').innerHTML=s.steps[step][2];window.MR&&MR(el.querySelector('.cx'));el.querySelector('.no').textContent=`第 ${step+1} / ${s.steps.length} 步`;
+  el.querySelector('.sl').innerHTML=s.steps.map((x,i)=>`<li class="${i===step?'on':''}"><button data-s="${i}">${x[1]}</button></li>`).join('');
+  el.querySelector('.pl').textContent=playing?'暫停':'播放';cv.setAttribute('aria-label',`${s.name}：${s.steps[step][1]}`)}
+ function go(n){const N=sc().steps.length;step=(n+N)%N;p=playing?0:1;hold=0;ui();draw()}
+ function loop(ts){raf=0;if(!vis||!playing)return;const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;t+=dt;const N=sc().steps.length;
+  if(p<1){p+=dt/sc().steps[step][0];if(p>=1){p=1;hold=0}}else{hold+=dt;if(hold>(step===N-1?2:.6)){step=(step+1)%N;p=0;hold=0;ui()}}
+  draw();raf=requestAnimationFrame(loop)}
+ const kick=()=>{if(vis&&playing&&!raf){last=0;raf=requestAnimationFrame(loop)}};
+ el.querySelector('.scn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;el.querySelectorAll('.scn button').forEach(x=>x.setAttribute('aria-pressed',x===b));step=0;p=playing?0:1;ui();draw();kick()});
+ el.querySelector('.pl').addEventListener('click',()=>{playing=!playing;if(playing&&p>=1){p=0}ui();draw();kick()});
+ el.querySelector('.pv').addEventListener('click',()=>{go(step-1);kick()});
+ el.querySelector('.nx').addEventListener('click',()=>{go(step+1);kick()});
+ el.querySelector('.sl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.s);kick()}});
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()},{threshold:.15});io.observe(cv);
+ ui();size();
+ players.push({draw});
+}
+document.querySelectorAll('.anim').forEach(el=>Player(el,SETS[el.dataset.set]));
+const re=()=>{pal();players.forEach(q=>q.draw())};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
+new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "表面分析",
+  "short_name": "表面分析",
+  "description": "SIMS、SEM、STM、AFM、FTIR 互動複習：動畫、模擬器、題庫、閃卡",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b4f8a",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
