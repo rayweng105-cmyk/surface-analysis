@@ -12,6 +12,7 @@
   `npx esbuild sync.src.js --bundle --format=esm --minify --target=es2020 --outfile=sync.bundle.js`
 - `sw.js` 負責離線快取。只改 `index.html` 不用動它；更換其他檔案時把 `VERSION` 加 1。
 - `fonts/noto-serif-tc-subset.woff2` 只包含目前頁面用到的字；新增內容若有新字，會以系統字型顯示。
+- App 圖示由 `icons/render.py` 算圖產生。
 - 本機預覽：`python3 -m http.server`，再開 http://localhost:8000/
 
 KaTeX 採 MIT 授權，Literata 與 Noto Serif TC 採 OFL 授權，授權檔放在各自資料夾。
