@@ -1,10 +1,12 @@
-// 離線快取。更換 fonts/、vendor/、icons/ 內的檔案時，把 VERSION 加 1。
-const VERSION = 1;
+// 離線快取。除了 index.html，更換其他檔案時，把 VERSION 加 1。
+const VERSION = 2;
 const PREFIX = 'surface-analysis-';
 const CACHE = PREFIX + 'v' + VERSION;
 const FILES = [
   './',
   'manifest.webmanifest',
+  'firebase-config.js',
+  'sync.bundle.js',
   'fonts/fonts.css',
   'fonts/literata-latin.woff2',
   'fonts/noto-serif-tc-subset.woff2',

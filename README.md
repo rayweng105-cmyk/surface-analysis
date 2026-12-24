@@ -4,8 +4,11 @@
 
 - 網站（開啟 GitHub Pages 後）：https://rayweng105-cmyk.github.io/surface-analysis/
 - 內容、題庫、動畫都在 `index.html`。
-- 作答紀錄存在瀏覽器的 localStorage（`sa-final-v1`），不會跨裝置同步。
-- `sw.js` 負責離線快取。只改 `index.html` 不用動它；更換字型、KaTeX 或圖示時把 `VERSION` 加 1。
+- 作答紀錄存在瀏覽器的 localStorage；登入後同步到 Firestore 的 `users/{uid}/apps/surface-analysis`，逐題以較新的為準合併。
+- 登入用「分離程序」App 的 Firebase 專案（`separation-study`），帳號共用。`firestore.rules` 同時包含兩個 App 的規則，貼到 Firebase 主控台 Firestore → 規則。
+- `sync.src.js` 是同步程式的原始碼，修改後重新打包（firebase@13.5.1）：
+  `npx esbuild sync.src.js --bundle --format=esm --minify --target=es2020 --outfile=sync.bundle.js`
+- `sw.js` 負責離線快取。只改 `index.html` 不用動它；更換其他檔案時把 `VERSION` 加 1。
 - `fonts/noto-serif-tc-subset.woff2` 只包含目前頁面用到的字；新增內容若有新字，會以系統字型顯示。
 - 本機預覽：`python3 -m http.server`，再開 http://localhost:8000/
 
