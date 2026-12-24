@@ -1,3 +1,5 @@
+<img src="icons/icon-192.png" width="96" alt="掃描探針停在表面原子上方">
+
 # 表面分析
 
 表面分析期末複習 App：SIMS、SEM、STM、AFM、FTIR 的動畫、模擬器、題庫與閃卡。純靜態網頁，可安裝到主畫面，開過一次後離線也能用。

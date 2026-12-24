@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b72"/></marker></defs>
-<rect width="512" height="512" fill="#0b4f8a"/>
-<g fill="#fff"><circle cx="106" cy="334" r="34"/><circle cx="181" cy="334" r="34"/><circle cx="331" cy="334" r="34"/><circle cx="406" cy="334" r="34"/></g>
-<g fill="#7fb4e2"><circle cx="106" cy="408" r="34"/><circle cx="181" cy="408" r="34"/><circle cx="256" cy="408" r="34"/><circle cx="331" cy="408" r="34"/><circle cx="406" cy="408" r="34"/></g>
-<path d="M128 112L222 274" stroke="#ff6b72" stroke-width="20" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M274 296L338 186" stroke="#fff" stroke-width="10" stroke-dasharray="4 20" stroke-linecap="round"/>
-<circle cx="360" cy="146" r="34" fill="#fff"/>
+<title>表面分析：掃描探針與表面原子</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5c9f"/><stop offset="1" stop-color="#062c50"/></linearGradient>
+<linearGradient id="tip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#e3ecf5"/><stop offset=".52" stop-color="#a9bfd4"/><stop offset="1" stop-color="#7f9bb6"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".95"/><stop offset=".35" stop-color="#ff8a6b" stop-opacity=".5"/><stop offset="1" stop-color="#ff6b72" stop-opacity="0"/></radialGradient>
+<radialGradient id="b1" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#8cc1ee"/><stop offset=".5" stop-color="#3f86c4"/><stop offset="1" stop-color="#1c5a94"/></radialGradient><radialGradient id="b2" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#b5dafa"/><stop offset=".5" stop-color="#5aa2de"/><stop offset="1" stop-color="#2468a6"/></radialGradient><radialGradient id="b3" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#dcefff"/><stop offset=".5" stop-color="#7dbbf0"/><stop offset="1" stop-color="#317cbd"/></radialGradient><radialGradient id="r" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ffb3b0"/><stop offset=".5" stop-color="#f0444e"/><stop offset="1" stop-color="#a80f1c"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="52" cy="326" r="52" fill="url(#b1)"/><circle cx="154" cy="326" r="52" fill="url(#b1)"/><circle cx="358" cy="326" r="52" fill="url(#b1)"/><circle cx="460" cy="326" r="52" fill="url(#b1)"/><circle cx="256" cy="326" r="52" fill="url(#r)"/><circle cx="-45" cy="400" r="62" fill="url(#b2)"/><circle cx="75.5" cy="400" r="62" fill="url(#b2)"/><circle cx="195.5" cy="400" r="62" fill="url(#b2)"/><circle cx="316.5" cy="400" r="62" fill="url(#b2)"/><circle cx="436.5" cy="400" r="62" fill="url(#b2)"/><circle cx="557" cy="400" r="62" fill="url(#b2)"/><circle cx="-24" cy="488" r="72" fill="url(#b3)"/><circle cx="116" cy="488" r="72" fill="url(#b3)"/><circle cx="256" cy="488" r="72" fill="url(#b3)"/><circle cx="396" cy="488" r="72" fill="url(#b3)"/><circle cx="536" cy="488" r="72" fill="url(#b3)"/>
+<circle cx="256" cy="256" r="92" fill="url(#glow)"/>
+<path d="M148 -10H364L272 226Q256 252 240 226Z" fill="url(#tip)"/>
 </svg>
