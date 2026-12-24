@@ -6,6 +6,7 @@
 
 - 網站（開啟 GitHub Pages 後）：https://rayweng105-cmyk.github.io/surface-analysis/
 - 內容、題庫、動畫都在 `index.html`。
+- 簡答題的選擇題版在 `index.html` 的 `SM`（每小題第一個選項是正解，出題時才打亂）；新增簡答題時也要加上。
 - 測驗的主題分類在 `index.html` 的 `TP`；新增題目或閃卡時要把 id 或名詞加進對應主題，才會被抽到並計入熟練度。
 - 重要考點在 `index.html` 的 `KP`：星等由相關題目的出處（年度期末、作業）自動算出；加入新的考古題後，把題目 id 加進對應考點即可。
 - 作答紀錄存在瀏覽器的 localStorage；登入後同步到 Firestore 的 `users/{uid}/apps/surface-analysis`，逐題以較新的為準合併。

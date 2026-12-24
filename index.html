@@ -436,7 +436,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 .tpT{max-width:900px;margin:0 0 22px}.tpT summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:600}
 .tpT .mtr{margin:0;min-width:70px}.tpT td{vertical-align:middle!important}
 .qset{background:var(--pan);border-radius:14px;padding:16px;max-width:900px}
-.qset .row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.qset .lab{font-size:14px;color:var(--mut);width:3.2em}
+.qset .row[hidden]{display:none!important}.qset .row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.qset .lab{font-size:14px;color:var(--mut);width:3.2em}
 #qzBox{max-width:900px;scroll-margin-top:70px}#qzBox .q{border-color:var(--blu)}
 #qzBox .op .katex-display{margin:.2em 0}
 #qzBox td button{white-space:nowrap}#qzBox td:nth-child(2){white-space:nowrap}
@@ -452,7 +452,8 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 <details class="tpT"><summary>各主題熟練度</summary><p class="note">熟練度 = 每題最近三次表現的平均，越近的比重越高，還沒練過的題目算 0。整個主題都練熟才會到 100%。</p><div class="scroll"><table class="t stack" id="qzT"></table></div></details>
 <div class="qset" id="qzSet">
 <div class="row"><span class="lab">範圍</span><span class="chips" id="qzS"></span></div>
-<div class="row"><span class="lab">題型</span><span class="chips" id="qzK"><button data-k="term" aria-pressed="true">名詞解釋</button><button data-k="mc" aria-pressed="true">選擇題</button><button data-k="sa" aria-pressed="true">申論題</button></span></div>
+<div class="row"><span class="lab">題型</span><span class="chips" id="qzK"><button data-k="term" aria-pressed="true">名詞解釋</button><button data-k="mc" aria-pressed="true">選擇題</button><button data-k="sa" aria-pressed="true">簡答題</button></span></div>
+<div class="row" id="qzMR"><span class="lab">簡答題</span><span class="chips" id="qzM"><button data-k="mc" aria-pressed="true">用選擇題作答</button><button data-k="self" aria-pressed="false">自己寫再對答案</button></span></div>
 <div class="row"><span class="lab">題數</span><span class="chips" id="qzN"><button data-k="5" aria-pressed="false">5 題</button><button data-k="10" aria-pressed="true">10 題</button><button data-k="20" aria-pressed="false">20 題</button></span></div>
 <div class="act"><button class="pri" id="qzGo">開始測驗</button><span class="note" id="qzMsg" role="status"></span></div>
 </div>
@@ -469,6 +470,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 .tag{background:var(--blu2);color:var(--blu);border-radius:6px;padding:2px 8px;font-weight:600}
 .res1{color:var(--blu);font-weight:600}.res0{color:var(--red);font-weight:600}
 .stem{margin:8px 0;font-size:16.5px}
+.part{border:0;margin:16px 0 0;padding:0;min-width:0}.part legend{font-weight:600;padding:0;margin:0 0 6px}
 .hint{font-size:14px;color:var(--mut);margin:0 0 6px}
 .opts{display:grid;gap:6px}
 .op{width:100%;text-align:start;justify-content:flex-start;align-items:flex-start;line-height:1.45}
@@ -485,7 +487,7 @@ tr.best td{background:var(--blu2)}tr.off td{color:var(--mut)}
 </style>
 <section class="band" id="bank"><div class="wrap">
 <div class="sec-h"><h2>題庫：作業與考古題</h2><span class="note" id="bankCount"></span></div>
-<p class="lead">選擇題送出後立即批改；申論題先自己想或寫在紙上，再看參考答案並自評。作答結果會自動儲存；在頁首登入，就能跨裝置保存。</p>
+<p class="lead">選擇題送出後立即批改；簡答題先自己想或寫在紙上，再看參考答案並自評（想用選擇題練簡答題，請到「測驗」）。作答結果會自動儲存；在頁首登入，就能跨裝置保存。</p>
 <div class="fbar">
 <div class="row"><span class="lab">主題</span><span class="chips" id="fT"></span></div>
 <div class="row"><span class="lab">來源</span><span class="chips" id="fS"></span></div>
@@ -1093,12 +1095,204 @@ $('#qzW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.dataset.tp)start(IT.filter(i=>i.tp===b.dataset.tp),TP[b.dataset.tp][1]);
  else window.saScene(TP[b.dataset.an][0],TP[b.dataset.an][2])});
 
+/* 簡答題的選擇題版：題目 id → [[小題, [正解, 其他選項…]], …]，出題時才打亂順序。內容以該題的參考答案為準 */
+const SM={
+'f25-1':[
+['(a) SIMS',['Secondary Ion Mass Spectrometry：一次離子濺射表面，依 m/z 分析放出的二次離子','Secondary Ion Mass Spectrometry：X-ray 照射表面，依動能分析放出的光電子','Scanning Ion Mass Spectrometry：離子束掃描表面，依能量分析散射回來的一次離子','Secondary Ion Mass Spectrometry：電子束激發表面，依波長分析放出的特徵 X-ray']],
+['(b) SEM',['Scanning Electron Microscopy：聚焦電子束掃描，SE 看形貌、BSE 看 Z 對比','Scanning Electron Microscopy：聚焦電子束掃描，SE 看 Z 對比、BSE 看形貌','Scanning Electron Microscopy：電子束穿透薄片樣品，由穿透電子得到晶格影像','Secondary Electron Microscopy：導電針尖掃描表面，由穿隧電子得到形貌']],
+['(c) STM',['Scanning Tunneling Microscopy：針尖與導電樣品相距數 Å、加偏壓，量測穿隧電流','Scanning Tunneling Microscopy：針尖與樣品直接接觸、加偏壓，量測歐姆電流','Scanning Transmission Microscopy：電子束穿過導電樣品，量測穿透電流','Scanning Tunneling Microscopy：針尖與絕緣樣品相距數 µm，量測原子間作用力']],
+['(d) AFM',['Atomic Force Microscopy：懸臂探針感受原子間作用力，用雷射與光二極體偵測','Atomic Force Microscopy：懸臂探針感受穿隧電流，所以樣品必須導電','Atomic Field Microscopy：針尖加強電場使原子游離，用質譜儀偵測','Atomic Force Microscopy：電子束對表面原子施力，用二次電子偵測器偵測']],
+['(e) FTIR',['Fourier Transform Infrared Spectroscopy：干涉圖經 FT 得光譜，可知官能基與吸附物種','Fourier Transform Infrared Spectroscopy：光柵分光後逐一掃描波長，可知元素種類與濃度','Fourier Transform Infrared Spectroscopy：干涉圖經 FT 得光譜，可知同位素與元素比例','Fast Transmission Infrared Spectroscopy：量測紅外光激發的電子躍遷，可知能隙大小']]],
+'h26-10-1':[
+['二次離子是怎麼產生的？',['keV 一次離子經 collision cascade 把動量傳給表面原子，濺射出的粒子有少部分帶電','keV 一次離子經 collision cascade 把動量傳給表面原子，濺射出的粒子幾乎全部帶電','X-ray 打出內層電子，留下帶正電的原子，再因靜電排斥離開表面','一次離子在表面彈性散射後反彈，被偵測到的就是反彈的一次離子']],
+['二次離子依什麼分離？能得到什麼資訊？',['依 m/z 分離，得到元素、同位素與分子碎片','依動能分離，得到元素與氧化態','依波長分離，得到官能基與化學鍵','依 m/z 分離，只能得到元素，看不到分子碎片']]],
+'h26-10-2':[
+['下列哪一項是 SIMS 勝過 XPS、AES 的優點？',['可測所有元素（含 H、He）與同位素，偵測極限達 ppm–ppb','不破壞樣品，而且能直接由峰的位移判斷元素的化學態','不需標準片就能準確定量，偵測極限約 1%','二次離子產率不受基質影響，各元素靈敏度相近']],
+['下列哪一項是 SIMS 的缺點？',['有質量干擾，且離子產率隨元素與基質變化大，定量要靠標準片','無法偵測 H 與 He，也分不出同位素，元素鑑定要靠 XPS','只能分析導體，絕緣體完全不能測','偵測極限只有百分之一左右，測不到摻雜元素']]],
+'h26-10-3':[
+['Static SIMS 的條件與用途是？',['一次離子電流很低（< 1 nA/cm²），移除不到最上層的 1%，看分子碎片','一次離子電流很高，表面一層層被挖掉，看縱深分佈','一次離子電流很低（< 1 nA/cm²），但會挖到 1–2 µm，看縱深分佈','一次離子電流很高，移除不到最上層的 1%，看微量元素']],
+['Dynamic SIMS 的條件與用途是？',['能量與電流高，持續剝蝕；可做元素定量與 depth profile，但分子資訊被破壞','能量與電流高，持續剝蝕；最適合保留完整的吸附分子結構','能量與電流低，表面一層保持完整；最適合分析聚合物與觸媒表面的吸附物','能量與電流低，持續剝蝕；偵測極限因此比 static 差']]],
+'h26-10-4':[
+['m/z = 32 是？',['CH₃OH⁺（分子離子）','CH₂OH⁺','CHO⁺','CH₃⁺']],
+['m/z = 31（通常最強）是？',['CH₂OH⁺／CH₃O⁺，失去一個 H','CH₃OH⁺，沒有失去任何原子','CH₂O⁺，失去兩個 H','CH₃⁺，失去 OH']],
+['m/z = 29 是？',['CHO⁺','CO⁺','CH₂O⁺','OH⁺']],
+['m/z = 15 是？',['CH₃⁺','OH⁺','O⁺','CH₂⁺']]],
+'h26-10-5':[
+['m/z = 52、56、58 依序對應？',['Cr、Fe、Ni','Mn、Fe、Co','Cr、Ni、Fe','Ti、Mn、Ni']],
+['為什麼 m/z = 58 主要判斷為 ⁵⁸Ni⁺ 而不是 ⁵⁸Fe⁺？',['⁵⁸Ni 是 Ni 最豐的同位素，⁵⁸Fe 只占 Fe 約 0.3%','Fe 沒有質量數 58 的同位素','Fe 在 SIMS 中只會形成負離子','⁵⁸Fe⁺ 都帶兩個電荷，所以只會出現在 m/z 29']]],
+'h26-11-2':[
+['(a) matrix 是 Si，SiP 的計算結果與判斷是？',['IP 項 0.89、EA 項 0.91，EA 略大，傾向 SiP⁻','IP 項 0.89、EA 項 0.75，IP 較大，傾向 SiP⁺','IP 項 1.20、EA 項 0.67，IP 較大，傾向 SiP⁺','IP 項 0.78、EA 項 2.14，EA 大很多，傾向 SiP⁻']],
+['(b) 建議用哪一種一次離子？',['Cs⁺','O₂⁺','Ar⁺','Ga⁺']],
+['(c) 它如何提高產率？',['植入表面使功函數下降，濺出的粒子較容易得到電子','植入表面使功函數上升，濺出的粒子較容易得到電子','植入表面使功函數下降，濺出的粒子較容易失去電子','植入表面形成 M–O 鍵，斷鍵時 O 把電子帶走']]],
+'h25-9-3':[
+['(a) Cr 在 Si matrix 中的計算結果與判斷是？',['8.15/6.77 = 1.20 > 0.67，傾向 Cr⁺','6.77/8.15 = 0.83 > 0.67，傾向 Cr⁻','8.15/6.77 = 1.20 > 0.67，傾向 Cr⁻','(8.15 + 6.77)/2 = 7.46 > 0.67，傾向 Cr⁺']],
+['(b) 建議的一次離子與原因是？',['O₂⁺：形成 M–O 鍵，濺射時 O 帶走電子留下 M⁺','O₂⁺：降低表面功函數，讓 M 容易得到電子','Cs⁺：降低表面功函數，讓 M 容易失去電子','Cs⁺：形成 M–Cs 鍵，濺射時 Cs 帶走電子留下 M⁺']]],
+'h25-9-2':[
+['標準片應該怎麼選？',['基質同為 TiO₂，且 Fe/Ti 已知的數個標準片','純 Fe 與純 Ti 金屬片各一片','基質為 SiO₂，且 Fe 濃度已知的標準片','不需要標準片，直接查元素的 IP 與 EA']],
+['RSF 怎麼求得？',['作 n(Fe)/n(Ti) 對 I(Fe)/I(Ti) 的檢量線，斜率就是 RSF','作 I(Fe)/I(Ti) 對濺射時間的曲線，穩定後的斜率就是 RSF','作 I(Fe) 對一次離子電流的曲線，截距就是 RSF','直接用 I(Fe)/I(Ti) 的強度比當作 RSF']],
+['標準片為什麼要和樣品有相同基質？',['基質會影響離子產率','相同基質才能避免電荷累積','相同基質才能得到相同的 m/z','不同基質會改變偵測器的電壓']]],
+'h26-11-3':[
+['1 Electron bombardment 對應？',['C-d：熱燈絲電子游離氣體，產生 Ar⁺','D-c：放電使氣體游離，產生 O₂⁺','B-a：電子轉移到熱金屬表面，產生 Cs⁺','A-b：強電場拉出液態金屬，產生 Ga⁺']],
+['2 Plasma ionization 對應？',['D-c：放電使氣體游離，產生 O₂⁺','C-d：熱燈絲電子游離氣體，產生 Ar⁺','D-b：放電使氣體游離，產生 Ga⁺','B-a：電子轉移到熱金屬表面，產生 Cs⁺']],
+['3 Surface ionization 對應？',['B-a：電子轉移到熱金屬表面，產生 Cs⁺','B-d：電子轉移到熱金屬表面，產生 Ar⁺','A-b：強電場拉出液態金屬，產生 Ga⁺','D-c：放電使氣體游離，產生 O₂⁺']],
+['4 Field ionization 對應？',['A-b：強電場拉出液態金屬，產生 Ga⁺','A-a：強電場拉出液態金屬，產生 Cs⁺','C-d：熱燈絲電子游離氣體，產生 Ar⁺','D-c：放電使氣體游離，產生 O₂⁺']]],
+'h26-11-5':[
+['應該怎麼調整 scan line？',['提高 offset、降低 slope','降低 offset、提高 slope','offset 與 slope 都提高','offset 與 slope 都降低']],
+['理由是？',['低質量區靠近穩定三角形頂點，窗口窄、解析高；高質量區遠離頂點，窗口寬、穿透率高','低質量區遠離穩定三角形頂點，窗口寬、解析高；高質量區靠近頂點，窗口窄、穿透率高','offset 主要影響高質量區，slope 主要影響低質量區','兩區都越過穩定三角形頂點，讓背景離子無法通過']]],
+'h26-12-2':[
+['動能較高的離子在 ion mirror 中會如何？',['更深入反射場、路徑較長，因此補償較快的速度','較早折返、路徑較短，因此更快抵達偵測器','被反射場完全擋下，只剩動能較低的離子抵達','被磁場偏轉到另一個偵測器分開計數']],
+['質量解析度為什麼提高？',['同質量離子幾乎同時抵達，Δt 變小','同質量離子抵達時間拉開，Δt 變大','離子總飛行距離變短，t 變小','離子的 m/z 被反射場改變，Δm 變大']]],
+'h26-12-5':[
+['(a) 兩支離子束怎麼分工？',['Sputter beam 大面積挖坑，analysis beam 只打坑底中央供分析','Sputter beam 只打坑底中央，analysis beam 大面積挖坑','O₂⁺ 與 Cs⁺ 同時打同一點，同時增強正、負離子','兩支束輪流打不同樣品，用來扣除背景']],
+['(b) 為什麼能改善 dynamic range？',['排除坑壁濺出的較淺層離子，背景下降','讓坑壁濺出的離子一起計數，訊號增加','讓坑壁變斜，坑底離子較容易離開','避免上一個樣品的殘留物再放出，背景下降']]],
+'h26-12-6':[
+['(a) 哪一種不需掃描參數就能取得全譜？為什麼？',['ToF：離子依 t = L√(m/2qV) 依序抵達，一次脈衝記錄全部質量','ToF：離子依半徑分開，同時落在不同位置的偵測器','Quadrupole：固定 U 與 V 時，所有 m/z 都能穩定通過','Magnetic sector：固定 B 時，所有 m/z 都走相同半徑']],
+['(b) 哪一種需要脈衝離子束？為什麼？',['ToF：量飛行時間需要明確的起點 t₀','ToF：連續束會使飛行管內的磁場不穩定','Quadrupole：RF 電場只在脈衝期間作用','Magnetic sector：磁場必須與脈衝同步切換']]],
+'L-mz':[
+['(a) 802 amu，+1 與 (b) 1000 amu，+2 的 m/z 分別是？',['802、500','802、1000','802、2000','401、500']],
+['(c) CH₃⁺、(d) O₂⁻、(e) O₂²⁻ 的 m/z 依序是？',['15、32、16','15、16、32','15、32、64','14、32、16']],
+['(f) TiO⁺ 與 TiO₂⁺（Ti = 48）的 m/z 分別是？',['64、80','64、40','48、64','80、96']]],
+'L-mono':[
+['Static conditions 的意思是？',['分析期間表面那一層保持完整，移除不到最上層的 1%','分析期間濺射速率固定，坑底持續下降','分析期間樣品固定不動，不旋轉也不傾斜','分析期間植入的 O 濃度達到平衡，訊號穩定']],
+['Iₚ = 10⁻⁹ 與 10⁻⁷ A/cm² 時，tₘ 約為？',['1.6×10⁵ s 與 1600 s','1600 s 與 1.6×10⁵ s','1.6×10⁵ s 與 1.6×10⁷ s','10²⁴ s 與 10²² s']],
+['為什麼 static SIMS 要用低電流？',['表面壽命夠長，能在表面被破壞前量到完整的分子碎片','表面壽命夠短，能快速看到深層的摻雜元素','電流越低，每個離子的 sputter yield 越高','電流越低，二次離子的質量解析度越高']]],
+'L-sputmech':[
+['Knock-on 機制是？',['點粒子間的彈性碰撞，一次離子能量高時適用，對應 dynamic SIMS','點粒子間的彈性碰撞，只在能量極低時適用，對應 static SIMS','與電子激發有關，低能量時重要，常見於 static SIMS','分子振動被激發，對放出有機物的分子離子很重要']],
+['Electronic sputtering 是？',['與電子激發有關，在低能量時變重要，常見於 static SIMS','與電子激發有關，只在高能量時出現，常見於 dynamic SIMS','點粒子間的彈性碰撞，與電子無關','電子束加熱表面，使原子蒸發']],
+['C₂H₃／Pt(111) 被 500 eV Ar⁺ 撞擊，濺出物種來自哪三種過程？',['整塊脫附、單分子解離與重排、分子之間反應','整塊脫附、X-ray 游離、Auger 衰變','熱蒸發、單分子解離與重排、離子佈植','只有整塊脫附，濺出的都是完整的 C₂H₃']]],
+'L-ionmodel':[
+['Nascent ion-molecule model 認為二次離子在哪裡形成？',['中性分子或叢集離開表面一段距離後，非絕熱解離產生','在表面上形成，離開時不會被中和','在脫附過程中，由快速離子-分子反應產生','在質量分析器內，與惰性氣體碰撞產生']],
+['Desorption ionization model 認為離子化在哪裡發生？',['在脫附過程中：先形成母離子，再於真空中解離成碎片離子','在脫附之前：樣品內部先解離，再擴散到表面','在脫附之後：中性叢集離開一段距離才解離成離子','在偵測器表面：中性碎片撞擊後才帶電']]],
+'L-int':[
+['二次離子強度公式中，各項的意義正確的是？',['yₘ 為 sputter yield、α⁺ 為離子化機率、η 為分析器穿透率','yₘ 為離子化機率、α⁺ 為 sputter yield、η 為表面濃度','yₘ 為表面濃度、α⁺ 為分析器穿透率、η 為 sputter yield','yₘ 為 sputter yield、α⁺ 為表面濃度、η 為離子化機率']],
+['典型的 sputter yield 與離子化機率是？',['5–15；10⁻⁶–10⁻²','10⁻⁶–10⁻²；5–15','5–15；0.5–1.0','100–1000；10⁻²–10⁻¹']],
+['Iₚ、θₘ、η 分別屬於哪一部分？',['離子源、樣品、分析器','樣品、離子源、分析器','離子源、分析器、樣品','分析器、樣品、離子源']]],
+'L-yield':[
+['(a) 一次離子質量對 Al 的 sputter yield 有何影響？',['越重越高：He⁺ < Ar⁺ < Xe⁺','越輕越高：Xe⁺ < Ar⁺ < He⁺','沒有影響，只看一次離子的電荷','Ar⁺ 最高，He⁺ 與 Xe⁺ 都較低']],
+['(b) 一次離子能量的影響是？',['keV 範圍內隨能量增加，能量太高時趨於飽和甚至下降','keV 範圍內隨能量減少，能量太高時才開始增加','不論能量多高都呈正比增加，不會飽和','與能量無關，只由樣品的元素決定']],
+['(c) 還有哪些因素會影響？',['元素的質量與結合能、樣品的結晶性與表面形貌','偵測器電壓、質量分析器的種類與真空度','分析器穿透率與質量解析度','二次離子的 m/z 與飛行距離']]],
+'L-ipphi':[
+['形成正離子時，表面需要提供多少能量？什麼元素容易？',['IP − φ；IP 越小越容易','IP − φ；IP 越大越容易','φ − EA；EA 越小越容易','IP + φ；IP 越小越容易']],
+['形成負離子時，表面需要提供多少能量？什麼元素容易？',['φ − EA；EA 越大越容易','φ − EA；EA 越小越容易','IP − φ；IP 越小越容易','φ + EA；EA 越大越容易']],
+['O₂⁺ 與 Cs⁺ 對功函數與離子的影響是？',['O₂⁺ 提高 φ 有利正離子；Cs⁺ 降低 φ 有利負離子','O₂⁺ 降低 φ 有利正離子；Cs⁺ 提高 φ 有利負離子','O₂⁺ 提高 φ 有利負離子；Cs⁺ 降低 φ 有利正離子','兩者都降低 φ，因此正、負離子都增加']]],
+'L-ebomb':[
+['為什麼用惰性氣體（Ar、Xe）？',['避免高溫的 W 燈絲被氧化','降低 W 燈絲的功函數','與樣品反應以提高正離子產率','讓離子束聚焦到約 20 nm']],
+['Static SIMS 為什麼常把離子束散焦？',['降低單位面積的通量，延長 monolayer lifetime','提高單位面積的通量，加快挖坑並達到穩態','縮小分析面積，提高橫向解析度','增加離子能量，提高 sputter yield']],
+['分析聚合物為什麼偏好 Ar⁺／Xe⁺？',['不與樣品起化學反應，可得到強的分子碎片訊號','會與樣品形成 M–O 鍵，可得到強的金屬訊號','會降低功函數，可得到強的負離子訊號','質量很輕、幾乎不濺射，可保持樣品不被碰撞']]],
+'L-ana':[
+['哪一種分析器的質量解析度最高？',['Magnetic sector，約 10⁴','Quadrupole，約 10⁴','ToF，約 10²','Quadrupole，約 10²–10³']],
+['哪一種的穿透率與相對靈敏度最高？',['ToF','Magnetic sector','Quadrupole','三種差不多']],
+['三種的偵測方式是？',['ToF 是 parallel，另外兩種是 sequential','ToF 是 sequential，另外兩種是 parallel','Magnetic sector 是 parallel，另外兩種是 sequential','三種都是 parallel']]],
+'L-spec':[
+['Molecular（parent）ion 與 base peak 分別是？',['分子失去一個電子形成的離子；譜中最強的峰','譜中最強的峰；分子失去一個電子形成的離子','分子失去一個電子形成的離子；譜中 m/z 最小的峰','分子得到一個質子的離子；背景雜訊的平均值']],
+['質量差 15、29、43 依序代表失去什麼？',['CH₃、CH₂CH₃、CH₂CH₂CH₃','CH₃、CH₂CH₂CH₃、CH₂CH₃','OH、CH₂CH₃、CO₂','NH₂、CO、CH₂CH₂CH₃']],
+['同分異構物可以用 static SIMS 區分嗎？',['可以，碎片的種類與相對強度不同','可以，分子離子的 m/z 不同','不行，分子式相同，質譜就完全相同','不行，static SIMS 只能測到單一元素']]],
+'L-copoly':[
+['應該選哪些碎片離子？',['PMMA 用 m/z 31（OCH₃），PEMA 用 m/z 45（OC₂H₅）','PMMA 用 m/z 45（OC₂H₅），PEMA 用 m/z 31（OCH₃）','兩者都用 m/z 12（C），因為訊號最強','兩者都用 m/z 1（H），因為含量最多']],
+['如何得到組成？',['用已知組成的標準品作 I₄₅/I₃₁ 對組成的檢量線','直接把 I₄₅/I₃₁ 當成單體的莫耳比','由 m/z 45 出現的濺射時間換算組成','比較兩種單體的 IP 與 EA，算出組成']]],
+'L-dynmode':[
+['Point analysis 的重點與適合的一次離子是？',['重點是靈敏度，用 O 或 Cs','重點是橫向解析度，用 O 或 Cs','重點是靈敏度，用 Ga⁺','重點是保持單層完整，用 Ar⁺']],
+['Mapping 的重點與適合的一次離子是？',['重點是橫向解析度，用 Ga⁺，常搭配 O flooding','重點是橫向解析度，用散焦的 Ar⁺，常搭配 Cs flooding','重點是深度解析度，用 O 或 Cs，搭配 dual ion system','重點是靈敏度，用電子束，常搭配 O flooding']],
+['Point analysis 與 mapping 哪個偵測極限較低？為什麼？',['Point analysis：分析區域大、時間長，可濺出很多原子','Point analysis：光點較小，背景訊號較少','Mapping：每個像素很小，雜訊較少','Mapping：Ga⁺ 亮度高，每個像素濺出的原子最多']]],
+'L-mapdl':[
+['每個像素至少要濺出多少個該元素原子？',['10⁵','10⁴','10³','10⁻³']],
+['由此可知，像素縮小時偵測極限會如何？',['變差，能取樣的原子變少','變好，光點更集中','不變，只和離子化機率有關','變好，穿透率跟著提高']]],
+'L-steady':[
+['Steady-state sputtering 是指？',['植入的一次離子濃度達到平衡，訊號穩定','移除不到最上層的 1%，表面保持完整','一次離子電流為零時，剩下的背景訊號穩定','表面污染物剛被移除，訊號達到最高點']],
+['為什麼 Ta₂O₅ 的 section I 不能用來算化學計量比？',['正在移除污染物，且 O 相對於 Ta 被優先濺射，組成還沒穩定','正在移除污染物，且 Ta 相對於 O 被優先濺射，組成還沒穩定','訊號已達平衡，但偵測器已經飽和','坑壁訊號太強，只能用 section I 以外的邊緣區']]],
+'L-depthres':[
+['下列哪一組都是影響深度解析度的因素？',['儀器效應、表面形貌與結晶性、ion mixing','偵測器電壓、質量解析度、同位素的天然豐度','只有一次離子的能量，和樣品本身無關','樣品的功函數、IP 與 EA']],
+['下列哪一種做法可以改善深度解析度？',['降低一次離子的能量與電流，分析時旋轉樣品','提高一次離子的能量與電流，加快分析','提高一次離子能量，並保持樣品固定不動','擴大分析區域，把坑壁的訊號一起收進來']]],
+'L-sxa':[
+['SIMS、XPS、AES 的入射源與偵測粒子，正確的是？',['SIMS：離子／二次離子；XPS：X-ray／光電子；AES：電子／Auger 電子','SIMS：離子／二次離子；XPS：電子／光電子；AES：X-ray／特徵 X-ray','SIMS：電子／二次離子；XPS：X-ray／Auger 電子；AES：離子／光電子','SIMS：X-ray／二次電子；XPS：X-ray／光電子；AES：電子／背向散射電子']],
+['元素範圍與化學態的比較，正確的是？',['SIMS 可測全部元素但看不出化學態；XPS、AES 測不到 H、He','SIMS 測不到 H、He 但可看化學態；XPS、AES 可測全部元素','三者都可測全部元素，只有 AES 看不出化學態','三者都測不到 H、He，只有 SIMS 可看化學態']],
+['橫向解析度與定量能力，正確的是？',['AES 橫向解析度最好（< 15 nm）；SIMS 可達 ppm','XPS 橫向解析度最好（< 15 nm）；SIMS 可達 ppm','AES 橫向解析度最好（< 15 nm）；XPS 可達 ppm','SIMS 橫向解析度最差（> 2 µm）；三者都約為 %']]],
+'f25-2':[
+['(a) matrix 取 Ti、impurity 取 P，結果與判斷是？',['6.82/10.49 = 0.65 < 0.75，偏向 P⁻','10.49/6.82 = 1.54 > 0.75，偏向 P⁺','6.82/10.49 = 0.65 < 0.75，偏向 P⁺','13.62/10.49 = 1.30 > 0.75，偏向 P⁺']],
+['(b) 用哪一種一次離子？',['Cs⁺，降低功函數，增強負離子','O₂⁺，提高功函數，增強負離子','Cs⁺，提高功函數，增強正離子','Ga⁺，亮度最高，增強負離子']],
+['(c) 用 static 還是 dynamic SIMS？',['Dynamic：可達穩態、偵測極限低，適合定量摻雜','Dynamic：表面保持完整，適合看分子碎片','Static：電流低，搭配 RSF 最適合定量摻雜','Static：可達穩態並做 depth profile']],
+['(d) RSF 怎麼取得？',['用已知劑量的 P 離子佈植 TiO₂ 標準片，做 depth profile 並量坑深','用已知劑量的 P 離子佈植 Si 標準片，做 depth profile 並量坑深','只量未知樣品的 I(P)/I(Ti)，強度比就是 RSF','由 Ti 與 P 的 IP、EA 代入公式計算']],
+['(e) 用哪一種 tandem MS 掃描？',['Precursor-ion scan：MS1 掃描，MS2 固定在 P 的特徵碎片','Precursor-ion scan：MS1 固定一個母離子，MS2 掃描碎片','Product-ion scan：MS1 掃描，MS2 固定在 P 的特徵碎片','Product-ion scan：MS1 固定一個母離子，MS2 掃描碎片']]],
+'x22-2':[
+['(a) B 在 Si matrix 中的計算結果與判斷是？',['8.15/8.30 = 0.98 > 0.28，形成 B⁺','8.15/8.30 = 0.98 < 1.39，形成 B⁻','(8.15 + 8.30)/2 = 8.23 > 0.28，形成 B⁺','8.30/8.15 = 1.02 > 0.28，形成 B⁻']],
+['(b) 適合的離子源是？',['O₂⁺（duoplasmatron）','Cs⁺（surface ionization）','Ga⁺（LMIG）','Ar⁺（electron bombardment）']],
+['(c) RSF 怎麼取得？',['用已知劑量的 B 離子佈植 Si 標準片做 depth profile，量坑深','用已知劑量的 B 離子佈植 TiO₂ 標準片做 depth profile，量坑深','直接用 I(B)/I(Si) 當作 RSF','用 IP 比值乘上 EA 得到 RSF']],
+['(d) 用 static 還是 dynamic SIMS？',['Dynamic，需要縱深分佈與定量','Dynamic，需要保留分子碎片','Static，需要縱深分佈與定量','Static，摻雜元素只在最表層']]],
+'x22-3':[
+['(a) Dual-beam mode 的原理與優點是？',['一支束挖坑，另一支只分析坑底中央，避免 crater edge effect','O₂⁺ 和 Cs⁺ 同時打同一處，讓正、負離子的產率一起增強','一支束挖坑，另一支分析坑壁，得到較淺層的訊號','一支離子束加一支電子束，用來中和樣品電荷']],
+['(b) 化學成像建議用哪一種離子束？',['Ga⁺（LMIG）：亮度高，可聚焦到約 20 nm','Cs⁺（surface ionization）：可降低功函數，光點最小','Ar⁺（electron bombardment）：束徑約 50 µm，視野大','O₂⁺（duoplasmatron）：可提高功函數，光點最小']],
+['(c) 要提高 Ti⁴⁺ 的靈敏度，建議哪一種 tandem MS 模式？',['Precursor ion scan','Product ion scan','不做碰撞解離的全譜掃描','只用 MS1，關閉 MS2']]],
+'h25-11-1':[
+['(a) 光學顯微鏡的最小可解析距離是？',['269 nm','440 nm','337 nm','0.47 nm']],
+['(b) 25 kV 時的電子波長（未做相對論修正）是？',['0.00775 nm','0.0388 nm','0.245 nm','0.0000490 nm']],
+['(b) 電子顯微鏡的最小可觀察尺寸是？',['0.47 nm','0.0047 nm','4.7 nm','269 nm']]],
+'h25-11-2':[
+['SEM 如何形成影像？',['聚焦電子束逐點掃描，偵測器訊號與掃描位置同步組成影像','平行電子束照射整個區域，穿透電子經透鏡直接放大成像','針尖逐點掃描，回饋迴路的 Z 電壓組成影像','聚焦離子束逐點掃描，依 m/z 組成影像']],
+['SE 與 BSE 的特性是？',['SE < 50 eV、來自淺表面；BSE 接近入射能量、產率隨 Z 增加','SE 接近入射能量、產率隨 Z 增加；BSE < 50 eV、來自淺表面','兩者都 < 50 eV；SE 看成分，BSE 看形貌','兩者都接近入射能量；SE 來自深處，BSE 來自淺表面']]],
+'f25-4':[
+['EDS 的訊號怎麼產生？',['打出內層電子後，外層電子填補空位，放出特徵 X-ray','打出內層電子後，外層電子填補空位，偵測 Auger 電子','入射電子彈性散射後離開表面，偵測其能量','X-ray 打出內層電子，偵測光電子的動能']],
+['EDS 可以得到什麼資訊？',['元素種類、含量與元素分佈（mapping）','元素的氧化態、鍵結與官能基','同位素比例與分子碎片','原子級形貌與表面作用力']],
+['EDS 的取樣深度與限制是？',['約 1 µm，看不出化學態','約 1 µm，可分辨化學態','< 10 nm，看不出化學態','< 1 nm，只看最表面一層']]],
+'x22-5':[
+['(a) Cold field emission 的原理是？',['強電場使能障變窄，室溫下電子由 Fermi level 穿隧射出','強電場使能障變寬，室溫下電子由 Fermi level 穿隧射出','加熱到約 2700 K，電子以熱能越過能障','ZrO 降低功函數，加熱後電子熱游離越過能障']],
+['(a) Schottky field emission 的原理與特點是？',['ZrO/W 加熱並加電場，能障降低後電子熱游離越過，電流穩定','ZrO/W 在室溫加電場，電子只靠穿隧射出，電流最不穩定','純 W 加熱到約 2700 K，不加電場，亮度最高','LaB₆ 在室溫受離子撞擊放出電子，能量分散最小']],
+['(b) 提高加速電壓為什麼改善解析度？',['波長變短、色像差變小、亮度提高，探針更細','波長變長、色像差變小、亮度降低，探針更細','作用體積變小，訊號只來自最表面','電子較難穿入樣品，charging 完全消失']],
+['(c) EDX 與 XPS 的結果為什麼不同？',['EDX 取樣約 1 µm，接近塊材組成；XPS < 10 nm，是表面組成','EDX 取樣 < 10 nm，是表面組成；XPS 約 1 µm，接近塊材組成','兩者取樣深度相同，但 XPS 測不到金屬','EDX 可看化學態；XPS 只能看元素種類']]],
+'x24-8':[
+['(a) SE 為什麼比 BSE 適合看形貌？',['能量低，只從淺表面逃出，且產率隨傾斜角改變','能量低，只從淺表面逃出，且產率隨 Z 明顯增加','能量高，從很深處逃出，能反映整體形狀','能量高，直線飛向偵測器，不受表面角度影響']],
+['(b) Charging effect 是什麼？',['不導電樣品累積負電，偏折電子束，造成亮區、條紋、漂移','導電樣品累積正電，使 X-ray 峰位移動','樣品被電子束加熱熔化，造成影像模糊','偵測器累積電荷，使整張影像變黑']],
+['(b) 怎麼降低 charging？',['鍍 Au／Pt／C 並接地、降低加速電壓、用低真空','鍍 SiO₂ 絕緣層、降低加速電壓、用低真空','鍍 Au／Pt／C 並接地、提高束流、延長掃描時間','移除接地、提高加速電壓、用超高真空']]],
+'h26-13-1':[
+['SPM 的共同成像原理是？',['探針逐點掃描，量測隨距離急遽變化的交互作用','探針逐點掃描，量測樣品放出的特徵 X-ray','電子束逐點掃描，量測二次電子的數量','整面照光，量測反射光的干涉條紋']],
+['回饋迴路的作用是？',['調整 z 使訊號維持定值，把 z 記錄成形貌','固定 z 不動，讓訊號自由變化以避免碰撞','調整偏壓使針尖溫度固定，把溫度記錄成影像','調整掃描速度使影像大小固定']],
+['探針為什麼能達到 sub-Å 的位移精度？',['壓電掃描器的逆壓電效應：施加電壓產生形變','壓電掃描器的正壓電效應：施加應力產生電壓','步進馬達的齒輪減速','電磁透鏡的磁場微調']]],
+'h26-13-2':[
+['解析度由高到低的排序是？',['STM > AFM contact > AFM non-contact','AFM contact > STM > AFM non-contact','STM > AFM non-contact > AFM contact','AFM non-contact > AFM contact > STM']],
+['STM 解析度最高的原因是？',['穿隧電流隨距離指數變化，訊號幾乎只來自針尖最前端的原子','穿隧電流隨距離線性變化，訊號平均來自整個針尖','針尖壓在樣品上，與表面原子直接接觸','電子波長比 AFM 的雷射波長短']],
+['Non-contact 解析度較低的原因是？',['針尖離表面較遠，弱吸引力作用範圍長，訊號被平均','針尖離表面太近，排斥力太強，針尖被磨平','樣品必須導電，絕緣區沒有訊號','懸臂不振盪，偵測不到作用力']]],
+'f25-6':[
+['解析度由高到低的排序是？',['STM > AFM contact > AFM non-contact > SEM','SEM > STM > AFM contact > AFM non-contact','STM > SEM > AFM contact > AFM non-contact','STM > AFM non-contact > AFM contact > SEM']],
+['SEM 的解析度受什麼限制？',['電子探針尺寸、像差與作用體積','可見光的繞射極限，約 270 nm','針尖的曲率半徑與磨損','樣品與針尖之間的吸引力']]],
+'x22-4':[
+['(a) 應該用哪一種模式？為什麼？',['Non-contact：df 是共振頻率偏移，而且不會推走分子','Non-contact：df 是懸臂的靜態偏折，而且訊號最強','Contact：df 是共振頻率偏移，而且解析度最高','Contact：排斥力能把分子固定在基板上']],
+['(b) 這個模式怎麼取得影像？',['懸臂在共振頻率附近小振幅振盪，力梯度使頻率偏移，以 Δf 成像','懸臂不振盪、針尖輕壓在表面上，由回饋維持固定偏折量成像','懸臂大振幅振盪並週期性敲擊表面，以振幅變化成像','針尖加偏壓後靠近金屬基板，以穿隧電流成像']]],
+'x24-5':[
+['SPM 掃描器用的是哪一種壓電效應？',['逆壓電：施加電壓，晶體形變','逆壓電：施加應力，晶體產生電壓','正壓電：施加電壓，晶體形變','正壓電：晶體受熱，產生電壓']],
+['PZT tube scanner 怎麼控制方向？',['外側四象限電極使管子彎曲做 XY，內電極使整根伸縮做 Z','外側四象限電極使整根伸縮做 Z，內電極使管子彎曲做 XY','外側電極加熱管子做 XY，內電極冷卻管子做 Z','XY 靠磁場移動樣品台，Z 靠重力下降']],
+['三種模式的比較，正確的是？',['Contact 為排斥力、易損傷；non-contact 為吸引力；tapping 量振幅、適合軟樣品','Contact 為吸引力、不損傷；non-contact 為排斥力；tapping 量電流、適合金屬','Contact 為排斥力、易損傷；non-contact 為吸引力、解析度最高；tapping 只能測硬樣品','三種都是排斥力，只差在掃描速度不同']],
+['AFM 的偵測系統必須寫出哪些部分？',['雷射、光二極體與回饋迴路','偏壓、穿隧電流與回饋迴路','電子槍、電磁透鏡與 SE 偵測器','干涉儀、移動鏡與 IR 偵測器']]],
+'h25-13-2':[
+['判斷 IR inactive 的原則是？',['振動時偶極矩不改變','振動時極化率不改變','分子的總電荷為零','鍵能太強，紅外光無法激發']],
+['下列哪一個 π 鍵的伸縮是 IR inactive？',['H₂C=CH₂ 的 C=C','(CH₃)₂C=O 的 C=O','CH₃–C≡C–H 的 C≡C','CH₃–C≡N 的 C≡N']]],
+'h25-13-4':[
+['(a) Transmission mode',['IR 直接穿過樣品，量 I/I₀，常用 KBr 錠片稀釋','IR 照到粉末，收集向各方向散射的光，用 Kubelka–Munk 處理','IR 在晶體內全反射，evanescent wave 被樣品吸收','IR 直接穿過樣品，量 I/I₀，常用玻璃片稀釋']],
+['(b) Diffuse reflectance mode',['IR 照到粉末，收集向各方向散射的光，用 Kubelka–Munk 處理','IR 照到粉末，收集鏡面反射的光，用 Bragg 定律處理','IR 直接穿過透明錠片，用 Beer–Lambert 定律處理','IR 在晶體內全反射，evanescent wave 被樣品吸收']],
+['(c) ATR mode',['IR 以大於臨界角在高折射率晶體內全反射，evanescent wave 被樣品吸收','IR 以小於臨界角在高折射率晶體內折射，穿過整個樣品後偵測','IR 以大於臨界角在低折射率晶體內全反射，evanescent wave 被樣品吸收','IR 照到粗糙表面，用橢球鏡收集散射光']]],
+'f25-8':[
+['(a) 這五種 C=O 的波數相近嗎？為什麼？',['不相同，取代基的誘導與共振效應改變 C=O 鍵強','不相同，因為 C 與 O 的原子質量在各分子中不同','相同，因為都是 C=O，μ 與 k 都一樣','相同，因為酮的 C=O 沒有偶極，只能用其他四種比較']],
+['(a) 波數由高到低的正確趨勢是？',['酯 > 醛 > 酮 > 醯胺','醯胺 > 酮 > 醛 > 酯','酮 > 酯 > 醯胺 > 醛','醛 > 醯胺 > 酯 > 酮']],
+['(b) 哪一個光譜特徵最能說明伸縮振動對鍵強度較敏感？',['Peak position：k 改變會直接移動伸縮峰位','Peak position：偶極矩改變會直接移動伸縮峰位','Intensity：k 改變會直接增加伸縮峰的強度','Width：鍵越強，伸縮峰就越寬']]],
+'f25-9a':[
+['IR 光如何與 ATR 晶體作用？',['由高折射率晶體射向低折射率樣品，入射角大於臨界角，發生全內反射','由低折射率晶體射向高折射率樣品，入射角大於臨界角，發生全內反射','由高折射率晶體射向低折射率樣品，入射角小於臨界角，全部折射進樣品','在晶體內被完全吸收後，再以螢光放出']],
+['IR 光如何與樣品作用？',['Evanescent wave 伸入約 0.5–5 µm，被樣品吸收使反射光衰減','Evanescent wave 伸入約 0.5–5 nm，激發出光電子','IR 光穿透整個樣品，由另一側的偵測器接收','IR 光在樣品表面散射，散射光頻率發生改變']],
+['哪一種改變會讓穿透深度 dₚ 變大？',['波長變長（低波數）','晶體折射率 n₁ 變大','入射角 θ 變大','樣品濃度變高']]],
+'x22-7c':[
+['(a) ATR 為什麼適合表面分析？',['Evanescent wave 隨深度指數衰減，只探測接觸面約 0.5–5 µm','Evanescent wave 隨深度指數增強，主要探測樣品內部','IR 光穿透整個樣品，再扣除內部訊號','ATR 在超高真空下進行，只探測最上層一個原子層']],
+['(c) NH₃ 吸附在 ZrO₂ 上，N–H 伸縮振動如何改變？',['Red shift：N 的電子密度被 Zr⁴⁺ 拉走，N–H 鍵變弱','Red shift：N 的電子密度被 Zr⁴⁺ 拉走，N–H 鍵變強','Blue shift：Zr⁴⁺ 提供電子給 N，N–H 鍵變強','不變：配位只發生在 N 上，不影響 N–H 鍵']]],
+'x24-9':[
+['(a) 為什麼用 KBr？',['在中紅外區沒有吸收，加壓可成透明錠片並稀釋樣品','在中紅外區有強吸收，可當作內標準校正波數','不吸水也不需乾燥，可長期存放在空氣中','會與樣品反應形成鍵結，增強吸收峰']],
+['(b) Stretching 與 bending 的差別是？',['Stretching 改變鍵長、波數較高；bending 改變鍵角、波數較低','Stretching 改變鍵角、波數較高；bending 改變鍵長、波數較低','Stretching 改變鍵長、波數較低；bending 改變鍵角、波數較高','Stretching 包含 rocking 與 wagging；bending 包含對稱與不對稱伸縮']]]};
+
 /* 出題 */
 let qzS='weak',qzN=10,kinds={term:1,mc:1,sa:1},qz=null;
 $('#qzS').innerHTML=[['weak','弱點優先'],['key','重要考點'],...Object.entries(TOP)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='weak'}">${v}</button>`).join('');
 $('#qzS').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qzS=b.dataset.k;press('#qzS',qzS)}});
 $('#qzN').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qzN=+b.dataset.k;press('#qzN',b.dataset.k)}});
-$('#qzK').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kinds[b.dataset.k]^=1;b.setAttribute('aria-pressed',!!kinds[b.dataset.k])}});
+$('#qzK').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kinds[b.dataset.k]^=1;b.setAttribute('aria-pressed',!!kinds[b.dataset.k]);$('#qzMR').hidden=!kinds.sa}});
+/* 簡答題的作答方式只記在這台裝置 */
+const MK='sa-final-v1-short';let short='mc';try{if(localStorage.getItem(MK)==='self')short='self'}catch(e){}
+press('#qzM',short);
+$('#qzM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;short=b.dataset.k;press('#qzM',short);try{localStorage.setItem(MK,short)}catch(e){}});
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* 加權抽題：答錯的最優先，再來是沒練過、弱主題、很久沒練的；弱點優先時，星等高的考點再加權 */
 function pick(pool,n,weak){
@@ -1113,26 +1307,37 @@ function mkTerm(i){
  const c=i.c,ok=f=>f!==c&&!TWIN.some(t=>t.includes(f[1])&&t.includes(c[1])),same=shuf(IT.filter(x=>x.k==='term'&&x.tp===i.tp&&ok(x.c)).map(x=>x.c)),unit=shuf(F.filter(f=>f[0]===c[0]&&ok(f)));
  const opts=shuf([c,...[...new Set([...same,...unit])].slice(0,3)]),rev=!leaks(c)&&Math.random()<.5;
  return{q:rev?`下面的敘述是哪個名詞？<br>${c[2]}`:`「<b>${c[1]}</b>」的正確說明是哪一個？`,o:opts.map(f=>rev?f[1]:f[2]),a:[opts.indexOf(c)],x:`<b>${c[1]}</b>：${c[2]}`,single:1}}
+/* 簡答題改成選擇題：每小題四選一，選項順序每次重排 */
+const mkShort=q=>({...q,parts:SM[q.id].map(([t,o])=>{const l=shuf(o);return{t,o:l,a:l.indexOf(o[0])}})});
+const make=(i,mc)=>i.k==='term'?mkTerm(i):i.k==='sa'&&mc?mkShort(i.q):i.q;
 function start(pool,name){
  pool=pool.filter(i=>kinds[i.k]);
  if(!pool.length){$('#qzMsg').textContent='這個範圍沒有所選題型的題目，請多選一種題型。';$('#qzSet').scrollIntoView({block:'center'});return}
  $('#qzMsg').textContent='';
- qz={name,i:0,r:[],l:pick(pool,qzN,name==='弱點優先').map(i=>({it:i,d:i.k==='term'?mkTerm(i):i.q}))};
+ qz={name,i:0,r:[],l:pick(pool,qzN,name==='弱點優先').map(i=>({it:i,d:make(i,short==='mc')}))};
  $('#qzSet').hidden=true;$('#qzBox').hidden=false;show()}
 $('#qzGo').addEventListener('click',()=>start(IT.filter(i=>qzS==='weak'||qzS==='all'||(qzS==='key'?KL[i.id]>1:i.u===qzS)),{weak:'弱點優先',key:'重要考點'}[qzS]||TOP[qzS]));
 function show(){
- const {it,d}=qz.l[qz.i],b=$('#qzBox'),mc=!!d.o&&it.k!=='sa';
+ const {it,d}=qz.l[qz.i],b=$('#qzBox'),mc=!!d.parts||it.k!=='sa',op=(o,i)=>`<button class="op" data-i="${i}" aria-pressed="false"><span class="let">${'abcdefgh'[i]}</span><span>${o}</span></button>`;
  b.innerHTML=`<article class="q"><div class="qh"><span class="tag">第 ${qz.i+1} / ${qz.l.length} 題</span>${star(KL[it.id])}<span>${it.k==='term'?'名詞解釋':d.s}</span><span>${TP[it.tp][1]}</span></div><div class="mtr"><i style="width:${qz.i/qz.l.length*100}%"></i></div><div class="stem">${d.q}</div>
- ${mc?`<p class="hint">${d.single?'單選':'可複選，要全部選對才算對'}</p><div class="opts">${d.o.map((o,i)=>`<button class="op" data-i="${i}" aria-pressed="false"><span class="let">${'abcdefgh'[i]}</span><span>${o}</span></button>`).join('')}</div>`:'<p class="hint">先在心裡或紙上寫出答案，再對照參考答案。</p>'}
+ ${d.parts?`<p class="hint">簡答題改成選擇題：${d.parts.length>1?`共 ${d.parts.length} 小題，每小題`:''}單選，依答對比例給分</p>${d.parts.map((p,i)=>`<fieldset class="part" data-p="${i}"><legend>${p.t}</legend><div class="opts">${p.o.map(op).join('')}</div></fieldset>`).join('')}`:mc?`<p class="hint">${d.single?'單選':'可複選，要全部選對才算對'}</p><div class="opts">${d.o.map(op).join('')}</div>`:'<p class="hint">先在心裡或紙上寫出答案，再對照參考答案。</p>'}
  <div class="exp" aria-live="polite" hidden></div><div class="act"><button class="pri" data-a="${mc?'chk':'rev'}">${mc?'送出':'看參考答案'}</button><button data-a="end">結束測驗</button></div></article>`;
  MR(b);b.focus({preventScroll:true});b.scrollIntoView({block:'start'})}
 function rec(v){const {it}=qz.l[qz.i];qz.r[qz.i]=v;
  if(it.k==='term')put('cards',it.c[1],v===1?1:0,v);else{put('res',it.id,v===1?1:0,v);const a=$(`#bankList .q[data-id="${it.id}"] .rt`);if(a)a.innerHTML=resTag(it.id);stats()}
  if(it.k==='term'&&!fcB)fc()}
+function grade(b,box,ex,act,nx){ // 簡答題的選擇題版：逐小題批改
+ const {parts,x}=qz.l[qz.i].d,ps=[...box.querySelectorAll('.part')],sel=ps.map(p=>{const o=p.querySelector('.op[aria-pressed=true]');return o?+o.dataset.i:-1}),miss=sel.indexOf(-1);
+ if(miss>=0){b.textContent=parts.length>1?'每小題都選了再送出':'先選答案再送出';ps[miss].scrollIntoView({block:'center'});return}
+ const good=sel.map((v,i)=>v===parts[i].a),n=good.filter(Boolean).length,all=n===parts.length;
+ ps.forEach((p,i)=>p.querySelectorAll('.op').forEach((o,j)=>{const A=j===parts[i].a,s=j===sel[i];o.classList.add(A&&s?'good':s?'bad':A?'miss':'x')}));
+ ex.innerHTML=`<p class="vd" style="color:var(--${all?'blu':'red'})">${all?'答對了':parts.length>1?`${parts.length} 小題答對 ${n} 題。正解：${parts.map((p,i)=>`${good[i]?'':'<u>'}第 ${i+1} 題 ${'abcd'[p.a]}${good[i]?'':'</u>'}`).join('、')}`:`答錯了：正解 ${'abcd'[parts[0].a]}`}</p><p class="hint">考試要自己寫出來時，可以參考下面的完整答案：</p>${x}`;
+ MR(ex);ex.hidden=false;act.innerHTML=nx();rec(Math.round(n/parts.length*100)/100)}
 $('#qzBox').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const box=$('#qzBox'),act=box.querySelector('.act'),nx=()=>`<button class="pri" data-a="next">${qz.i+1<qz.l.length?'下一題':'看結果'}</button>`;
- if(b.classList.contains('op')){if(qz.r[qz.i]!==undefined)return;if(qz.l[qz.i].d.single)box.querySelectorAll('.op').forEach(x=>x!==b&&x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+ if(b.classList.contains('op')){if(qz.r[qz.i]!==undefined)return;const d=qz.l[qz.i].d;if(d.single||d.parts)b.closest('.opts').querySelectorAll('.op').forEach(x=>x!==b&&x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
  const a=b.dataset.a,ex=box.querySelector('.exp');
+ if(a==='chk'&&qz.l[qz.i].d.parts){grade(b,box,ex,act,nx);return}
  if(a==='chk'){const d=qz.l[qz.i].d,ops=[...box.querySelectorAll('.op')],sel=ops.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>+x.dataset.i);
   if(!sel.length){b.textContent='先選答案再送出';return}
   const ok=sel.length===d.a.length&&sel.every(i=>d.a.includes(i));
@@ -1143,7 +1348,7 @@ $('#qzBox').addEventListener('click',e=>{
  if(a==='next')next();
  if(a==='end')report();
  if(a==='close'){qz=null;box.hidden=true;$('#qzSet').hidden=false;$('#quiz').scrollIntoView()}
- if(a==='again'){const l=qz.l.filter((x,i)=>qz.r[i]!==undefined&&qz.r[i]<1).map(x=>({it:x.it,d:x.it.k==='term'?mkTerm(x.it):x.d}));qz={name:qz.name,i:0,r:[],l};show()}
+ if(a==='again'){const l=qz.l.filter((x,i)=>qz.r[i]!==undefined&&qz.r[i]<1).map(x=>({it:x.it,d:make(x.it,!!x.d.parts)}));qz={name:qz.name,i:0,r:[],l};show()}
  if(b.dataset.an)window.saScene(TP[b.dataset.an][0],TP[b.dataset.an][2])});
 function next(){if(++qz.i<qz.l.length)show();else report()}
 function report(){
@@ -1154,7 +1359,7 @@ function report(){
  const l=Object.entries(g).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]),low=l.filter(([,[a,n]])=>a/n<.7);
  box.innerHTML=`<article class="q"><h3>測驗結果：${qz.name}</h3><div class="qres">${pc(sum/done.length)}</div><p>${done.length} 題得 ${+sum.toFixed(1)} 分${low.length?`。這次比較弱的是<b>${low.slice(0,3).map(([k])=>TP[k][1]).join('、')}</b>。`:'，這次考到的主題都掌握得不錯。'}</p>
  <table class="t"><thead><tr><th>主題</th><th>得分</th><th></th></tr></thead><tbody>${l.map(([k,[a,n]])=>`<tr><td>${TP[k][1]}</td><td>${+a.toFixed(1)} / ${n}</td><td>${a/n<.7&&TP[k][2]!==null?`<button data-an="${k}">看動畫</button>`:''}</td></tr>`).join('')}</tbody></table>
- ${bad.length?`<h3 style="margin-top:20px">要再看的題目</h3>${bad.map(x=>`<details class="rv"><summary>${x.it.k==='term'?x.it.c[1]:`${x.d.s}：${TP[x.it.tp][1]}`}</summary>${x.it.k==='term'?'':`<div class="stem">${x.d.q}</div>${x.d.o?`<ol type="a">${x.d.o.map(o=>`<li>${o}</li>`).join('')}</ol><p><b>正解 ${x.d.a.map(i=>'abcdefgh'[i]).join('、')}</b></p>`:''}`}<div class="exp">${x.d.x}</div></details>`).join('')}`:''}
+ ${bad.length?`<h3 style="margin-top:20px">要再看的題目</h3>${bad.map(x=>`<details class="rv"><summary>${x.it.k==='term'?x.it.c[1]:`${x.d.s}：${TP[x.it.tp][1]}`}</summary>${x.it.k==='term'?'':`<div class="stem">${x.d.q}</div>${x.d.parts?`<ul>${x.d.parts.map(p=>`<li>${p.t}<br><b>${p.o[p.a]}</b></li>`).join('')}</ul>`:x.d.o?`<ol type="a">${x.d.o.map(o=>`<li>${o}</li>`).join('')}</ol><p><b>正解 ${x.d.a.map(i=>'abcdefgh'[i]).join('、')}</b></p>`:''}`}<div class="exp">${x.d.x}</div></details>`).join('')}`:''}
  <div class="act" style="margin-top:16px">${bad.length?'<button class="pri" data-a="again">再練這些題</button>':''}<button data-a="close">回到測驗設定</button></div></article>`;
  MR(box);box.scrollIntoView({block:'start'})}
 dash();
